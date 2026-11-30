@@ -16,7 +16,7 @@
 
 @(items: List[Html])
 <ul class="govuk-list govuk-list--bullet">
- @items.filter(!_.toString().isBlank).map { item =>
+ @items.map { item =>
   <li>@item</li>
  }
 </ul>

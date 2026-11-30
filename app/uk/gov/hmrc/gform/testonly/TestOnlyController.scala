@@ -263,13 +263,10 @@ class TestOnlyController(
     }
 
     val createE2eLink =
-      if (formTemplateId.value.endsWith("-e2e"))
-        HtmlFormat.empty
-      else
-        uk.gov.hmrc.gform.views.html.hardcoded.pages.link(
-          "Create E2E template",
-          uk.gov.hmrc.gform.testonly.routes.TestOnlyController.createE2e(formTemplateId, accessCode)
-        )
+      uk.gov.hmrc.gform.views.html.hardcoded.pages.link(
+        "Create E2E template",
+        uk.gov.hmrc.gform.testonly.routes.TestOnlyController.createE2e(formTemplateId, accessCode)
+      )
 
     val toggleFormBuilder = uk.gov.hmrc.gform.views.html.hardcoded.pages.link(
       if (isFormBuilderEnabled) "Disable form builder" else "Enable form builder",
