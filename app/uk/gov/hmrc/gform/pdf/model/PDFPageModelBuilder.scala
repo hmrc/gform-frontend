@@ -146,9 +146,11 @@ object PDFPageModelBuilder {
 
     import pdfFunctions._
 
-    val filteredFields = doFilter(singleton.page.fields, formModelVisibilityOptics.freeCalculator).filter(fc =>
-      maybeFilterFieldIds.fold(true)(_.contains(fc.id.baseComponentId))
-    )
+    val filteredFields = doFilter(
+      singleton.page.fields ++ singleton.page.confirmation.map(_.question).toList,
+      formModelVisibilityOptics.freeCalculator
+    ).filter(fc => maybeFilterFieldIds.fold(true)(_.contains(fc.id.baseComponentId)))
+
     val pageFields: List[PageField] = formComponentOrdering
       .fold(filteredFields)(filteredFields.sorted(_))
       .flatMap(fc =>
