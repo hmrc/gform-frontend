@@ -1,0 +1,179 @@
+{
+  "_id": "boolean-expr-exists-forall",
+  "version": 1,
+  "formName": "gform",
+  "description": "",
+  "authConfig": {
+    "authModule": "anonymous"
+  },
+  "sections": [
+    {
+      "type": "addToList",
+      "title": "Tax year",
+      "summaryName": "Tax year",
+      "shortName": "Tax year $n",
+      "description": "$n - tax year: ${taxYear}",
+      "summaryDescription": "Tax year",
+      "addAnotherQuestion": {
+        "id": "addAnotherTaxYear",
+        "type": "choice",
+        "label": "Do you want to add another tax year?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Tax year",
+          "fields": [
+            {
+              "id": "taxYear",
+              "type": "choice",
+              "choices": [
+                {
+                  "en": "Show",
+                  "value": "show"
+                },
+                {
+                  "en": "Hide",
+                  "value": "hide"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "addToList",
+      "includeIf": "${exists(taxYear contains 'show')}",
+      "title": "Statement",
+      "summaryName": "Statement",
+      "summaryDescription": "Statement",
+      "shortName": "Statement $n",
+      "description": "$n - statement ${statement}",
+      "addAnotherQuestion": {
+        "id": "addAnotherStatement",
+        "type": "choice",
+        "label": "Do you want to add another statement?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Statement $n",
+          "fields": [
+            {
+              "id": "statement",
+              "type": "text",
+              "format": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Test page",
+      "fields": [
+        {
+          "id": "existsShow",
+          "includeIf": "${exists(taxYear contains 'show')}",
+          "label": "exists(taxYear contains 'show')",
+          "type": "text",
+          "format": "text"
+        },
+        {
+          "id": "forallShow",
+          "includeIf": "${forall(taxYear contains 'show')}",
+          "label": "forall(taxYear contains 'show')",
+          "type": "text",
+          "format": "text"
+        },
+        {
+          "id": "existsHide",
+          "includeIf": "${exists(taxYear contains 'hide')}",
+          "label": "exists(taxYear contains 'hide')",
+          "type": "text",
+          "format": "text"
+        },
+        {
+          "id": "forallHide",
+          "includeIf": "${forall(taxYear contains 'hide')}",
+          "label": "forall(taxYear contains 'hide')",
+          "type": "text",
+          "format": "text"
+        },
+        {
+          "id": "table",
+          "type": "table",
+          "summaryValue": "Expressions",
+          "label": "Expressions",
+          "header": [
+            {
+              "en": "Test"
+            }
+          ],
+          "rows": [
+            {
+              "values": [
+                {
+                  "value": "taxYear: ${taxYear}"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "value": "taxYear contains 'show': ${if taxYear contains 'show' then 'Yes' else 'No'}"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "value": "taxYear contains 'hide': ${if taxYear contains 'hide' then 'Yes' else 'No'}"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "value": "exists(taxYear contains 'show'): ${if exists(taxYear contains 'show') then 'Yes' else 'No'}"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "value": "exists(taxYear contains 'hide'): ${if exists(taxYear contains 'hide') then 'Yes' else 'No'}"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "value": "forall(taxYear contains 'show'): ${if forall(taxYear contains 'show') then 'Yes' else 'No'}"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "value": "forall(taxYear contains 'hide'): ${if forall(taxYear contains 'hide') then 'Yes' else 'No'}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "acknowledgementSection": {
+    "title": "Acknowledgement",
+    "fields": []
+  },
+  "destinations": [
+    {
+      "id": "transitionToSubmitted",
+      "type": "stateTransition",
+      "requiredState": "Submitted"
+    }
+  ]
+}

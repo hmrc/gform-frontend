@@ -25,6 +25,8 @@ sealed trait BooleanExpr {
   def containsRepeatingFieldRef(metadata: Metadata): Boolean =
     allExpressions.flatMap(_.allFormComponentIds()).exists(fcId => metadata.isRepeatedField(fcId.baseComponentId))
   def allExpressions: List[Expr] = this match {
+    case Forall(booleanExpr)              => booleanExpr.allExpressions
+    case Exists(booleanExpr)              => booleanExpr.allExpressions
     case Equals(left, right)              => left :: right :: Nil
     case GreaterThan(left, right)         => left :: right :: Nil
     case DateAfter(left, right)           => DateCtx(left) :: DateCtx(right) :: Nil
@@ -58,6 +60,8 @@ sealed trait BooleanExpr {
   def prettyPrint: String = ExprPrettyPrint.prettyPrintBooleanExpr(this)
 }
 
+final case class Forall(booleanExpr: BooleanExpr) extends BooleanExpr
+final case class Exists(booleanExpr: BooleanExpr) extends BooleanExpr
 final case class Equals(left: Expr, right: Expr) extends BooleanExpr
 final case class GreaterThan(left: Expr, right: Expr) extends BooleanExpr
 final case class GreaterThanOrEquals(left: Expr, right: Expr) extends BooleanExpr

@@ -90,6 +90,8 @@ object ConcatFormatSubstituter {
   implicit val booleanExprSubstituter: Substituter[ConcatFormatSubstitutions, BooleanExpr] =
     new Substituter[ConcatFormatSubstitutions, BooleanExpr] {
       override def substitute(substitutions: ConcatFormatSubstitutions, expr: BooleanExpr): BooleanExpr = expr match {
+        case Forall(booleanExpr)              => Forall(substitute(substitutions, booleanExpr))
+        case Exists(booleanExpr)              => Exists(substitute(substitutions, booleanExpr))
         case Equals(left, right)              => Equals(left(substitutions), right(substitutions))
         case GreaterThan(left, right)         => GreaterThan(left(substitutions), right(substitutions))
         case GreaterThanOrEquals(left, right) => GreaterThanOrEquals(left(substitutions), right(substitutions))
