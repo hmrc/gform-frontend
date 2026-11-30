@@ -996,6 +996,8 @@ final class RealCalculator(
     behaviour: Behaviour
   ): List[Boolean] =
     booleanExpr match {
+      case Forall(booleanExpr) => List(evalBooleanExpr(booleanExpr, staticTypeData, Behaviour.All).forall(_ == true))
+      case Exists(booleanExpr) => List(evalBooleanExpr(booleanExpr, staticTypeData, Behaviour.All).exists(_ == true))
       case Or(lhs, rhs) =>
         val l = evalBooleanExpr(lhs, staticTypeData, behaviour)
         val r = evalBooleanExpr(rhs, staticTypeData, behaviour)

@@ -19,6 +19,8 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 object ExprPrettyPrint {
 
   def prettyPrintBooleanExpr(booleanExpr: BooleanExpr): String = booleanExpr match {
+    case Forall(booleanExpr)              => "Forall(" + prettyPrintBooleanExpr(booleanExpr) + ")"
+    case Exists(booleanExpr)              => "Exists(" + prettyPrintBooleanExpr(booleanExpr) + ")"
     case Equals(left, right)              => left.prettyPrint + " = " + right.prettyPrint
     case GreaterThan(left, right)         => left.prettyPrint + " > " + right.prettyPrint
     case GreaterThanOrEquals(left, right) => left.prettyPrint + " >= " + right.prettyPrint
