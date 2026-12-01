@@ -652,7 +652,8 @@ case class AuthCacheWithoutForm(
     AuthCacheWithForm(
       retrievals,
       dataRetrieve.fold(form) { dr =>
-        form.copy(thirdPartyData = form.thirdPartyData.updateDataRetrieve(dr.values.toList))
+        val combined: Map[DataRetrieveId, DataRetrieveResult] = form.thirdPartyData.dataRetrieve.fold(dr)(_ ++ dr)
+        form.copy(thirdPartyData = form.thirdPartyData.copy(dataRetrieve = Some(combined)))
       },
       FormTemplateContext.basicContext(formTemplate, None),
       role,

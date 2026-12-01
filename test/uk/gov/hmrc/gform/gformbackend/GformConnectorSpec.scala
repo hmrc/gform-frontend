@@ -245,8 +245,7 @@ class GformConnectorSpec extends Spec {
           urlPath = "/etmp/RESTAdapter/generic/agent/subscription/{{agentReferenceNumber}}",
           destination = UrlDestination.HIP
         )
-      ),
-      manualFallbackIsDesigned = None
+      )
     )
 
     val request = DataRetrieve.Request(
@@ -293,8 +292,7 @@ class GformConnectorSpec extends Spec {
           urlPath = "/etmp/RESTAdapter/generic/agent/subscription/{{agentReferenceNumber}}",
           destination = UrlDestination.HIP
         )
-      ),
-      manualFallbackIsDesigned = None
+      )
     )
 
     val request = DataRetrieve.Request(
@@ -332,8 +330,7 @@ class GformConnectorSpec extends Spec {
           urlPath = "/etmp/RESTAdapter/generic/agent/subscription/{{agentReferenceNumber}}",
           destination = UrlDestination.HIP
         )
-      ),
-      manualFallbackIsDesigned = None
+      )
     )
 
     val request = DataRetrieve.Request(
@@ -385,8 +382,7 @@ class GformConnectorSpec extends Spec {
         callOnNoChange = false,
         populateATL = None,
         urlFrontend = UrlDescriptor("/retrieve", UrlDestination.GForm),
-        urlBackend = None,
-        manualFallbackIsDesigned = None
+        urlBackend = None
       )
       val request = DataRetrieve.Request(Json.obj(), Nil, None, None, None)
       val expectedDes = if (noDesRecords) dataRetrieve.emptyValidResponse() else CannotRetrieveResponse

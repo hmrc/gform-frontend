@@ -202,8 +202,7 @@ class DelegatedAgentAuthConnectorSpec
         urlPath = "/auth/authorise",
         destination = UrlDestination.MDTP
       ),
-      None,
-      manualFallbackIsDesigned = None
+      None
     )
 
     val authPayeDataRetrieve: DataRetrieve = DataRetrieve(
@@ -235,8 +234,7 @@ class DelegatedAgentAuthConnectorSpec
         urlPath = "/auth/authorise",
         destination = UrlDestination.MDTP
       ),
-      None,
-      manualFallbackIsDesigned = None
+      None
     )
 
     val mtdAuthRequest: DataRetrieve.Request = DataRetrieve.Request(
