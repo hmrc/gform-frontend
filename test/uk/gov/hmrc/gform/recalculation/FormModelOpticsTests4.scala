@@ -33,6 +33,52 @@ object FormModelOpticsTests4 extends DependencyGraphFixture {
         "1_addAnotherStatement" -> Many(List("0")),
         "1_addAnotherTaxYear"   -> Many(List("0")),
         "1_statement"           -> One("AAA"),
+        "1_taxYear"             -> Many(List("old")),
+        "2_addAnotherStatement" -> Many(List("1")),
+        "2_addAnotherTaxYear"   -> Many(List("1")),
+        "2_canCook"             -> Many(List("yes")),
+        "2_statement"           -> One("BBB"),
+        "2_taxYear"             -> Many(List("current"))
+      ),
+      List(
+        "ap0.1.0",
+        "ar0.1",
+        "ap0.2.0",
+        "ap0.2.1",
+        "ar0.2",
+        "ap1.1.0",
+        "ar1.1",
+        "ap1.2.0",
+        "ar1.2"
+      ),
+      EvaluationContext.empty,
+      AnswerMap(
+        "1_addAnotherStatement" -> OptionResult(List("0")),
+        "1_canCook"             -> Hidden,
+        "1_statement"           -> StringResult("AAA"),
+        "1_taxYear"             -> OptionResult(List("old")),
+        "2_addAnotherStatement" -> OptionResult(List("1")),
+        "2_canCook"             -> OptionResult(List("yes")),
+        "2_statement"           -> StringResult("BBB"),
+        "2_taxYear"             -> OptionResult(List("current"))
+      ),
+      List(
+        "1 - tax year: Old",
+        "<p>1 - tax year: Old</p>",
+        "2 - tax year: Current",
+        "<p>2 - tax year: Current</p>",
+        "1 - statement AAA",
+        "<p>1 - statement AAA</p>",
+        "2 - statement BBB",
+        "<p>2 - statement BBB</p>"
+      ),
+      "boolean-expr-exists-with-and.json Generated"
+    ),
+    (
+      MongoUserData(
+        "1_addAnotherStatement" -> Many(List("0")),
+        "1_addAnotherTaxYear"   -> Many(List("0")),
+        "1_statement"           -> One("AAA"),
         "1_taxYear"             -> Many(List("show")),
         "2_addAnotherStatement" -> Many(List("0")),
         "2_addAnotherTaxYear"   -> Many(List("0")),
