@@ -2,8 +2,17 @@
 
 @(values: List[String])
 @values.map { value =>
-       <fo:block role="P"
-                 font-size="11pt"
-                 font-weight="normal"
-                 line-height="13pt">@value</fo:block>
+       @if(value.contains("<br>")) {
+           @value.split("<br>").map { v =>
+               <fo:block role="P"
+                         font-size="11pt"
+                         font-weight="normal"
+                         line-height="13pt">@v</fo:block>
+               }
+       } else {
+           <fo:block role="P"
+                     font-size="11pt"
+                     font-weight="normal"
+                     line-height="13pt">@value</fo:block>
+       }
 }
