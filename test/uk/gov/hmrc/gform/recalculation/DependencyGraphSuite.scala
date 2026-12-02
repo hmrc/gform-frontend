@@ -340,8 +340,7 @@ trait DependencyGraphFixture {
           Json.obj(),
           failureCount,
           failureMaxAttempts,
-          failureCountResetTime,
-          hasFailed = None
+          failureCountResetTime
         )
     })
 
@@ -356,8 +355,7 @@ trait DependencyGraphFixture {
           Json.obj(),
           None,
           None,
-          None,
-          hasFailed = None
+          None
         )
     })
 
