@@ -38,7 +38,7 @@ object BootstrapCalculator {
   )(implicit messages: Messages): Calculator = {
     def allIndexEvaluationStatuses(fcId: FormComponentId): List[EvaluationStatus] = {
       val allFcIds: Set[ModelComponentId] = runtime.toIndexedFormComponentIds(fcId)
-      allFcIds.toList.map(fcId => answerMap(fcId))
+      allFcIds.toList.sortBy(_.maybeIndex).map(fcId => answerMap(fcId))
     }
 
     def evalModelComponentId(rfcId: ModelComponentId): EvaluationStatus = {

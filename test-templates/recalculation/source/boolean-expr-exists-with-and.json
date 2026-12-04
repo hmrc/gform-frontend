@@ -1,0 +1,104 @@
+{
+  "_id": "boolean-expr-exists-with-and",
+  "version": 1,
+  "formName": "gform",
+  "description": "",
+  "authConfig": {
+    "authModule": "anonymous"
+  },
+  "sections": [
+    {
+      "type": "addToList",
+      "title": "Tax year",
+      "summaryName": "Tax year",
+      "shortName": "Tax year $n",
+      "description": "$n - tax year: ${taxYear}",
+      "summaryDescription": "Tax year",
+      "addAnotherQuestion": {
+        "id": "addAnotherTaxYear",
+        "type": "choice",
+        "label": "Add another tax year?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Tax year",
+          "fields": [
+            {
+              "id": "taxYear",
+              "type": "choice",
+              "choices": [
+                {
+                  "en": "Current",
+                  "value": "current"
+                },
+                {
+                  "en": "Old",
+                  "value": "old"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Can you cook?",
+          "includeIf": "${taxYear contains 'current'}",
+          "fields": [
+            {
+              "id": "canCook",
+              "type": "choice",
+              "choices": [
+                {
+                  "en": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "en": "No",
+                  "value": "no"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "addToList",
+      "includeIf": "${exists(taxYear contains 'current' && canCook contains 'yes')}",
+      "title": "Statement",
+      "summaryName": "Statement",
+      "summaryDescription": "Statement",
+      "shortName": "Statement $n",
+      "description": "$n - statement ${statement}",
+      "addAnotherQuestion": {
+        "id": "addAnotherStatement",
+        "type": "choice",
+        "label": "Add another statement?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Statement $n",
+          "fields": [
+            {
+              "id": "statement",
+              "type": "text",
+              "format": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "acknowledgementSection": {
+    "title": "Acknowledgement",
+    "fields": []
+  },
+  "destinations": [
+    {
+      "id": "transitionToSubmitted",
+      "type": "stateTransition",
+      "requiredState": "Submitted"
+    }
+  ]
+}
