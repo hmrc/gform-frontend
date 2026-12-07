@@ -255,6 +255,17 @@ button.button--secondary:active{
   }
 }
 
+/* Visible only when printing */
+.gform-print-only {
+  display: none !important;
+}
+
+@media print {
+  .gform-print-only {
+    display: block !important;
+  }
+}
+
 /* warning text pattern fix to allow for the content to be run through the markdown processor */
 .notice .notice-content {
   display: block;

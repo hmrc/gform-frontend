@@ -18,7 +18,7 @@
 @import uk.gov.hmrc.gform.summary.SubmissionDetails
 @import uk.gov.hmrc.gform.summary.SummaryRenderingService
 @import uk.gov.hmrc.gform.summary.ExtraInfoSummary
-@import uk.gov.hmrc.gform.views.html.{page_heading, main_template}
+@import uk.gov.hmrc.gform.views.html.main_template
 @import uk.gov.hmrc.gform.views.html.summary.snippets.signature_section
 @import uk.gov.hmrc.gform.views.html.summary.FullMainContent
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
@@ -26,6 +26,8 @@
 @import uk.gov.hmrc.gform.sharedmodel.LangADT
 @import uk.gov.hmrc.gform.eval.smartstring.SmartStringEvaluator
 @import uk.gov.hmrc.gform.commons.MarkDownUtil.markDownParser
+@import uk.gov.hmrc.hmrcfrontend.views.html.components.HmrcPageHeading
+@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.pageheading.PageHeading
 
 @(
     extraInfoSummary: ExtraInfoSummary,
@@ -49,6 +51,7 @@
 
 @fullMainContent = @{new FullMainContent}
 @globalGovukNotificationBanner = @{new GovukNotificationBanner()}
+@hmrcPageHeading = @{new HmrcPageHeading()}
 
 @mainContent = @{
     contentBlock: Html => fullMainContent(contentBlock)
@@ -66,7 +69,19 @@
 ) {
 
     @fullMainContent {
-        @page_heading(formTemplate.formName.value, None)
+
+        @hmrcPageHeading(PageHeading(
+            text = messages("submission.receipt"),
+            headingClasses = Some("govuk-heading-l"),
+            language = Some(l.langADTToString),
+            classes = Some("govuk-!-display-none-print")
+        ))
+        @hmrcPageHeading(PageHeading(
+            text = messages("submission.receipt") + " - " + formTemplate.formName.value,
+            headingClasses = Some("govuk-heading-l"),
+            language = Some(l.langADTToString),
+            classes = Some("gform-print-only")
+        ))
     }
 
     @printPageButton("printButtonTop")
@@ -100,4 +115,3 @@
 
     @printPageButton("printButtonBottom")
 }
-
