@@ -400,7 +400,6 @@ object TextChecker {
       ),
       nonEmptyCheck = email(fieldValue, inputText)
     )
-    def emailVerifiedByCheck(c: EmailVerifiedBy): CheckProgram[Unit] = email(fieldValue, inputText)
 
     def utrCheck(): CheckProgram[Unit] = conditionalMandatoryCheck(
       mandatoryFailure = validationFailure(
@@ -616,7 +615,7 @@ object TextChecker {
       case SubmissionRefFormat            => submissionRefFormatCheck()
       case TelephoneNumber                => telephoneNumberCheck()
       case Email                          => emailCheck()
-      case c: EmailVerifiedBy             => emailVerifiedByCheck(c)
+      case _: EmailVerifiedBy             => emailCheck()
       case SaUTR | CtUTR                  => utrCheck()
       case NINO                           => ninoCheck()
       case PayeReference                  => payeReferenceCheck()
