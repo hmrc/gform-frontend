@@ -39,11 +39,18 @@ final class FreeCalculator(
   val cacheBuster: CacheBuster = recalculator.cacheBuster
   val variadicFormData = answerMapWithFallback.mongoUserData.lookup
 
-  def updateThirdPartyData(thirdPartyData: ThirdPartyData): Unit =
-    recalculator.updateThirdPartyData(thirdPartyData)
+  val calc: Calculator =
+    RuntimeCalculator(metadata, answerMapWithFallback, evaluationContext, formModelMetadata, cacheBuster)
 
-  def updateTaskIdTaskStatusMapping(taskId: TaskId, taskStatus: uk.gov.hmrc.gform.tasklist.TaskStatus): Unit =
+  def updateThirdPartyData(thirdPartyData: ThirdPartyData): Unit = {
+    recalculator.updateThirdPartyData(thirdPartyData)
+    calc.clearExprCache()
+  }
+
+  def updateTaskIdTaskStatusMapping(taskId: TaskId, taskStatus: uk.gov.hmrc.gform.tasklist.TaskStatus): Unit = {
     recalculator.updateTaskIdTaskStatusMapping(taskId, taskStatus)
+    calc.clearExprCache()
+  }
 
   def addDataRetrieveResult(dataRetrieveResult: DataRetrieveResult): Unit = {
     val thirdPartyData = evaluationContext.thirdPartyData.updateDataRetrieve(List(dataRetrieveResult))
@@ -87,8 +94,6 @@ final class FreeCalculator(
 
     FormData(dependentComponentIds)
   }
-
-  val calc = RuntimeCalculator(metadata, answerMapWithFallback, evaluationContext, formModelMetadata, cacheBuster)
 
   def withFormModelMetadata(formModelMetadata: FormModelMetadata): FreeCalculator =
     new FreeCalculator(

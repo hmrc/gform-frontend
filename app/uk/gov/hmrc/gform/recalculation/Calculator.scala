@@ -40,6 +40,7 @@ trait Calculator {
   def evalExpr(expr: Expr): ExpressionResultWithTypeInfo
   def evalExpr(expr: Expr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus
   def allModelComponentIds(modelComponentId: ModelComponentId): List[(ModelComponentId, EvaluationStatus)]
+  def clearExprCache(): Unit
 }
 
 final class RealCalculator(
@@ -806,6 +807,8 @@ final class RealCalculator(
 
   private val evalExprCache =
     mutable.Map.empty[(Expr, StaticTypeData, Behaviour), EvaluationStatus]
+
+  override def clearExprCache() = evalExprCache.clear()
 
   override def evalExpr(expr: Expr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus = {
     val cacheKey = (expr, staticTypeData, behaviour)
