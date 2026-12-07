@@ -1444,21 +1444,23 @@ class TestOnlyController(
   ) = auth.async[SectionSelectorType.WithAcknowledgement](formTemplateId, maybeAccessCode) {
     implicit request => implicit lang => cache => _ => _ =>
       import i18nSupport._
-      val backLink = BackLink(
-        href = uk.gov.hmrc.gform.testonly.routes.TestOnlyController
-          .handleToolbox(formTemplateId, maybeAccessCode)
-          .withFragment("development-tools")
-          .path,
-        content = content.Text("Back")
+      import cache.formTemplate
+
+      val backLink = Some(
+        BackLink(
+          href = uk.gov.hmrc.gform.testonly.routes.TestOnlyController
+            .handleToolbox(formTemplateId, maybeAccessCode)
+            .withFragment("development-tools")
+            .path,
+          content = content.Text("Back")
+        )
       )
 
       gformConnector.validateAllHandlebars(formTemplateId).map { response =>
         response.status match {
-          case 200 =>
-            Ok(validateHandlebars(cache.formTemplate, Some(response.body), false, frontendAppConfig, Some(backLink)))
-          case 204 => Ok(validateHandlebars(cache.formTemplate, None, false, frontendAppConfig, Some(backLink)))
-          case _ =>
-            Ok(validateHandlebars(cache.formTemplate, Some(response.body), true, frontendAppConfig, Some(backLink)))
+          case 200 => Ok(validateHandlebars(formTemplate, Some(response.body), false, frontendAppConfig, backLink))
+          case 204 => Ok(validateHandlebars(formTemplate, None, false, frontendAppConfig, backLink))
+          case _   => Ok(validateHandlebars(formTemplate, Some(response.body), true, frontendAppConfig, backLink))
         }
       }
   }
