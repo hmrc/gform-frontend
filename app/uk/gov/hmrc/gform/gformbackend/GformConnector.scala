@@ -476,6 +476,13 @@ class GformConnector(httpClient: HttpClientV2, baseUrl: String) {
       .setHeader("Content-Type" -> ContentType.`application/json`.value)
       .execute[HttpResponse]
 
+  def validateAllHandlebars(
+    formTemplateId: FormTemplateId
+  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] =
+    httpClient
+      .post(url"$baseUrl/formtemplates/${formTemplateId.value}/validate-handlebars")
+      .execute[HttpResponse]
+
   /** ****file-upload******
     */
   def deleteFile(formId: FormId, fileId: FileId)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Unit] =
