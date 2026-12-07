@@ -14,7 +14,7 @@ object Dependencies {
 
   val compile = Seq(
     "uk.gov.hmrc"                  %% "bootstrap-frontend-play-30" % bootstrapVersion,
-    "uk.gov.hmrc"                  %% "play-frontend-hmrc-play-30" % "13.17.0",
+    "uk.gov.hmrc"                  %% "play-frontend-hmrc-play-30" % "13.18.0",
     "uk.gov.hmrc.mongo"            %% "hmrc-mongo-play-30"         % hmrcMongoVersion,
     "uk.gov.hmrc"                  %% "play-partials-play-30"      % "10.2.0",
     "uk.gov.hmrc"                  %% "domain-play-30"             % "11.0.0",
