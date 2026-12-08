@@ -55,7 +55,7 @@ import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.{ Destination, De
 import uk.gov.hmrc.gform.testonly.snapshot.SnapshotForms._
 import uk.gov.hmrc.gform.testonly.snapshot._
 import uk.gov.hmrc.gform.views.html.debug.snippets.{ dataRetrieveSnippet, inputWrapper }
-import uk.gov.hmrc.gform.views.html.debug.{ toolbox, viewApiCalls, viewExpressions }
+import uk.gov.hmrc.gform.views.html.debug.{ toolbox, validateHandlebars, viewApiCalls, viewExpressions }
 import uk.gov.hmrc.gform.views.html.formatInstant
 import uk.gov.hmrc.gform.views.html.hardcoded.pages._
 import uk.gov.hmrc.gform.views.html.summary.snippets.bulleted_list
@@ -557,6 +557,12 @@ class TestOnlyController(
       uk.gov.hmrc.gform.testonly.routes.TestOnlyController.showApiCalls(formTemplate._id, accessCode)
     )
 
+    val validateAllHandlebarsLink =
+      uk.gov.hmrc.gform.views.html.hardcoded.pages.link(
+        "Validate all handlebars templates attached to this form template",
+        uk.gov.hmrc.gform.testonly.routes.TestOnlyController.validateAllHandlebars(formTemplate._id, accessCode)
+      )
+
     val qaUrl =
       """https://kibana.mdtp-qa.telemetry.tax.service.gov.uk/app/discover#/?_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:now-60m,to:now))&_a=(columns:!(level,message),dataSource:(dataViewId:match_all_logstash_ingested_logs_kibana_index_pattern,type:dataView),filters:!(('$state':(store:appState),meta:(alias:!n,disabled:!f,index:match_all_logstash_ingested_logs_kibana_index_pattern,key:app,negate:!f,params:!(gform,gform-frontend),type:phrases,value:!(gform,gform-frontend)),query:(bool:(minimum_should_match:1,should:!((match_phrase:(app:gform)),(match_phrase:(app:gform-frontend)))))),('$state':(store:appState),meta:(alias:!n,disabled:!f,field:level,index:match_all_logstash_ingested_logs_kibana_index_pattern,key:level,negate:!f,params:(query:ERROR),type:phrase),query:(match_phrase:(level:ERROR)))),grid:(columns:(level:(width:123))),interval:auto,query:(language:lucene,query:''),sort:!(!('@timestamp',desc)))"""
     val viewErrorLogsLink = Html(
@@ -575,7 +581,8 @@ class TestOnlyController(
       viewAllExpressionsLink,
       viewFormModelLink,
       viewApiCallsLink,
-      viewErrorLogsLink
+      viewErrorLogsLink,
+      validateAllHandlebarsLink
     )
 
     val bulletedList = bulleted_list(links)
@@ -1428,6 +1435,33 @@ class TestOnlyController(
                    |  </li>
                    |</ul>""".stripMargin
             )
+      }
+  }
+
+  def validateAllHandlebars(
+    formTemplateId: FormTemplateId,
+    maybeAccessCode: Option[AccessCode]
+  ) = auth.async[SectionSelectorType.WithAcknowledgement](formTemplateId, maybeAccessCode) {
+    implicit request => implicit lang => cache => _ => _ =>
+      import i18nSupport._
+      import cache.formTemplate
+
+      val backLink = Some(
+        BackLink(
+          href = uk.gov.hmrc.gform.testonly.routes.TestOnlyController
+            .handleToolbox(formTemplateId, maybeAccessCode)
+            .withFragment("development-tools")
+            .path,
+          content = content.Text("Back")
+        )
+      )
+
+      gformConnector.validateAllHandlebars(formTemplateId).map { response =>
+        response.status match {
+          case 200 => Ok(validateHandlebars(formTemplate, Some(response.body), false, frontendAppConfig, backLink))
+          case 204 => Ok(validateHandlebars(formTemplate, None, false, frontendAppConfig, backLink))
+          case _   => Ok(validateHandlebars(formTemplate, Some(response.body), true, frontendAppConfig, backLink))
+        }
       }
   }
 

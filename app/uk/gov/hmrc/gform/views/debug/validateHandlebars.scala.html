@@ -1,0 +1,62 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.gform.sharedmodel.formtemplate.FormTemplate
+@import uk.gov.hmrc.gform.config.FrontendAppConfig
+@import uk.gov.hmrc.gform.sharedmodel.LangADT
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+
+@(
+    formTemplate: FormTemplate,
+    validationWarning: Option[String],
+    isError: Boolean,
+    frontendAppConfig: FrontendAppConfig,
+    backLink: Option[BackLink] = None,
+)(implicit
+    request: Request[_],
+    messages: Messages,
+    l: LangADT,
+)
+
+@govukErrorSummary = @{new GovukErrorSummary()}
+@govukNotificationBanner = @{new GovukNotificationBanner()}
+
+@uk.gov.hmrc.gform.views.html.main_template(
+    title = "Validate Handlebars",
+    caption = None,
+    formTemplate = formTemplate,
+    frontendAppConfig = frontendAppConfig,
+    isMainContentFullWidth = true,
+    accessCode = None,
+    backLink = backLink
+) {
+    <h2 class="govuk-heading-m">Handlebars validation</h2>
+    <p class="govuk-body">Any handlebars templates attached to this form have been validated with an outcome of:</p>
+
+    @validationWarning.fold(
+        govukNotificationBanner(
+            NotificationBanner(
+                title = Text("Success"),
+                content = HtmlContent("All handlebars destinations validated successfully"),
+                bannerType = Some("success"),
+                role = Some("alert")
+            )
+        )
+    )(msg => govukErrorSummary(ErrorSummary(
+        title = Text(if (isError) "ERROR!" else "Validation problem"),
+        description = HtmlContent(msg.split("\n").mkString("<br>")),
+    )))
+}
