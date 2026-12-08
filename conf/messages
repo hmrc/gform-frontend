@@ -724,8 +724,10 @@ uploadedFile.limitExceed.p3=Once you have uploaded files with a combined size of
 #confirm delete saved form
 confirm.delete.title=Are you sure you want to delete this form?
 confirm.delete.body=You will lose all the answers you have entered. You cannot undo this.
-confirm.delete.button.confirm=Delete this form
-confirm.delete.button.cancel=Cancel
+confirm.delete.button.confirm=Continue
+confirm.delete.yes=Yes
+confirm.delete.no=No
+confirm.delete.error.required=Select yes if you want to delete this form
 
 #this is taken from https://github.com/hmrc/sca-wrapper/blob/main/sca-wrapper-play-30/src/main/resources/messages.en
 sca-wrapper.fallback.menu.home = Account home

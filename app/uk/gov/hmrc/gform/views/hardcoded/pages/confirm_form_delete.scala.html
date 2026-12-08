@@ -15,10 +15,9 @@
  *@
 
 @import uk.gov.hmrc.gform.config.FrontendAppConfig
-@import uk.gov.hmrc.gform.gform.routes.DeleteFormController
+@import uk.gov.hmrc.gform.gform.ConfirmDeletePage
 @import uk.gov.hmrc.gform.sharedmodel.formtemplate.FormTemplate
-@import uk.gov.hmrc.gform.views.hardcoded.AccessCodeEnter
-@import uk.gov.hmrc.gform.models.AccessCodePage
+@import uk.gov.hmrc.gform.views.html.{main_template, page_heading}
 @import uk.gov.hmrc.govukfrontend.views.html.components.FormWithCSRF
 
 @(
@@ -26,7 +25,7 @@
   frontendAppConfig: FrontendAppConfig,
   backHref: Call,
   confirmHref: Call,
-  cancelButton: Button
+  confirmDeletePage: ConfirmDeletePage
 )(
   implicit
   request: Request[_],
@@ -35,9 +34,7 @@
 )
 
 @formWithCSRF = @{new FormWithCSRF()}
-@govukButton = @{new GovukButton()}
 @govukErrorSummary = @{new GovukErrorSummary()}
-@button = @{messages("confirm.delete.button.confirm")}
 
 @backLink = @{
   new BackLink(href = backHref.url, content = new Text(messages("linkText.back")))
@@ -45,29 +42,30 @@
 
 @heading = @{messages("confirm.delete.title")}
 
-@uk.gov.hmrc.gform.views.html.main_template(
+@main_template(
   title = heading,
   caption = None,
   formTemplate = formTemplate,
   frontendAppConfig = frontendAppConfig,
   accessCode = None,
-  backLink = Some(backLink)
+  backLink = Some(backLink),
+  containsErrors = confirmDeletePage.hasErrors
 ) {
 
-  <h1 class="govuk-heading-l">
-    @messages("confirm.delete.title")
-  </h1>
-
-  <p class="govuk-body">
-    @messages("confirm.delete.body")
-  </p>
-
-  @formWithCSRF(action = confirmHref, args = 'id -> "gf-form") {
-    <div class="govuk-button-group">
-      @govukButton(Button(content = Text(button), value = Some(button)))
-
-      @govukButton(cancelButton)
-    </div>
+  @if(confirmDeletePage.hasErrors) {
+    @govukErrorSummary(confirmDeletePage.errorSummary)
   }
 
+  @page_heading(heading, None)
+
+  @formWithCSRF(action = confirmHref, 'novalidate -> "novalidate", 'id -> "gf-form") {
+
+    <div class="govuk-body">@messages("confirm.delete.body")</div>
+
+    @confirmDeletePage.render
+
+    <button type="submit" name="continue" class="govuk-button" data-module="govuk-button">
+      @messages("confirm.delete.button.confirm")
+    </button>
+  }
 }

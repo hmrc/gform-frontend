@@ -17,7 +17,8 @@
 package uk.gov.hmrc.gform.gform
 
 import org.slf4j.{ Logger, LoggerFactory }
-import play.api.i18n.{ I18nSupport, Messages }
+import play.api.data.{ Form, Forms }
+import play.api.i18n.I18nSupport
 import play.api.mvc._
 import uk.gov.hmrc.gform.auth.models.OperationWithForm
 import uk.gov.hmrc.gform.config.FrontendAppConfig
@@ -26,10 +27,8 @@ import uk.gov.hmrc.gform.models.SectionSelectorType
 import uk.gov.hmrc.gform.sharedmodel.AccessCode
 import uk.gov.hmrc.gform.sharedmodel.form._
 import uk.gov.hmrc.gform.sharedmodel.formtemplate._
-import uk.gov.hmrc.govukfrontend.views.viewmodels.button.Button
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.gform.views.html.hardcoded.pages.confirm_form_delete
-import uk.gov.hmrc.govukfrontend.views.viewmodels.content
 
 import scala.concurrent.Future
 
@@ -44,6 +43,12 @@ class DeleteFormController(
   private val logger: Logger = LoggerFactory.getLogger(getClass)
 
   import i18nSupport._
+
+  private val confirmDeleteForm: Form[String] = Form(
+    Forms.single(
+      ConfirmDeletePage.ConfirmDeleteKey -> Forms.nonEmptyText
+    )
+  )
 
   private val noAccessCode = Option.empty[AccessCode]
 
@@ -60,29 +65,61 @@ class DeleteFormController(
         val backLink = uk.gov.hmrc.gform.gform.routes.DeleteFormController
           .cancelConfirmation(formTemplate._id, maybeAccessCode, sectionNumber, sectionTitle4Ga)
 
-        val messages = implicitly[Messages]
-
-        val cancelButton = Button(
-          content = content.Text(messages("confirm.delete.button.cancel")),
-          inputType = Some("submit"),
-          attributes = Map("formaction" -> backLink.path),
-          classes = "govuk-button--secondary"
-        )
-
-        val confirmHref =
-          uk.gov.hmrc.gform.gform.routes.DeleteFormController.confirmDeleteOnExit(formTemplate._id, maybeAccessCode)
-
         Future.successful(
-          Ok(confirm_form_delete(cache.formTemplate, frontendAppConfig, backLink, confirmHref, cancelButton))
+          Ok(
+            confirm_form_delete(
+              formTemplate,
+              frontendAppConfig,
+              backLink,
+              confirmHref(formTemplate._id, maybeAccessCode, sectionNumber, sectionTitle4Ga),
+              new ConfirmDeletePage(confirmDeleteForm)
+            )
+          )
         )
     }
 
-  def confirmDeleteOnExit(formTemplateId: FormTemplateId, maybeAccessCode: Option[AccessCode]): Action[AnyContent] =
+  private def confirmHref(
+    formTemplateId: FormTemplateId,
+    maybeAccessCode: Option[AccessCode],
+    sectionNumber: Option[SectionNumber],
+    sectionTitle4Ga: Option[SectionTitle4Ga]
+  ) =
+    uk.gov.hmrc.gform.gform.routes.DeleteFormController
+      .confirmDeleteOnExit(formTemplateId, maybeAccessCode, sectionNumber, sectionTitle4Ga)
+
+  def confirmDeleteOnExit(
+    formTemplateId: FormTemplateId,
+    maybeAccessCode: Option[AccessCode],
+    sectionNumber: Option[SectionNumber],
+    sectionTitle4Ga: Option[SectionTitle4Ga]
+  ): Action[AnyContent] =
     auth
       .authAndRetrieveForm[SectionSelectorType.Normal](formTemplateId, maybeAccessCode, OperationWithForm.DeleteForm) {
-        implicit request => l => cache => sse => formModelOptics =>
-          logger.info(s"Deleting form $formTemplateId")
-          fastForwardService.deleteForm(formTemplateId, cache, QueryParams.empty)
+        implicit request => implicit l => cache => sse => formModelOptics =>
+          val cancelCall = uk.gov.hmrc.gform.gform.routes.DeleteFormController
+            .cancelConfirmation(formTemplateId, maybeAccessCode, sectionNumber, sectionTitle4Ga)
+          confirmDeleteForm
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future.successful(
+                  BadRequest(
+                    confirm_form_delete(
+                      cache.formTemplate,
+                      frontendAppConfig,
+                      cancelCall,
+                      confirmHref(formTemplateId, maybeAccessCode, sectionNumber, sectionTitle4Ga),
+                      new ConfirmDeletePage(formWithErrors)
+                    )
+                  )
+                ),
+              {
+                case "yes" =>
+                  logger.info(s"Deleting form $formTemplateId")
+                  fastForwardService.deleteForm(formTemplateId, cache, QueryParams.empty)
+                case _ => Future.successful(Redirect(cancelCall))
+              }
+            )
       }
 
   def cancelConfirmation(
