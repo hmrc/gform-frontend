@@ -876,7 +876,7 @@ object SummaryRenderingService {
         val rows = Map(
           (messages("submission.date"), formattedTime),
           (messages("submission.reference"), sd.submission.submissionRef.toString),
-          (messages("submission.mark"), PdfHelper.insertZeroWidthSpace(sd.hashedValue))
+          (messages("submission.mark"), PdfHelper.insertZeroWidthSpaceBetweenAll(sd.hashedValue))
         )
 
         submisssionDetails(messages("submission.details"), rows)

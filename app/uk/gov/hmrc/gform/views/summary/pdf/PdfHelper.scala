@@ -25,22 +25,28 @@ import scala.jdk.CollectionConverters.CollectionHasAsScala
 
 object PdfHelper {
   def renderAddToListSummaryHtml(value: String): XmlFormat.Appendable = {
+    val converted = convertBolds(value)
+
     val newLineDelimiters = List("<br>", "<br/>", "\n\n")
-    val maybeDelimiter = newLineDelimiters.find(value.contains)
+    val maybeDelimiter = newLineDelimiters.find(converted.contains)
 
     val lines: Array[String] = maybeDelimiter match {
-      case Some(delimiter) => value.split(delimiter)
-      case None            => Array(value)
+      case Some(delimiter) => converted.split(delimiter)
+      case None            => Array(converted)
     }
 
     XmlFormat.fill(
       lines.toList.flatMap { line =>
         List(
-          XmlFormat.raw(s"<fo:block keep-together.within-column='always'>${(convertFOP(line.trim))}</fo:block>")
+          XmlFormat.raw(s"""<fo:block font-weight="normal" font-size="11px" line-height="15pt">${convertFOP(
+            line.trim
+          )}</fo:block>""")
         )
       }
     )
   }
+
+  private def convertBolds(s: String): String = s.replaceAll("\\*\\*+\\s*(.*?)\\s*\\*\\*+", "<b>$1</b>")
 
   def sanitiseHtml(input: String): String =
     insertZeroWidthSpace(StringEscapeUtils.unescapeHtml4(input))
@@ -49,6 +55,9 @@ object PdfHelper {
   //Possible solutions: insert some zero-width spaces &#x200B; in the text
   def insertZeroWidthSpace(input: String): String =
     input.replaceAll(" ", " \u200B")
+
+  def insertZeroWidthSpaceBetweenAll(input: String): String =
+    input.map(c => s"$c\u200B").mkString
 
   def convertFOP(html: String): String = {
     val document = Jsoup.parse(html)
