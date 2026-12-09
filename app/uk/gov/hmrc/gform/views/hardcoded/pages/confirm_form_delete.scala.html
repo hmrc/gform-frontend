@@ -17,7 +17,7 @@
 @import uk.gov.hmrc.gform.config.FrontendAppConfig
 @import uk.gov.hmrc.gform.gform.ConfirmDeletePage
 @import uk.gov.hmrc.gform.sharedmodel.formtemplate.FormTemplate
-@import uk.gov.hmrc.gform.views.html.{main_template, page_heading}
+@import uk.gov.hmrc.gform.views.html.main_template
 @import uk.gov.hmrc.govukfrontend.views.html.components.FormWithCSRF
 
 @(
@@ -56,11 +56,7 @@
     @govukErrorSummary(confirmDeletePage.errorSummary)
   }
 
-  @page_heading(heading, None)
-
   @formWithCSRF(action = confirmHref, 'novalidate -> "novalidate", 'id -> "gf-form") {
-
-    <div class="govuk-body">@messages("confirm.delete.body")</div>
 
     @confirmDeletePage.render
 
