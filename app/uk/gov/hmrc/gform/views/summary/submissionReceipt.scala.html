@@ -58,7 +58,7 @@
 }
 
 @main_template(
-  title = messages("submission.receipt"),
+  title = messages("submission.receipt.title"),
   caption = caption,
   formTemplate = formTemplate,
   frontendAppConfig = frontendAppConfig,
@@ -69,18 +69,10 @@
 ) {
 
     @fullMainContent {
-
         @hmrcPageHeading(PageHeading(
-            text = messages("submission.receipt"),
+            text = messages("submission.receipt", formTemplate.formName.value),
             headingClasses = Some("govuk-heading-l"),
-            language = Some(l.langADTToString),
-            classes = Some("govuk-!-display-none-print")
-        ))
-        @hmrcPageHeading(PageHeading(
-            text = messages("submission.receipt") + " - " + formTemplate.formName.value,
-            headingClasses = Some("govuk-heading-l"),
-            language = Some(l.langADTToString),
-            classes = Some("gform-print-only")
+            language = Some(l.langADTToString)
         ))
     }
 
