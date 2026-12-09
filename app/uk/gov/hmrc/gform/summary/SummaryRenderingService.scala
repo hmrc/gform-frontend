@@ -924,9 +924,7 @@ object SummaryRenderingService {
   }
 
   def renderAddToListSummaryItemBody(content: String) = {
-
-    val converted = PdfHelper.renderAddToListSummaryHtml(content)
-
-    addToListSummaryItemBody(converted)
+    val converted = PdfHelper.convertFOP(markDownParser(content).body, Some("font-size='11px' line-height='15pt'"))
+    addToListSummaryItemBody(XmlFormat.raw(converted))
   }
 }

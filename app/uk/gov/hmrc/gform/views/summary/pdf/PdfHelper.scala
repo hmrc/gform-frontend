@@ -19,35 +19,10 @@ package uk.gov.hmrc.gform.views.summary.pdf
 import org.apache.commons.text.StringEscapeUtils
 import org.jsoup.Jsoup
 import org.jsoup.nodes.{ Element, TextNode }
-import play.twirl.api.XmlFormat
 
 import scala.jdk.CollectionConverters.CollectionHasAsScala
 
 object PdfHelper {
-  def renderAddToListSummaryHtml(value: String): XmlFormat.Appendable = {
-    val converted = convertBolds(value)
-
-    val newLineDelimiters = List("<br>", "<br/>", "\n\n")
-    val maybeDelimiter = newLineDelimiters.find(converted.contains)
-
-    val lines: Array[String] = maybeDelimiter match {
-      case Some(delimiter) => converted.split(delimiter)
-      case None            => Array(converted)
-    }
-
-    XmlFormat.fill(
-      lines.toList.flatMap { line =>
-        List(
-          XmlFormat.raw(s"""<fo:block font-weight="normal" font-size="11px" line-height="15pt">${convertFOP(
-            line.trim
-          )}</fo:block>""")
-        )
-      }
-    )
-  }
-
-  private def convertBolds(s: String): String = s.replaceAll("\\*\\*+\\s*(.*?)\\s*\\*\\*+", "<b>$1</b>")
-
   def sanitiseHtml(input: String): String =
     insertZeroWidthSpace(StringEscapeUtils.unescapeHtml4(input))
 
@@ -59,18 +34,22 @@ object PdfHelper {
   def insertZeroWidthSpaceBetweenAll(input: String): String =
     input.map(c => s"$c\u200B").mkString
 
-  def convertFOP(html: String): String = {
+  def convertFOP(html: String): String = convertFOP(html, None)
+
+  def convertFOP(html: String, maybePStyle: Option[String]): String = {
+    implicit val pStyle: Option[String] = maybePStyle
     val document = Jsoup.parse(html)
     val element = document.body()
     convertElement(element)
   }
 
-  private def convertElement(element: Element): String =
+  private def convertElement(element: Element)(implicit maybePStyle: Option[String]): String = {
+    val pStyle = maybePStyle.getOrElse("padding-before='0.2cm'")
     element.tagName() match {
       case "div" =>
         s"<fo:block role='Div'>${convertChildren(element)}</fo:block>"
       case "p" =>
-        s"<fo:block role='P' padding-before='0.2cm'>${convertChildren(element)}</fo:block>"
+        s"<fo:block role='P' $pStyle>${convertChildren(element)}</fo:block>"
       case "b" | "strong" =>
         s"<fo:inline font-weight='bold'>${convertChildren(element)}</fo:inline>"
       case "i" | "em" =>
@@ -111,8 +90,9 @@ object PdfHelper {
       case _ =>
         convertChildren(element)
     }
+  }
 
-  private def convertChildren(element: Element): String =
+  private def convertChildren(element: Element)(implicit maybePStyle: Option[String]): String =
     element
       .childNodes()
       .asScala
@@ -123,7 +103,7 @@ object PdfHelper {
       }
       .mkString
 
-  private def liConvertChildren(element: Element): String =
+  private def liConvertChildren(element: Element)(implicit maybePStyle: Option[String]): String =
     element
       .childNodes()
       .asScala
