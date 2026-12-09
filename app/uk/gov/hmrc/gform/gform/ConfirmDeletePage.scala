@@ -25,6 +25,8 @@ import uk.gov.hmrc.govukfrontend.views.html.components.{ ErrorMessage, GovukRadi
 import uk.gov.hmrc.govukfrontend.views.html.helpers.{ GovukFormGroup, GovukHintAndErrorMessage }
 import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
 import uk.gov.hmrc.govukfrontend.views.viewmodels.errorsummary.{ ErrorLink, ErrorSummary }
+import uk.gov.hmrc.govukfrontend.views.viewmodels.fieldset.{ Fieldset, Legend }
+import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
 import uk.gov.hmrc.govukfrontend.views.viewmodels.radios.{ RadioItem, Radios }
 
 object ConfirmDeletePage {
@@ -48,7 +50,7 @@ class ConfirmDeletePage(
 
     val errorsHtml: Seq[ErrorLink] = form.errors.map { error =>
       ErrorLink(
-        href = Some("#" + error.key),
+        href = Some("#yes"),
         content = Text(messages(s"${error.key}.${error.message}"))
       )
     }
@@ -75,6 +77,7 @@ class ConfirmDeletePage(
       ("no"  -> s"$ConfirmDeleteKey.no")
     ).map { case (value, label) =>
       RadioItem(
+        id = Some(value),
         value = Some(value),
         content = Text(messages(label))
       )
@@ -83,6 +86,18 @@ class ConfirmDeletePage(
     val radios = Radios(
       errorMessage = errorMessage,
       name = ConfirmDeleteKey,
+      fieldset = Some(
+        Fieldset(
+          legend = Some(
+            Legend(
+              content = Text(messages(s"$ConfirmDeleteKey.title")),
+              classes = "govuk-fieldset__legend--l",
+              isPageHeading = true
+            )
+          )
+        )
+      ),
+      hint = Some(Hint(content = Text(messages(s"$ConfirmDeleteKey.body")))),
       items = items,
       classes = "govuk-radios--inline"
     )
