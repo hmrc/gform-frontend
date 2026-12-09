@@ -533,7 +533,8 @@ submission.date=Dyddiad y cyflwyniad
 submission.reference=Cyfeirnod y cyflwyniad
 submission.mark=Marc y cyflwyniad
 submission.details=Manylion y cyflwyniad
-submission.receipt=Derbynneb y cyflwyniad
+submission.receipt=Eich atebion ar gyfer ‘{0}’
+submission.receipt.title=Eich atebion
 
 button.print=Argraffu’r dudalen hon
 
