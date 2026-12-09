@@ -701,8 +701,10 @@ uploadedFile.limitExceed.p3=Unwaith i chi uwchlwytho ffeiliau sydd â maint cyfu
 #confirm delete saved form
 confirm.delete.title=Ydych chi’n siŵr eich bod chi eisiau dileu’r ffurflen hon?
 confirm.delete.body=Byddwch yn colli’r holl atebion rydych chi wedi’u nodi. Ni allwch ddadwneud hyn.
-confirm.delete.button.confirm=Dileu’r ffurflen hon
-confirm.delete.button.cancel=Canslo
+confirm.delete.button.confirm=Parhau
+confirm.delete.yes=Ydw
+confirm.delete.no=Na
+confirm.delete.error.required=Dewiswch ‘ydw’ os ydych eisiau dileu’r ffurflen hon
 
 # This is taken from https://github.com/hmrc/sca-wrapper/blob/main/sca-wrapper-play-30/src/main/resources/messages.cy
 sca-wrapper.fallback.menu.home = Hafan y cyfrif
