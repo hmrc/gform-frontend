@@ -470,9 +470,9 @@ summary.label.optional=(optional)
 ack.title={0} submitted
 ack.submissionReference=Your reference is
 ack.beforeYouGo=Before you go
-ack.feedbackText1=We use feedback to make our services better. Please take the
-ack.feedbackLink=feedback survey
-ack.feedbackText2=now
+ack.feedbackText1=Your feedback helps us make our service better.
+ack.feedbackLink=Take a short survey
+ack.feedbackText2=to share your feedback on this service.
 
 # Access code links
 accessCodeLinks.p1=The following {0}s have been saved for you to continue:
