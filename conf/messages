@@ -555,8 +555,7 @@ submission.date=Submission date
 submission.reference=Submission reference
 submission.mark=Submission mark
 submission.details=Submission details
-submission.receipt=Your answers for ‘{0}’
-submission.receipt.title=Your answers
+submission.receipt=The answers you sent
 
 button.print=Print this page
 
