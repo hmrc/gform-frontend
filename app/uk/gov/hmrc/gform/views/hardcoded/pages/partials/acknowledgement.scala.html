@@ -19,6 +19,8 @@
 @import uk.gov.hmrc.gform.views.html.form.FormWithoutCSRF
 @import uk.gov.hmrc.govukfrontend.views.html.components.GovukPanel
 @import uk.gov.hmrc.gform.sharedmodel.AccessCode
+@import uk.gov.hmrc.gform.gform.routes.AcknowledgementController
+@import uk.gov.hmrc.gform.views.html.hardcoded.pages.partials.feedback
 
 @* NOTE!!!! formTemplateId may not be the same as formTemplate._id due to versioning *@
 
@@ -56,17 +58,8 @@
       @snippets
   }
 
-  @if(formTemplate.destinations.displayFeedbackLink) {
-    <h2 class="govuk-heading-l">
-      @messages("ack.beforeYouGo")
-    </h2>
-
-    <p class="govuk-body">
-      @messages("ack.feedbackText1")
-      <a
-        href="@uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplateId, accessCode).url"
-	class="govuk-link">@messages("ack.feedbackLink")</a>
-      @messages("ack.feedbackText2").
-    </p>
-  }
+  @feedback(
+    displayFeedbackLink = formTemplate.destinations.displayFeedbackLink,
+    feedbackHref = AcknowledgementController.exitSurvey(formTemplateId, accessCode).url
+  )
 }

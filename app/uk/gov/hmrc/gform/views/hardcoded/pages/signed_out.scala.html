@@ -17,6 +17,8 @@
 @import uk.gov.hmrc.gform.config.FrontendAppConfig
 
 @import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BetaBanner, FormTemplate }
+@import uk.gov.hmrc.gform.gform.routes.AcknowledgementController
+@import uk.gov.hmrc.gform.views.html.hardcoded.pages.partials.feedback
 
 @(
         formTemplate: FormTemplate,
@@ -45,17 +47,8 @@
 
   <p class="govuk-body"><a href="@signBackInURL" class="govuk-link">@messages("linkText.signBackIn")</a></p>
 
-  @if(formTemplate.destinations.displayFeedbackLink) {
-    <h2 class="govuk-heading-m">
-      @messages("ack.beforeYouGo")
-    </h2>
-
-    <p class="govuk-body">
-      @messages("ack.feedbackText1")
-      <a
-        href="@uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplate._id, None).url"
-        class="govuk-link">@messages("ack.feedbackLink")</a>
-      @messages("ack.feedbackText2").
-    </p>
-  }
+  @feedback(
+    displayFeedbackLink = formTemplate.destinations.displayFeedbackLink,
+    feedbackHref = AcknowledgementController.exitSurvey(formTemplate._id, None).url
+  )
 }
