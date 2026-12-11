@@ -14,19 +14,23 @@
  * limitations under the License.
  *@
 
+@import uk.gov.hmrc.gform.sharedmodel.formtemplate.FormTemplateId
+
 @(
   displayFeedbackLink: Boolean,
-  feedbackHref: String
+  formTemplateId: FormTemplateId,
+  headingClass: String = "govuk-heading-m"
 )(implicit messages: Messages)
 
 @if(displayFeedbackLink) {
-  <h2 class="govuk-heading-l">
+  <h2 class="@headingClass">
     @messages("ack.beforeYouGo")
   </h2>
 
   <p class="govuk-body">
     @messages("ack.feedbackText1")
-    <a href="@feedbackHref" class="govuk-link">@messages("ack.feedbackLink")</a>
+    <a href="@uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplateId).url"
+       class="govuk-link">@messages("ack.feedbackLink")</a>
     @messages("ack.feedbackText2").
   </p>
 }

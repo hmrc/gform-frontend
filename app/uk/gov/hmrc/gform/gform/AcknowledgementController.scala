@@ -137,8 +137,7 @@ class AcknowledgementController(
     }
 
   def exitSurvey(
-    formTemplateId: FormTemplateId,
-    maybeAccessCode: Option[AccessCode]
+    formTemplateId: FormTemplateId
   ): Action[AnyContent] = {
     val continueUrl = formTemplateId match {
       case (FormTemplateId(formId)) => Some(s"/feedback/GFORMS.$formId")

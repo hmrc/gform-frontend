@@ -66,7 +66,7 @@ class AcknowledgementSuite extends FunSuite with ExampleData {
     )
 
     val doc = renderWith(destinations)
-    val expectedHref = uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplateId, None).url
+    val expectedHref = uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplateId).url
     val feedbackLink = doc.select("a.govuk-link[href*=\"/exit-survey/\"]").first()
 
     assertEquals(doc.select("h2.govuk-heading-l").text(), "Before you go")
@@ -86,7 +86,7 @@ class AcknowledgementSuite extends FunSuite with ExampleData {
 
     val doc = renderWith(destinations)
 
-    assertEquals(doc.select("h2.govuk-heading-m").text(), "")
+    assertEquals(doc.select("h2.govuk-heading-l").text(), "")
     assertEquals(doc.select("a.govuk-link[href*=\"/exit-survey/\"]").size(), 0)
     assert(!clue(doc.text()).contains("Your feedback helps us make our service better."))
     assert(!clue(doc.text()).contains("Take a short survey"))

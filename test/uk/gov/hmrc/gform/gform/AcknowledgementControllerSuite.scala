@@ -86,8 +86,7 @@ class AcknowledgementControllerSuite extends FunSuite {
 
     val result = controller
       .exitSurvey(
-        formTemplateId = FormTemplateId("test-id"),
-        maybeAccessCode = None
+        formTemplateId = FormTemplateId("test-id")
       )
       .apply(FakeRequest())
 
