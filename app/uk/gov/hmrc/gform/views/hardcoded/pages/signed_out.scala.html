@@ -48,7 +48,6 @@
   <p class="govuk-body"><a href="@signBackInURL" class="govuk-link">@messages("linkText.signBackIn")</a></p>
 
   @feedback(
-    displayFeedbackLink = formTemplate.destinations.displayFeedbackLink,
-    formTemplateId = formTemplate._id
+    formTemplate = formTemplate
   )
 }
