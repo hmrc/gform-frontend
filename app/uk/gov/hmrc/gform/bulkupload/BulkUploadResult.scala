@@ -24,16 +24,15 @@ sealed trait BulkUploadResult extends Product with Serializable {
     case BulkUploadResult.Ok(data) => false
     case BulkUploadResult.Error(_) => true
   }
-  def merge(): List[List[String]] = this match {
+  def merge(): List[Map[String, String]] = this match {
     case BulkUploadResult.Ok(data) => data
-    case BulkUploadResult.Error(_) => List.empty[List[String]]
+    case BulkUploadResult.Error(_) => List.empty[Map[String, String]]
   }
 }
 
 object BulkUploadResult {
-  case class Ok(data: List[List[String]]) extends BulkUploadResult
+  case class Ok(data: List[Map[String, String]]) extends BulkUploadResult
   case class Error(error: String) extends BulkUploadResult
 
   implicit val format: OFormat[BulkUploadResult] = derived.oformat()
-
 }

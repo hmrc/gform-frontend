@@ -111,10 +111,10 @@ class BulkUploadController(
         val (formComponent, bulkUpload, caption) =
           formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
 
-        val data: List[List[String]] =
+        val data: List[Map[String, String]] =
           cache.form.thirdPartyData.bulkUploadLookup
             .flatMap(_.get(formComponentId))
-            .fold(List.empty[List[String]])(_.merge())
+            .fold(List.empty[Map[String, String]])(_.merge())
 
         val validationErrors = BulkUploadValidator.validate(bulkUpload, data)
 
@@ -182,7 +182,7 @@ class BulkUploadController(
     formModelOptics: FormModelOptics,
     cache: AuthCacheWithForm,
     formComponentId: FormComponentId,
-    columnIndex: ColumnIndex,
+    columnId: ColumnId,
     rowIndex: RowIndex,
     sectionNumber: SectionNumber,
     maybeAccessCode: Option[AccessCode],
@@ -191,7 +191,7 @@ class BulkUploadController(
     val (formComponent, bulkUpload, caption) =
       formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
 
-    val column: SpreadsheetColumn = bulkUpload.columnFor(columnIndex)
+    val column: SpreadsheetColumn = bulkUpload.columnFor(columnId)
 
     val backHref: Call = uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController.renderUploadedData(
       cache.formTemplate._id,
@@ -206,7 +206,7 @@ class BulkUploadController(
       maybeAccessCode,
       formComponentId,
       sectionNumber,
-      columnIndex,
+      columnId,
       rowIndex,
       fastForward
     )
@@ -229,7 +229,7 @@ class BulkUploadController(
     maybeAccessCode: Option[AccessCode],
     formComponentId: FormComponentId,
     sectionNumber: SectionNumber,
-    columnIndex: ColumnIndex,
+    columnId: ColumnId,
     rowIndex: RowIndex,
     fastForward: List[FastForward]
   ): Action[AnyContent] =
@@ -238,7 +238,7 @@ class BulkUploadController(
         val (formComponent, bulkUpload, caption) =
           formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
 
-        val column: SpreadsheetColumn = bulkUpload.columnFor(columnIndex)
+        val column: SpreadsheetColumn = bulkUpload.columnFor(columnId)
 
         column.`type` match {
           case ColumnType.Text =>
@@ -255,7 +255,7 @@ class BulkUploadController(
                     formModelOptics,
                     cache,
                     formComponentId,
-                    columnIndex,
+                    columnId,
                     rowIndex,
                     sectionNumber,
                     maybeAccessCode,
@@ -265,7 +265,7 @@ class BulkUploadController(
                 },
                 validText =>
                   bulkUploadService
-                    .changeCell(validText, columnIndex, rowIndex, formComponentId, cache.form, maybeAccessCode)
+                    .changeCell(validText, ColumnId(column.id), rowIndex, formComponentId, cache.form, maybeAccessCode)
                     .map(_ =>
                       Redirect(
                         uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController.renderUploadedData(
@@ -298,7 +298,7 @@ class BulkUploadController(
                     formModelOptics,
                     cache,
                     formComponentId,
-                    columnIndex,
+                    columnId,
                     rowIndex,
                     sectionNumber,
                     maybeAccessCode,
@@ -311,7 +311,7 @@ class BulkUploadController(
                   val validData: String = validDate.toLocalDate.format(bulkUploadDateFormatter)
 
                   bulkUploadService
-                    .changeCell(validData, columnIndex, rowIndex, formComponentId, cache.form, maybeAccessCode)
+                    .changeCell(validData, ColumnId(column.id), rowIndex, formComponentId, cache.form, maybeAccessCode)
                     .map(_ =>
                       Redirect(
                         uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController.renderUploadedData(
@@ -341,7 +341,7 @@ class BulkUploadController(
                 bulkUploadService
                   .changeCell(
                     value,
-                    columnIndex,
+                    ColumnId(column.id),
                     rowIndex,
                     formComponentId,
                     cache.form,
@@ -367,7 +367,7 @@ class BulkUploadController(
                   formModelOptics,
                   cache,
                   formComponentId,
-                  columnIndex,
+                  columnId,
                   rowIndex,
                   sectionNumber,
                   maybeAccessCode,
@@ -413,13 +413,15 @@ class BulkUploadController(
     maybeAccessCode: Option[AccessCode],
     formComponentId: FormComponentId,
     sectionNumber: SectionNumber,
-    columnIndex: ColumnIndex,
+    columnId: ColumnId,
     rowIndex: RowIndex,
     fastForward: List[FastForward]
   ): Action[AnyContent] =
     auth.authAndRetrieveForm[SectionSelectorType.Normal](formTemplateId, maybeAccessCode, OperationWithForm.EditForm) {
       implicit request => implicit l => cache => implicit sse => formModelOptics =>
-        val dataToFix = cache.form.thirdPartyData.bulkUploadForCell(formComponentId, columnIndex, rowIndex)
+        val (_, bulkUpload, _) = formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
+        val column: SpreadsheetColumn = bulkUpload.columnFor(columnId)
+        val dataToFix = cache.form.thirdPartyData.bulkUploadForCell(formComponentId, ColumnId(column.id), rowIndex)
 
         val result = renderChangeRowPage(
           dataToFix,
@@ -429,7 +431,7 @@ class BulkUploadController(
           formModelOptics,
           cache,
           formComponentId,
-          columnIndex,
+          columnId,
           rowIndex,
           sectionNumber,
           maybeAccessCode,
@@ -518,9 +520,11 @@ class BulkUploadController(
     formComponentId: FormComponentId,
     cache: AuthCacheWithForm
   ): String = {
-    val primaryIndex = bulkUpload.spreadsheet.indexWhere(_.isPrimary())
+    val primaryColumn = bulkUpload.spreadsheet
+      .find(_.isPrimary())
+      .getOrElse(throw new Exception(s"No primary column defined for bulk upload '$formComponentId'"))
 
-    cache.form.thirdPartyData.bulkUploadForCell(formComponentId, ColumnIndex(primaryIndex), rowIndex)
+    cache.form.thirdPartyData.bulkUploadForCell(formComponentId, ColumnId(primaryColumn.id), rowIndex)
   }
 
   def askConfirmationToRemoveRow(

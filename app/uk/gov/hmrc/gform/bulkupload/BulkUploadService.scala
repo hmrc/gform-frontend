@@ -35,7 +35,7 @@ sealed trait BulkUploadService[F[_]] {
 
   def changeCell(
     data: String,
-    columnIndex: ColumnIndex,
+    columnId: ColumnId,
     rowIndex: RowIndex,
     formComponentId: FormComponentId,
     form: Form,
@@ -83,7 +83,7 @@ object BulkUploadService {
 
     def changeCell(
       data: String,
-      columnIndex: ColumnIndex,
+      columnId: ColumnId,
       rowIndex: RowIndex,
       formComponentId: FormComponentId,
       form: Form,
@@ -103,15 +103,13 @@ object BulkUploadService {
               )
             )
 
-          val _ = row
-            .lift(columnIndex.index)
-            .getOrElse(
-              throw new IndexOutOfBoundsException(
-                s"Invalid column index: ${columnIndex.index} for formComponentId: '$formComponentId'"
-              )
+          if (!row.contains(columnId.value)) {
+            throw new NoSuchElementException(
+              s"Invalid column id: '${columnId.value}' for formComponentId: '$formComponentId'"
             )
+          }
 
-          val rowsDataUpd = rowsData.updated(rowIndex.index, row.updated(columnIndex.index, data))
+          val rowsDataUpd = rowsData.updated(rowIndex.index, row.updated(columnId.value, data))
 
           updateBulkUploadData(BulkUploadResult.Ok(rowsDataUpd), form, maybeAccessCode, formComponentId)
         case BulkUploadResult.Error(_) => Future.successful(())
