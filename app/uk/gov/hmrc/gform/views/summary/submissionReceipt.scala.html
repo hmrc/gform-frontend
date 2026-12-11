@@ -58,7 +58,7 @@
 }
 
 @main_template(
-  title = messages("submission.receipt.title"),
+  title = messages("submission.receipt"),
   caption = caption,
   formTemplate = formTemplate,
   frontendAppConfig = frontendAppConfig,
@@ -70,7 +70,7 @@
 
     @fullMainContent {
         @hmrcPageHeading(PageHeading(
-            text = messages("submission.receipt", formTemplate.formName.value),
+            text = messages("submission.receipt"),
             headingClasses = Some("govuk-heading-l"),
             language = Some(l.langADTToString)
         ))
