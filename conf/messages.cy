@@ -456,9 +456,9 @@ summary.label.optional=(dewisol)
 ack.title={0} wedi’i chyflwyno
 ack.submissionReference=Eich cyfeirnod yw
 ack.beforeYouGo=Cyn i chi fynd
-ack.feedbackText1=Rydym yn defnyddio adborth i wella ein gwasanaethau. Cwblhewch yr
-ack.feedbackLink=arolwg adborth
-ack.feedbackText2=nawr
+ack.feedbackText1=Mae'ch adborth yn ein helpu i wella ein gwasanaeth.
+ack.feedbackLink=Llenwch ein harolwg
+ack.feedbackText2=i rannu'ch adborth ar y gwasanaeth.
 
 # Access code start page
 accessCode.formAccessCodeForAgents=cod mynediad

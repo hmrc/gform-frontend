@@ -89,7 +89,7 @@ GET           /form/delete-file/:formTemplateId/:maybeAccessCode/:sectionCursor/
 GET           /form/request-removal/:formTemplateId/:maybeAccessCode/:sectionNumber/:fileComponentId             uk.gov.hmrc.gform.objectStore.ObjectStoreController.requestRemoval(formTemplateId: FormTemplateId, maybeAccessCode: Option[AccessCode], sectionNumber: SectionNumber, fileComponentId: FileComponentId)
 GET           /form/confirm-removal/:formTemplateId/:maybeAccessCode/:sectionNumber/:fileComponentId             uk.gov.hmrc.gform.objectStore.ObjectStoreController.confirmRemoval(formTemplateId: FormTemplateId, maybeAccessCode: Option[AccessCode], sectionNumber: SectionNumber, fileComponentId: FileComponentId)
 
-GET           /exit-survey/:formTemplateId                                                                       uk.gov.hmrc.gform.gform.AcknowledgementController.exitSurvey(formTemplateId: FormTemplateId, maybeAccessCode: Option[AccessCode])
+GET           /exit-survey/:formTemplateId                                                                       uk.gov.hmrc.gform.gform.AcknowledgementController.exitSurvey(formTemplateId: FormTemplateId)
 
 
 GET           /language/:lang                                                                                    uk.gov.hmrc.gform.gform.LanguageSwitchController.switchToLanguageNoDataChange(lang: String)

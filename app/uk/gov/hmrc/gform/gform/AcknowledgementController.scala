@@ -136,14 +136,21 @@ class AcknowledgementController(
       }
     }
 
-  def exitSurvey(formTemplateId: FormTemplateId, maybeAccessCode: Option[AccessCode]): Action[AnyContent] =
+  def exitSurvey(
+    formTemplateId: FormTemplateId
+  ): Action[AnyContent] = {
+    val continueUrl = formTemplateId match {
+      case (FormTemplateId(formId)) => Some(s"/feedback/GFORMS.$formId")
+    }
+
     Action.async { _ =>
       Future.successful(
         Redirect(
-          frontendAppConfig.getBasGatewayFrontendSignOutUrl(Option(s"/feedback/${formTemplateId.value}"))
+          frontendAppConfig.getBasGatewayFrontendSignOutUrl(continueUrl)
         )
       )
     }
+  }
 
   def htmlReceipt(
     maybeAccessCode: Option[AccessCode],
