@@ -31,7 +31,7 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.table.{ HeadCell, TableRow }
 class ConfirmDataPage(
   formComponent: FormComponent,
   formFieldValidationResult: FormFieldValidationResult,
-  data: List[List[String]],
+  data: List[Map[String, String]],
   bulkUpload: BulkUpload
 )(implicit
   messages: Messages,
@@ -62,9 +62,9 @@ class ConfirmDataPage(
   }
 
   val rows: List[Seq[TableRow]] = data.map(row =>
-    row.map(cell =>
+    bulkUpload.spreadsheet.map(column =>
       TableRow(
-        content = Text(cell)
+        content = Text(row.getOrElse(column.id, ""))
       )
     )
   )

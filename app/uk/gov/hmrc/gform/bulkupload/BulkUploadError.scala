@@ -17,11 +17,11 @@
 package uk.gov.hmrc.gform.bulkupload
 
 case class BulkUploadError(
-  columnIndex: ColumnIndex,
+  columnId: ColumnId,
   rowIndex: RowIndex,
   error: String,
   data: List[String]
 )
 
-case class ColumnIndex(index: Int) extends AnyVal
+case class ColumnId(value: String) extends AnyVal
 case class RowIndex(index: Int) extends AnyVal
