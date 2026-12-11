@@ -105,7 +105,7 @@ object BulkPageError {
           maybeAccessCode,
           formComponentId,
           sectionNumber,
-          bulkUploadError.columnIndex,
+          bulkUploadError.columnId,
           bulkUploadError.rowIndex,
           fastForward
         )

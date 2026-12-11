@@ -24,41 +24,44 @@ import uk.gov.hmrc.gform.commons.BigDecimalUtil
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnType }
 
 object BulkUploadValidator {
-  def validate(bulkUpload: BulkUpload, data: List[List[String]])(implicit messages: Messages): List[BulkUploadError] = {
+  def validate(bulkUpload: BulkUpload, data: List[Map[String, String]])(implicit
+    messages: Messages
+  ): List[BulkUploadError] = {
     val validationResults: List[Validated[BulkUploadError, Unit]] =
-      data.zipWithIndex.flatMap { case (row, index) =>
-        val validationResults: List[Validated[(ColumnIndex, String), Unit]] =
-          row.zip(bulkUpload.spreadsheet).zipWithIndex.map { case ((cellValue, column), columnIdx) =>
+      data.zipWithIndex.flatMap { case (rowMap, index) =>
+        val row: List[String] = bulkUpload.spreadsheet.map(column => rowMap.getOrElse(column.id, ""))
+        val validationResults: List[Validated[(ColumnId, String), Unit]] =
+          row.zip(bulkUpload.spreadsheet).map { case (cellValue, column) =>
             if (!column.mandatory && cellValue.trim.isEmpty) {
-              Valid(()): Validated[(ColumnIndex, String), Unit]
+              Valid(()): Validated[(ColumnId, String), Unit]
             } else {
-              val columnIndex = ColumnIndex(columnIdx)
+              val columnId = ColumnId(column.id)
               if (!bulkUpload.strict)
-                Valid(()): Validated[(ColumnIndex, String), Unit]
+                Valid(()): Validated[(ColumnId, String), Unit]
               else if (cellValue.trim.isEmpty)
-                Invalid(columnIndex -> messages("bulk.upload.cell.mandatory", column.title))
+                Invalid(columnId -> messages("bulk.upload.cell.mandatory", column.title))
               else
                 column.`type` match {
                   case ColumnType.Text =>
-                    Valid(()): Validated[(ColumnIndex, String), Unit]
+                    Valid(()): Validated[(ColumnId, String), Unit]
                   case ColumnType.Date =>
                     Validated
                       .catchNonFatal(LocalDate.parse(cellValue, BulkUploadConstant.bulkUploadDateFormatter))
-                      .leftMap(_ => columnIndex -> messages("bulk.upload.cell.not.date", column.title, cellValue))
+                      .leftMap(_ => columnId -> messages("bulk.upload.cell.not.date", column.title, cellValue))
                       .map(_ => ())
                   case ColumnType.Number =>
                     BigDecimalUtil
                       .toBigDecimalSafe(cellValue)
-                      .fold[Validated[(ColumnIndex, String), Unit]](
-                        Invalid(columnIndex -> messages("bulk.upload.cell.not.number", column.title, cellValue))
+                      .fold[Validated[(ColumnId, String), Unit]](
+                        Invalid(columnId -> messages("bulk.upload.cell.not.number", column.title, cellValue))
                       )(_ => Valid(()))
                 }
             }
           }
 
         validationResults.map { validated =>
-          validated.leftMap { case (columnIndex, error) =>
-            BulkUploadError(columnIndex, RowIndex(index), error, row)
+          validated.leftMap { case (columnId, error) =>
+            BulkUploadError(columnId, RowIndex(index), error, row)
           }
         }
       }

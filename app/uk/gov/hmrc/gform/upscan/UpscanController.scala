@@ -89,7 +89,9 @@ class UpscanController(
 
             if (hasExpectedHeaders) {
               val updatedRows = rows.map { row =>
-                templateTitles.map(title => row.lift(headers.indexOf(title)).getOrElse(""))
+                bulkUpload.spreadsheet.map { column =>
+                  column.id -> row.lift(headers.indexOf(column.title)).getOrElse("")
+                }.toMap
               }
 
               form.copy(
