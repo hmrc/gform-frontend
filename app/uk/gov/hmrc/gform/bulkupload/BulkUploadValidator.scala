@@ -33,25 +33,26 @@ object BulkUploadValidator {
               Valid(()): Validated[(ColumnIndex, String), Unit]
             } else {
               val columnIndex = ColumnIndex(columnIdx)
-              column.`type` match {
-                case ColumnType.Text =>
-                  if (cellValue.trim.isEmpty) {
-                    Invalid(columnIndex -> messages("bulk.upload.cell.mandatory", column.title))
-                  } else {
+              if (!bulkUpload.strict)
+                Valid(()): Validated[(ColumnIndex, String), Unit]
+              else if (cellValue.trim.isEmpty)
+                Invalid(columnIndex -> messages("bulk.upload.cell.mandatory", column.title))
+              else
+                column.`type` match {
+                  case ColumnType.Text =>
                     Valid(()): Validated[(ColumnIndex, String), Unit]
-                  }
-                case ColumnType.Date =>
-                  Validated
-                    .catchNonFatal(LocalDate.parse(cellValue, BulkUploadConstant.bulkUploadDateFormatter))
-                    .leftMap(_ => columnIndex -> messages("bulk.upload.cell.not.date", column.title, cellValue))
-                    .map(_ => ())
-                case ColumnType.Number =>
-                  BigDecimalUtil
-                    .toBigDecimalSafe(cellValue)
-                    .fold[Validated[(ColumnIndex, String), Unit]](
-                      Invalid(columnIndex -> messages("bulk.upload.cell.not.number", column.title, cellValue))
-                    )(_ => Valid(()))
-              }
+                  case ColumnType.Date =>
+                    Validated
+                      .catchNonFatal(LocalDate.parse(cellValue, BulkUploadConstant.bulkUploadDateFormatter))
+                      .leftMap(_ => columnIndex -> messages("bulk.upload.cell.not.date", column.title, cellValue))
+                      .map(_ => ())
+                  case ColumnType.Number =>
+                    BigDecimalUtil
+                      .toBigDecimalSafe(cellValue)
+                      .fold[Validated[(ColumnIndex, String), Unit]](
+                        Invalid(columnIndex -> messages("bulk.upload.cell.not.number", column.title, cellValue))
+                      )(_ => Valid(()))
+                }
             }
           }
 

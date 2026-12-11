@@ -750,7 +750,8 @@ object Button {
 case class BulkUpload(
   subjectForms: SubjectForms,
   spreadsheet: List[SpreadsheetColumn],
-  fileSizeLimit: Option[Int]
+  fileSizeLimit: Option[Int],
+  strict: Boolean
 ) extends ComponentType {
   def columnFor(columnIndex: ColumnIndex): SpreadsheetColumn =
     spreadsheet
@@ -778,6 +779,7 @@ object SubjectForms {
 }
 
 final case class SpreadsheetColumn(
+  id: String,
   title: String, // Handle only english spreadsheet
   mandatory: Boolean,
   role: Option[DataRole],
