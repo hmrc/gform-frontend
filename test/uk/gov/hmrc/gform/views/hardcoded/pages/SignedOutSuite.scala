@@ -47,7 +47,6 @@ class SignedOutSuite extends FunSuite with ExampleData {
   private def renderWith(destinationListOverride: DestinationList): org.jsoup.nodes.Document = {
     val formTemplate = buildFormTemplate(destinationListOverride, allSections)
     val rendered = uk.gov.hmrc.gform.views.html.hardcoded.pages.signed_out(
-      formTemplateId = formTemplateId,
       formTemplate = formTemplate,
       signBackInURL = "/sign-in",
       frontendAppConfig = frontendAppConfig

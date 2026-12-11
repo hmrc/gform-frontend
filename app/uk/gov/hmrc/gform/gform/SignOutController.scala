@@ -101,7 +101,7 @@ class SignOutController(
         case Some(id) =>
           Ok(signed_out_email_auth(formTemplate, signBackInUrl, id, frontendConfig))
         case _ =>
-          Ok(signed_out(formTemplateId, formTemplate, signBackInUrl, frontendConfig))
+          Ok(signed_out(formTemplate, signBackInUrl, frontendConfig))
       }
   }
 }

@@ -19,7 +19,6 @@
 @import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BetaBanner, FormTemplate, FormTemplateId }
 
 @(
-        formTemplateId: FormTemplateId,
         formTemplate: FormTemplate,
         signBackInURL: String,
         frontendAppConfig: FrontendAppConfig
@@ -54,7 +53,7 @@
     <p class="govuk-body">
       @messages("ack.feedbackText1")
       <a
-        href="@uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplateId, None).url"
+        href="@uk.gov.hmrc.gform.gform.routes.AcknowledgementController.exitSurvey(formTemplate._id, None).url"
         class="govuk-link">@messages("ack.feedbackLink")</a>
       @messages("ack.feedbackText2").
     </p>
