@@ -876,7 +876,7 @@ object SummaryRenderingService {
         val rows = Map(
           (messages("submission.date"), formattedTime),
           (messages("submission.reference"), sd.submission.submissionRef.toString),
-          (messages("submission.mark"), PdfHelper.insertZeroWidthSpace(sd.hashedValue))
+          (messages("submission.mark"), PdfHelper.insertZeroWidthSpaceBetweenAll(sd.hashedValue))
         )
 
         submisssionDetails(messages("submission.details"), rows)
@@ -924,9 +924,7 @@ object SummaryRenderingService {
   }
 
   def renderAddToListSummaryItemBody(content: String) = {
-
-    val converted = PdfHelper.renderAddToListSummaryHtml(content)
-
-    addToListSummaryItemBody(converted)
+    val converted = PdfHelper.convertFOP(markDownParser(content).body, "font-size='11px' line-height='15pt'")
+    addToListSummaryItemBody(XmlFormat.raw(converted))
   }
 }

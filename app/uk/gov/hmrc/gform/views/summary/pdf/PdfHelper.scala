@@ -19,29 +19,10 @@ package uk.gov.hmrc.gform.views.summary.pdf
 import org.apache.commons.text.StringEscapeUtils
 import org.jsoup.Jsoup
 import org.jsoup.nodes.{ Element, TextNode }
-import play.twirl.api.XmlFormat
 
 import scala.jdk.CollectionConverters.CollectionHasAsScala
 
 object PdfHelper {
-  def renderAddToListSummaryHtml(value: String): XmlFormat.Appendable = {
-    val newLineDelimiters = List("<br>", "<br/>", "\n\n")
-    val maybeDelimiter = newLineDelimiters.find(value.contains)
-
-    val lines: Array[String] = maybeDelimiter match {
-      case Some(delimiter) => value.split(delimiter)
-      case None            => Array(value)
-    }
-
-    XmlFormat.fill(
-      lines.toList.flatMap { line =>
-        List(
-          XmlFormat.raw(s"<fo:block keep-together.within-column='always'>${(convertFOP(line.trim))}</fo:block>")
-        )
-      }
-    )
-  }
-
   def sanitiseHtml(input: String): String =
     insertZeroWidthSpace(StringEscapeUtils.unescapeHtml4(input))
 
@@ -50,38 +31,43 @@ object PdfHelper {
   def insertZeroWidthSpace(input: String): String =
     input.replaceAll(" ", " \u200B")
 
-  def convertFOP(html: String): String = {
+  def insertZeroWidthSpaceBetweenAll(input: String): String =
+    input.map(c => s"$c\u200B").mkString
+
+  def convertFOP(html: String): String = convertFOP(html, "padding-before='0.2cm'")
+
+  def convertFOP(html: String, pStyle: String): String = {
     val document = Jsoup.parse(html)
     val element = document.body()
-    convertElement(element)
+    convertElement(element, pStyle)
   }
 
-  private def convertElement(element: Element): String =
+  private def convertElement(element: Element, pStyle: String): String =
     element.tagName() match {
       case "div" =>
-        s"<fo:block role='Div'>${convertChildren(element)}</fo:block>"
+        s"<fo:block role='Div'>${convertChildren(element, pStyle)}</fo:block>"
       case "p" =>
-        s"<fo:block role='P' padding-before='0.2cm'>${convertChildren(element)}</fo:block>"
+        s"<fo:block role='P' $pStyle>${convertChildren(element, pStyle)}</fo:block>"
       case "b" | "strong" =>
-        s"<fo:inline font-weight='bold'>${convertChildren(element)}</fo:inline>"
+        s"<fo:inline font-weight='bold'>${convertChildren(element, pStyle)}</fo:inline>"
       case "i" | "em" =>
-        s"<fo:inline font-style='italic'>${convertChildren(element)}</fo:inline>"
+        s"<fo:inline font-style='italic'>${convertChildren(element, pStyle)}</fo:inline>"
       case "span" =>
-        s"<fo:inline>${convertChildren(element)}</fo:inline>"
+        s"<fo:inline>${convertChildren(element, pStyle)}</fo:inline>"
       case "br" =>
         "<fo:block>&#x00A0;</fo:block>"
       case "h1" =>
-        s"<fo:block role='H1' font-size='22px' line-height='28pt' font-weight='bold' padding-after='0.4cm' padding-before='0.4cm'>${convertChildren(element)}</fo:block>"
+        s"<fo:block role='H1' font-size='22px' line-height='28pt' font-weight='bold' padding-after='0.4cm' padding-before='0.4cm'>${convertChildren(element, pStyle)}</fo:block>"
       case "h2" =>
-        s"<fo:block role='H2' font-size='16pt' line-height='20pt' font-weight='bold' padding-after='0.4cm' padding-before='0.4cm'>${convertChildren(element)}</fo:block>"
+        s"<fo:block role='H2' font-size='16pt' line-height='20pt' font-weight='bold' padding-after='0.4cm' padding-before='0.4cm'>${convertChildren(element, pStyle)}</fo:block>"
       case "h3" =>
-        s"<fo:block role='H3' font-size='14pt' line-height='16pt' font-weight='bold' padding-after='0.4cm' padding-before='0.4cm'>${convertChildren(element)}</fo:block>"
+        s"<fo:block role='H3' font-size='14pt' line-height='16pt' font-weight='bold' padding-after='0.4cm' padding-before='0.4cm'>${convertChildren(element, pStyle)}</fo:block>"
       case "ul" =>
         s"<fo:list-block role='L' padding-before='0.4cm' padding-after='0.4cm'>${element
           .children()
           .asScala
           .map { li =>
-            s"<fo:list-item role='LI' padding-after='0.2cm'><fo:list-item-label end-indent='label-end()'><fo:block>•</fo:block></fo:list-item-label><fo:list-item-body start-indent='body-start()'><fo:block>${liConvertChildren(li)}</fo:block></fo:list-item-body></fo:list-item>"
+            s"<fo:list-item role='LI' padding-after='0.2cm'><fo:list-item-label end-indent='label-end()'><fo:block>•</fo:block></fo:list-item-label><fo:list-item-body start-indent='body-start()'><fo:block>${liConvertChildren(li, pStyle)}</fo:block></fo:list-item-body></fo:list-item>"
           }
           .mkString("\n")}</fo:list-block>"
       case "ol" =>
@@ -90,31 +76,32 @@ object PdfHelper {
           .asScala
           .zipWithIndex
           .map { case (li, idx) =>
-            s"<fo:list-item role='LI' padding-after='0.2cm'><fo:list-item-label end-indent='label-end()'><fo:block>${idx + 1}.</fo:block></fo:list-item-label><fo:list-item-body start-indent='body-start()'><fo:block>${liConvertChildren(li)}</fo:block></fo:list-item-body></fo:list-item>"
+            s"<fo:list-item role='LI' padding-after='0.2cm'><fo:list-item-label end-indent='label-end()'><fo:block>${idx + 1}.</fo:block></fo:list-item-label><fo:list-item-body start-indent='body-start()'><fo:block>${liConvertChildren(li, pStyle)}</fo:block></fo:list-item-body></fo:list-item>"
           }
           .mkString("\n")}</fo:list-block>"
       case "a" =>
         s"""<fo:basic-link external-destination="url('${element.attributes.get(
           "href"
         )}')" color="blue" text-decoration="underline" show-destination="new">${convertChildren(
-          element
+          element,
+          pStyle
         )}</fo:basic-link>"""
       case _ =>
-        convertChildren(element)
+        convertChildren(element, pStyle)
     }
 
-  private def convertChildren(element: Element): String =
+  private def convertChildren(element: Element, pStyle: String): String =
     element
       .childNodes()
       .asScala
       .map {
         case textNode: TextNode => StringEscapeUtils.escapeXml11(insertZeroWidthSpace(textNode.text()))
-        case elem: Element      => convertElement(elem)
+        case elem: Element      => convertElement(elem, pStyle)
         case _                  => ""
       }
       .mkString
 
-  private def liConvertChildren(element: Element): String =
+  private def liConvertChildren(element: Element, pStyle: String): String =
     element
       .childNodes()
       .asScala
@@ -122,8 +109,8 @@ object PdfHelper {
         case textNode: TextNode => StringEscapeUtils.escapeXml11(insertZeroWidthSpace(textNode.text()))
         case elem: Element =>
           elem.tagName() match {
-            case "p" => liConvertChildren(elem)
-            case _   => convertElement(elem)
+            case "p" => liConvertChildren(elem, pStyle)
+            case _   => convertElement(elem, pStyle)
           }
         case _ => ""
       }

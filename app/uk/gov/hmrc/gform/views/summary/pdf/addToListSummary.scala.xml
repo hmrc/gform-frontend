@@ -1,21 +1,20 @@
  @import uk.gov.hmrc.gform.summary.SummaryRenderingService
 
 @(values: Seq[(Int, String)])
-<fo:inline>
-    <fo:list-block role="L">
+<fo:block role="Div">
+    <fo:list-block role="L" provisional-distance-between-starts="0.6cm" provisional-label-separation="2mm">
         @values.map{ value =>
         <fo:list-item role="LI"
                       padding-after="0.5cm">
             <fo:list-item-label role="Lbl"
-                                start-indent="0.1mm"
                                 end-indent="label-end()">
                 <fo:block font-weight="normal"
                           font-size="11px"
-                          line-height="13pt">
-                    @value._1 -
+                          line-height="15pt">
+                    @value._1.
                 </fo:block>
             </fo:list-item-label>
-            <fo:list-item-body role="LBody" start-indent="0.6cm">
+            <fo:list-item-body role="LBody" start-indent="body-start()">
                 <fo:block>
                      @{SummaryRenderingService.renderAddToListSummaryItemBody(value._2)}
                 </fo:block>
@@ -23,4 +22,4 @@
         </fo:list-item>
         }
     </fo:list-block>
-</fo:inline>
+</fo:block>
