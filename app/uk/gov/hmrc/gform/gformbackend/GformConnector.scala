@@ -660,6 +660,19 @@ class GformConnector(httpClient: HttpClientV2, baseUrl: String) {
       request.correlationId.fold(Seq.empty[(String, String)])(cId => Seq("correlationId" -> cId))
     )
 
+  // gform returns 404 when HIP has no exception for the employment, giving an empty result
+  private val bikExceptionsB = new DataRetrieveConnectorBlueprint(httpClient, baseUrl, "bik exceptions")
+
+  def getBikExceptions(
+    dataRetrieve: DataRetrieve,
+    request: DataRetrieve.Request
+  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[ServiceCallResponse[DataRetrieve.Response]] =
+    bikExceptionsB.getEmptyIfNotFound(
+      dataRetrieve,
+      request,
+      request.correlationId.fold(Seq.empty[(String, String)])(cId => Seq("correlationId" -> cId))
+    )
+
   /** **** Form Bundles *****
     */
   def getFormBundle(
