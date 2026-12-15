@@ -717,7 +717,7 @@ class AddressLookupController(
     FormComponent(
       id = formComponentId,
       `type` = Address(false, List.empty[Address.Configurable.Mandatory], false, None),
-      label = SmartString(LocalisedString(Map.empty), List.empty[Expr]),
+      label = SmartString(LocalisedString(Map.empty), List.empty[ScopedExpr]),
       isPageHeading = false,
       helpText = None,
       shortName = None,
@@ -737,7 +737,7 @@ class AddressLookupController(
     cache: AuthCacheWithForm,
     syntheticFormComponent: FormComponent
   ): AuthCacheWithForm = {
-    val title = SmartString(LocalisedString(Map.empty), List.empty[Expr])
+    val title = SmartString(LocalisedString(Map.empty), List.empty[ScopedExpr])
     val fields = List(syntheticFormComponent)
     val page: Page = Page(
       title = title,

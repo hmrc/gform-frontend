@@ -18,6 +18,7 @@ package uk.gov.hmrc.gform.recalculation
 
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Expr, FormComponentId }
 
+// TODO investigate if Behaviour can be replaces by ScopedExpr/ScopedBooleanExpr
 sealed trait Behaviour {
   def apply(metadata: Metadata, expr: Expr, dataBridge: DataBridge): Behaviour = {
     val formComponentIds: List[FormComponentId] = expr.allFormCtxIds()

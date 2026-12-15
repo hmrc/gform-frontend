@@ -33,7 +33,7 @@ class FormServiceSpec extends Spec {
 
   private val genFormComponent = FormComponentGen.formComponentGen()
   private val sterling = Sterling(RoundingMode.defaultRoundingMode, false)
-  private val textSterlingConstraint = Text(sterling, Expr.additionIdentity)
+  private val textSterlingConstraint = Text(sterling, ScopedExpr.normal(Expr.additionIdentity))
   private val genFormComponentSterlingConstraint: Gen[FormComponent] =
     genFormComponent.map(e => e.copy(`type` = textSterlingConstraint))
 

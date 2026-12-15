@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "personName"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "personName"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "personNino"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "personNino"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -147,7 +184,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -157,7 +203,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -187,7 +242,16 @@
                           "IsUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -211,7 +275,16 @@
               {
                 "mandatory": {
                   "booleanExpr": {
-                    "IsTrue": {}
+                    "expr": {
+                      "IsTrue": {}
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
+                        }
+                      }
+                    }
                   }
                 },
                 "notPII": false,
@@ -243,8 +316,17 @@
                           },
                           "interpolations": [
                             {
-                              "Count": {
-                                "formComponentId": "addAnother"
+                              "expr": {
+                                "Count": {
+                                  "formComponentId": "addAnother"
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addAnother"
+                                  }
+                                }
                               }
                             }
                           ]
@@ -260,7 +342,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -377,7 +468,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -410,7 +506,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -420,7 +521,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -478,8 +584,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "personName"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "personName"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -500,8 +611,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "personNino"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "personNino"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -522,26 +638,31 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "DuplicateExists": {
-                                              "fieldList": [
-                                                {
-                                                  "formComponentId": "personName"
-                                                }
-                                              ]
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "DuplicateExists": {
+                                                "fieldList": [
+                                                  {
+                                                    "formComponentId": "personName"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -562,26 +683,31 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "DuplicateExists": {
-                                              "fieldList": [
-                                                {
-                                                  "formComponentId": "personNino"
-                                                }
-                                              ]
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "DuplicateExists": {
+                                                "fieldList": [
+                                                  {
+                                                    "formComponentId": "personNino"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -602,29 +728,34 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "DuplicateExists": {
-                                              "fieldList": [
-                                                {
-                                                  "formComponentId": "personName"
-                                                },
-                                                {
-                                                  "formComponentId": "personNino"
-                                                }
-                                              ]
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "DuplicateExists": {
+                                                "fieldList": [
+                                                  {
+                                                    "formComponentId": "personName"
+                                                  },
+                                                  {
+                                                    "formComponentId": "personNino"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

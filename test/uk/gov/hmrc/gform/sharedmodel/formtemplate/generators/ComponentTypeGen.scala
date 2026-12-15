@@ -34,14 +34,14 @@ trait ComponentTypeGen {
       value            <- ExprGen.exprGen()
       displayWidth     <- displayWidthGen
       upperCaseBoolean <- Gen.oneOf(IsNotUpperCase, IsUpperCase)
-    } yield Text(constraint, value, displayWidth, upperCaseBoolean)
+    } yield Text(constraint, ScopedExpr.normal(value), displayWidth, upperCaseBoolean)
 
   def textAreaGen: Gen[TextArea] =
     for {
       constraint   <- FormatExprGen.textConstraintGen
       value        <- ExprGen.exprGen()
       displayWidth <- displayWidthGen
-    } yield TextArea(constraint, value, displayWidth, dataThreshold = None)
+    } yield TextArea(constraint, ScopedExpr.normal(value), displayWidth, dataThreshold = None)
 
   def dateGen: Gen[Date] =
     for {
@@ -112,7 +112,7 @@ trait ComponentTypeGen {
       idType     <- IdTypeGen.idTypeGen
       expr       <- ExprGen.exprGen()
       regimeType <- RegimeTypeGen.regimeTypeGen
-    } yield HmrcTaxPeriod(idType, expr, regimeType)
+    } yield HmrcTaxPeriod(idType, ScopedExpr.normal(expr), regimeType)
 
   def groupGen(maxDepth: Int): Gen[Group] =
     for {

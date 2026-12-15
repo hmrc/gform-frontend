@@ -118,7 +118,7 @@ class ComponentsValidator(
     formComponent match {
       case IsMultiField(_) =>
         val maybeAddressDetail: Option[AddressDetail] =
-          validIf.booleanExpr.allExpressions.flatMap(_.allAddressLens()).collectFirst {
+          validIf.booleanExpr.expr.allExpressions.flatMap(_.allAddressLens()).collectFirst {
             case AddressLens(fcId, addressDetail) if fcId === formComponent.id => addressDetail
           }
         val modelComponentIds = maybeAddressDetail.fold(formComponent.multiValueId.atomsModelComponentIds) {

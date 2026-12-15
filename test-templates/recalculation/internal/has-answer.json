@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -112,7 +127,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -155,8 +175,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "country"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "country"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherCountry"
+                              }
+                            }
                           }
                         }
                       ]
@@ -181,7 +210,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -215,7 +253,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherCountry"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -249,7 +296,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -282,7 +338,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherCountry"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -292,7 +357,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -350,8 +424,17 @@
                                       },
                                       "interpolations": [
                                         {
-                                          "FormCtx": {
-                                            "formComponentId": "homeCountry"
+                                          "expr": {
+                                            "FormCtx": {
+                                              "formComponentId": "homeCountry"
+                                            }
+                                          },
+                                          "scope": {
+                                            "InAddToList": {
+                                              "id": {
+                                                "formComponentId": "addAnotherCountry"
+                                              }
+                                            }
                                           }
                                         }
                                       ]
@@ -372,8 +455,17 @@
                                       },
                                       "interpolations": [
                                         {
-                                          "FormCtx": {
-                                            "formComponentId": "country"
+                                          "expr": {
+                                            "FormCtx": {
+                                              "formComponentId": "country"
+                                            }
+                                          },
+                                          "scope": {
+                                            "InAddToList": {
+                                              "id": {
+                                                "formComponentId": "addAnotherCountry"
+                                              }
+                                            }
                                           }
                                         }
                                       ]
@@ -394,25 +486,34 @@
                                       },
                                       "interpolations": [
                                         {
-                                          "IfElse": {
-                                            "cond": {
-                                              "HasAnswer": {
-                                                "left": {
-                                                  "formComponentId": "homeCountry"
-                                                },
-                                                "right": {
-                                                  "formComponentId": "country"
+                                          "expr": {
+                                            "IfElse": {
+                                              "cond": {
+                                                "HasAnswer": {
+                                                  "left": {
+                                                    "formComponentId": "homeCountry"
+                                                  },
+                                                  "right": {
+                                                    "formComponentId": "country"
+                                                  }
+                                                }
+                                              },
+                                              "field1": {
+                                                "Constant": {
+                                                  "value": "Yes"
+                                                }
+                                              },
+                                              "field2": {
+                                                "Constant": {
+                                                  "value": "No"
                                                 }
                                               }
-                                            },
-                                            "field1": {
-                                              "Constant": {
-                                                "value": "Yes"
-                                              }
-                                            },
-                                            "field2": {
-                                              "Constant": {
-                                                "value": "No"
+                                            }
+                                          },
+                                          "scope": {
+                                            "InAddToList": {
+                                              "id": {
+                                                "formComponentId": "addAnotherCountry"
                                               }
                                             }
                                           }
@@ -435,29 +536,38 @@
                                       },
                                       "interpolations": [
                                         {
-                                          "IfElse": {
-                                            "cond": {
-                                              "Not": {
-                                                "e": {
-                                                  "HasAnswer": {
-                                                    "left": {
-                                                      "formComponentId": "homeCountry"
-                                                    },
-                                                    "right": {
-                                                      "formComponentId": "country"
+                                          "expr": {
+                                            "IfElse": {
+                                              "cond": {
+                                                "Not": {
+                                                  "e": {
+                                                    "HasAnswer": {
+                                                      "left": {
+                                                        "formComponentId": "homeCountry"
+                                                      },
+                                                      "right": {
+                                                        "formComponentId": "country"
+                                                      }
                                                     }
                                                   }
                                                 }
+                                              },
+                                              "field1": {
+                                                "Constant": {
+                                                  "value": "Yes"
+                                                }
+                                              },
+                                              "field2": {
+                                                "Constant": {
+                                                  "value": "No"
+                                                }
                                               }
-                                            },
-                                            "field1": {
-                                              "Constant": {
-                                                "value": "Yes"
-                                              }
-                                            },
-                                            "field2": {
-                                              "Constant": {
-                                                "value": "No"
+                                            }
+                                          },
+                                          "scope": {
+                                            "InAddToList": {
+                                              "id": {
+                                                "formComponentId": "addAnotherCountry"
                                               }
                                             }
                                           }
@@ -494,7 +604,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -517,18 +636,36 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherCountry"
+                              }
+                            }
+                          }
                         }
                       }
                     },
                     "includeIf": {
                       "booleanExpr": {
-                        "HasAnswer": {
-                          "left": {
-                            "formComponentId": "homeCountry"
-                          },
-                          "right": {
-                            "formComponentId": "country"
+                        "expr": {
+                          "HasAnswer": {
+                            "left": {
+                              "formComponentId": "homeCountry"
+                            },
+                            "right": {
+                              "formComponentId": "country"
+                            }
+                          }
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
+                            }
                           }
                         }
                       }
@@ -563,7 +700,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -586,21 +732,39 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherCountry"
+                              }
+                            }
+                          }
                         }
                       }
                     },
                     "includeIf": {
                       "booleanExpr": {
-                        "Not": {
-                          "e": {
-                            "HasAnswer": {
-                              "left": {
-                                "formComponentId": "homeCountry"
-                              },
-                              "right": {
-                                "formComponentId": "country"
+                        "expr": {
+                          "Not": {
+                            "e": {
+                              "HasAnswer": {
+                                "left": {
+                                  "formComponentId": "homeCountry"
+                                },
+                                "right": {
+                                  "formComponentId": "country"
+                                }
                               }
+                            }
+                          }
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherCountry"
                             }
                           }
                         }
@@ -635,7 +799,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherCountry"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

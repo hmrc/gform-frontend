@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.gform
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import org.apache.pekko.actor.ActorSystem
 import org.mockito.{ ArgumentMatchersSugar, IdiomaticMockito }
 import org.scalatest.concurrent.ScalaFutures
@@ -161,7 +162,10 @@ class LookupControllerSpec
         )
       )
     override lazy val portLookupSelectionCriteria: Option[List[SelectionCriteria]] = Some(
-      SelectionCriteria(CsvColumnName("CountryCode"), SelectionCriteriaExpr(FormCtx(FormComponentId("country")))) :: Nil
+      SelectionCriteria(
+        CsvColumnName("CountryCode"),
+        SelectionCriteriaExpr(ScopedExpr.normal(FormCtx(FormComponentId("country"))))
+      ) :: Nil
     )
 
     val future = lookupController
@@ -193,7 +197,7 @@ class LookupControllerSpec
     override lazy val portLookupSelectionCriteria: Option[List[SelectionCriteria]] = Some(
       SelectionCriteria(
         CsvColumnName("Region"),
-        SelectionCriteriaReference(FormCtx(FormComponentId("country")), CsvColumnName("Region"))
+        SelectionCriteriaReference(ScopedExpr.normal(FormCtx(FormComponentId("country"))), CsvColumnName("Region"))
       ) :: Nil
     )
 
@@ -334,9 +338,15 @@ class LookupControllerSpec
     lazy val showAll: ShowAll = ShowAll.Disabled
     lazy val sections: List[Section] =
       mkSection(
-        mkFormComponent("country", Text(Lookup(Register.Country, countryLookupSelectionCriteria), Value)) :: Nil
+        mkFormComponent(
+          "country",
+          Text(Lookup(Register.Country, countryLookupSelectionCriteria), ScopedExpr.normal(Value))
+        ) :: Nil
       ) :: mkSection(
-        mkFormComponent("port", Text(Lookup(Register.Port, portLookupSelectionCriteria), Value)) :: Nil
+        mkFormComponent(
+          "port",
+          Text(Lookup(Register.Port, portLookupSelectionCriteria), ScopedExpr.normal(Value))
+        ) :: Nil
       ) :: Nil
     lazy val authCacheWithForm: AuthCacheWithForm = mkAuthCacheWithForm(mkFormTemplate(sections))
     lazy val variadicFormData: VariadicFormData = VariadicFormData.empty

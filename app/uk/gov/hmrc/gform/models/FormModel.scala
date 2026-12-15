@@ -141,7 +141,7 @@ final class FormModel(
 
   val fcIdRepeatsExprLookup: Map[FormComponentId, Expr] = brackets.repeatingPageBrackets.flatMap { repeatingBracket =>
     repeatingBracket.singletons.toList.flatMap(
-      _.singleton.page.allFields.map(fc => (fc.id, repeatingBracket.source.repeats))
+      _.singleton.page.allFields.map(fc => (fc.id, repeatingBracket.source.repeats.expr))
     )
   }.toMap
 

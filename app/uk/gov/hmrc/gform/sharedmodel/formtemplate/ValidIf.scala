@@ -19,7 +19,7 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 import julienrf.json.derived
 import play.api.libs.json.OFormat
 
-case class ValidIf(booleanExpr: BooleanExpr) extends AnyVal
+case class ValidIf(booleanExpr: ScopedBooleanExpr) extends AnyVal
 
 object ValidIf {
   implicit val format: OFormat[ValidIf] = derived.oformat()

@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.eval.smartstring
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import org.mockito.ArgumentMatchersSugar
 import org.mockito.scalatest.IdiomaticMockito
 import org.scalatest.concurrent.ScalaFutures
@@ -136,7 +137,7 @@ class RealSmartStringEvaluatorFactorySpec
     "evaluate SmartString with FormCtx, even when the component is not visible" in new TestFixture {
       val textField: FormComponent = buildFormComponent("textField", Value)
       val textFieldInvisible: FormComponent = buildFormComponent("textFieldInvisible", Value)
-        .copy(includeIf = Some(IncludeIf(IsFalse)))
+        .copy(includeIf = Some(IncludeIf(ScopedBooleanExpr.normal(IsFalse))))
 
       override lazy val form: Form =
         buildForm(

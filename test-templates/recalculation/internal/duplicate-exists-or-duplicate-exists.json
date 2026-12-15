@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,44 +93,80 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "personName"
-                          }
-                        },
-                        {
-                          "IfElse": {
-                            "cond": {
-                              "Contains": {
-                                "multiValueField": {
-                                  "formComponentId": "personLocationChoice"
-                                },
-                                "value": {
-                                  "Constant": {
-                                    "value": "0"
-                                  }
-                                }
-                              }
-                            },
-                            "field1": {
-                              "Constant": {
-                                "value": "National Insurance number:"
-                              }
-                            },
-                            "field2": {
-                              "Constant": {
-                                "value": "National Identification number:"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "personName"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "personNino"
+                          "expr": {
+                            "IfElse": {
+                              "cond": {
+                                "Contains": {
+                                  "multiValueField": {
+                                    "formComponentId": "personLocationChoice"
+                                  },
+                                  "value": {
+                                    "Constant": {
+                                      "value": "0"
+                                    }
+                                  }
+                                }
+                              },
+                              "field1": {
+                                "Constant": {
+                                  "value": "National Insurance number:"
+                                }
+                              },
+                              "field2": {
+                                "Constant": {
+                                  "value": "National Identification number:"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "personNationalId"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "personNino"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "personNationalId"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -145,7 +191,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -178,7 +233,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -202,7 +266,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -296,13 +369,22 @@
                 "id": "personNinoPage",
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "personLocationChoice"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "0"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "personLocationChoice"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "0"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -312,7 +394,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -342,7 +433,16 @@
                           "IsUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -365,13 +465,22 @@
                 "id": "personNationalIdPage",
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "personLocationChoice"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "1"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "personLocationChoice"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "1"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -381,7 +490,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -414,7 +532,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -426,13 +553,22 @@
               {
                 "removeItemIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "personChangeOrRemoveChoice"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "removePerson"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "personChangeOrRemoveChoice"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "removePerson"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -440,23 +576,32 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Or": {
-                      "left": {
-                        "DuplicateExists": {
-                          "fieldList": [
-                            {
-                              "formComponentId": "personNino"
-                            }
-                          ]
+                    "expr": {
+                      "Or": {
+                        "left": {
+                          "DuplicateExists": {
+                            "fieldList": [
+                              {
+                                "formComponentId": "personNino"
+                              }
+                            ]
+                          }
+                        },
+                        "right": {
+                          "DuplicateExists": {
+                            "fieldList": [
+                              {
+                                "formComponentId": "personNationalId"
+                              }
+                            ]
+                          }
                         }
-                      },
-                      "right": {
-                        "DuplicateExists": {
-                          "fieldList": [
-                            {
-                              "formComponentId": "personNationalId"
-                            }
-                          ]
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -467,13 +612,22 @@
                     "ifConditions": [
                       [
                         {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "personLocationChoice"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "0"
+                          "expr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "personLocationChoice"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "0"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -498,7 +652,16 @@
                   "question": {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -535,12 +698,21 @@
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "DuplicateExists": {
-                                    "fieldList": [
-                                      {
-                                        "formComponentId": "personNino"
+                                  "expr": {
+                                    "DuplicateExists": {
+                                      "fieldList": [
+                                        {
+                                          "formComponentId": "personNino"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
-                                    ]
+                                    }
                                   }
                                 }
                               },
@@ -565,12 +737,21 @@
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "DuplicateExists": {
-                                    "fieldList": [
-                                      {
-                                        "formComponentId": "personNationalId"
+                                  "expr": {
+                                    "DuplicateExists": {
+                                      "fieldList": [
+                                        {
+                                          "formComponentId": "personNationalId"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
-                                    ]
+                                    }
                                   }
                                 }
                               },
@@ -591,8 +772,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "personName"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "personName"
+                                          }
+                                        },
+                                        "scope": {
+                                          "InAddToList": {
+                                            "id": {
+                                              "formComponentId": "addAnother"
+                                            }
+                                          }
                                         }
                                       }
                                     ]
@@ -630,7 +820,16 @@
                     },
                     "displayInSummary": {
                       "booleanExpression": {
-                        "IsFalse": {}
+                        "expr": {
+                          "IsFalse": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "onlyShowOnSummary": false,
@@ -640,13 +839,22 @@
                     {
                       "if": {
                         "booleanExpr": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "personChangeOrRemoveChoice"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "changeNino"
+                          "expr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "personChangeOrRemoveChoice"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "changeNino"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -657,13 +865,22 @@
                     {
                       "if": {
                         "booleanExpr": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "personChangeOrRemoveChoice"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "changeNID"
+                          "expr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "personChangeOrRemoveChoice"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "changeNID"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -692,7 +909,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -734,7 +960,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -771,8 +1006,17 @@
                               "value": {
                                 "AnyExpr": {
                                   "expr": {
-                                    "FormCtx": {
-                                      "formComponentId": "personName"
+                                    "expr": {
+                                      "FormCtx": {
+                                        "formComponentId": "personName"
+                                      }
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "addAnother"
+                                        }
+                                      }
                                     }
                                   }
                                 }
@@ -794,21 +1038,39 @@
                               "value": {
                                 "AnyExpr": {
                                   "expr": {
-                                    "FormCtx": {
-                                      "formComponentId": "personNino"
+                                    "expr": {
+                                      "FormCtx": {
+                                        "formComponentId": "personNino"
+                                      }
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "addAnother"
+                                        }
+                                      }
                                     }
                                   }
                                 }
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "Contains": {
-                                    "multiValueField": {
-                                      "formComponentId": "personLocationChoice"
-                                    },
-                                    "value": {
-                                      "Constant": {
-                                        "value": "0"
+                                  "expr": {
+                                    "Contains": {
+                                      "multiValueField": {
+                                        "formComponentId": "personLocationChoice"
+                                      },
+                                      "value": {
+                                        "Constant": {
+                                          "value": "0"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -831,21 +1093,39 @@
                               "value": {
                                 "AnyExpr": {
                                   "expr": {
-                                    "FormCtx": {
-                                      "formComponentId": "personNationalId"
+                                    "expr": {
+                                      "FormCtx": {
+                                        "formComponentId": "personNationalId"
+                                      }
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "addAnother"
+                                        }
+                                      }
                                     }
                                   }
                                 }
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "Contains": {
-                                    "multiValueField": {
-                                      "formComponentId": "personLocationChoice"
-                                    },
-                                    "value": {
-                                      "Constant": {
-                                        "value": "1"
+                                  "expr": {
+                                    "Contains": {
+                                      "multiValueField": {
+                                        "formComponentId": "personLocationChoice"
+                                      },
+                                      "value": {
+                                        "Constant": {
+                                          "value": "1"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -856,7 +1136,16 @@
                         ],
                         "displayInSummary": {
                           "booleanExpression": {
-                            "IsFalse": {}
+                            "expr": {
+                              "IsFalse": {}
+                            },
+                            "scope": {
+                              "InAddToList": {
+                                "id": {
+                                  "formComponentId": "addAnother"
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -875,8 +1164,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "personName"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "personName"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
+                        }
                       }
                     }
                   ]
@@ -886,7 +1184,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

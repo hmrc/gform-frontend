@@ -20,7 +20,7 @@ import cats.data.NonEmptyList
 import uk.gov.hmrc.gform.Helpers.toSmartString
 import uk.gov.hmrc.gform.config.FileInfoConfig
 import uk.gov.hmrc.gform.sharedmodel.email.{ EmailTemplateId, LocalisedEmailTemplateId }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.CustomSubmissionRef
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ CustomSubmissionRef, ScopedExpr }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.{ DataOutputFormat, DestinationId, InstructionPdfFields, SdesDestination, TemplateType }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ AcknowledgementSection, Anonymous, AuthCtx, AuthInfo, ContinueOrDeletePage, DeclarationSection, EmailAuthConfig, FormComponent, FormComponentId, FormKind, FormTemplate, FormTemplateId, FormTemplateVersion, KeyDisplayWidth, LayoutDisplayWidth, Mandatory, OnePerUser, Page, SummarySection, TextConstraint, UserResearchUrl }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.Section.NonRepeatingPage
@@ -78,7 +78,7 @@ trait FormTemplateSample {
                   id = FormComponentId("textField1"),
                   `type` = uk.gov.hmrc.gform.sharedmodel.formtemplate.Text(
                     constraint = TextConstraint.default,
-                    value = uk.gov.hmrc.gform.sharedmodel.formtemplate.Value
+                    value = ScopedExpr.normal(uk.gov.hmrc.gform.sharedmodel.formtemplate.Value)
                   ),
                   label = toSmartString("Text field 1"),
                   isPageHeading = false,
@@ -117,7 +117,7 @@ trait FormTemplateSample {
           id = DestinationId("HMRCDMS"),
           routing = SdesDestination.Dms,
           dmsFormId = "HMRCDMS",
-          customerId = AuthCtx(AuthInfo.GG),
+          customerId = ScopedExpr.normal(AuthCtx(AuthInfo.GG)),
           businessArea = "BusinessArea",
           classificationType = "ClassificationType",
           includeIf = HandlebarValue("true"),

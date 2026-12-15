@@ -73,7 +73,7 @@ sealed trait ComponentType {
 
 case class Text(
   constraint: TextConstraint,
-  value: Expr,
+  value: ScopedExpr,
   displayWidth: DisplayWidth = DisplayWidth.DEFAULT,
   toUpperCase: UpperCaseBoolean = IsNotUpperCase,
   removeSpaces: Boolean = false,
@@ -119,7 +119,7 @@ object AutoComplete {
 }
 case class TextArea(
   constraint: TextConstraint,
-  value: Expr,
+  value: ScopedExpr,
   displayWidth: DisplayWidth = DisplayWidth.DEFAULT,
   rows: Int = TextArea.defaultRows,
   displayCharCount: Boolean = TextArea.defaultDisplayCharCount,
@@ -188,7 +188,7 @@ case class Address(
   international: Boolean,
   mandatoryFields: List[Address.Configurable.Mandatory],
   countyDisplayed: Boolean,
-  value: Option[Expr]
+  value: Option[ScopedExpr]
 ) extends ComponentType with MultiField {
 
   val configurableMandatoryAtoms: Set[Atom] = mandatoryFields.map(_.toAtom).toSet
@@ -253,7 +253,7 @@ case class OverseasAddress(
   mandatoryFields: List[OverseasAddress.Configurable.Mandatory],
   optionalFields: List[OverseasAddress.Configurable.Optional],
   countryLookup: Boolean,
-  value: Option[Expr],
+  value: Option[ScopedExpr],
   countryDisplayed: Boolean,
   selectionCriteria: Option[List[SelectionCriteria]]
 ) extends ComponentType with MultiField {
@@ -369,7 +369,7 @@ sealed trait Dynamic extends Product with Serializable
 object Dynamic {
 
   final case class ATLBased(formComponentId: FormComponentId) extends Dynamic
-  final case class DataRetrieveBased(indexOfDataRetrieveCtx: IndexOfDataRetrieveCtx) extends Dynamic
+  final case class DataRetrieveBased(indexOfDataRetrieveCtx: ScopedExpr) extends Dynamic
 
   implicit val dataRetrieveCtx: OFormat[DataRetrieveCtx] = derived.oformat()
   implicit val indexOfDataRetrieveCtx: OFormat[IndexOfDataRetrieveCtx] = derived.oformat()
@@ -394,7 +394,7 @@ sealed trait OptionData extends Product with Serializable {
       case _: OptionData.IndexBased                                                    => index.toString
       case OptionData.ValueBased(_, _, _, _, OptionDataValue.StringBased(value), _, _) => value
       case OptionData.ValueBased(_, _, _, _, OptionDataValue.ExprBased(expr), _, _) =>
-        val prefix = expr match {
+        val prefix = expr.expr match {
           case FormCtx(fcId) => fcId.value + "_"
           case _             => ""
         }
@@ -541,7 +541,7 @@ object RegimeType {
   implicit val format: OFormat[RegimeType] = ValueClassFormat.oformat("regimeType", RegimeType.apply, _.value)
 }
 
-case class HmrcTaxPeriod(idType: IdType, idNumber: Expr, regimeType: RegimeType) extends ComponentType
+case class HmrcTaxPeriod(idType: IdType, idNumber: ScopedExpr, regimeType: RegimeType) extends ComponentType
 
 object HmrcTaxPeriod {
   implicit val catsEq: Eq[HmrcTaxPeriod] = Eq.fromUniversalEquals
@@ -597,8 +597,8 @@ case class MultiFileUpload(
   hint: Option[SmartString],
   uploadAnotherLabel: Option[SmartString],
   continueText: Option[SmartString],
-  minFiles: Option[Expr],
-  maxFiles: Option[Expr]
+  minFiles: Option[ScopedExpr],
+  maxFiles: Option[ScopedExpr]
 ) extends ComponentType
 
 case class StartTime(time: LocalTime) extends AnyVal
@@ -737,8 +737,8 @@ object TableComp {
 }
 
 case class Button(
-  reference: Expr,
-  amountInPence: Expr,
+  reference: ScopedExpr,
+  amountInPence: ScopedExpr,
   isStartButton: Boolean,
   classes: Option[String]
 ) extends ComponentType

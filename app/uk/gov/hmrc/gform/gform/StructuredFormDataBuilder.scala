@@ -64,8 +64,8 @@ object StructuredFormDataBuilder {
       )
 
     val expressionsOutputFields = expressionsOutput.fold(List.empty[Field]) { eo =>
-      eo.lookup.toList.flatMap { case (expressionId, expr) =>
-        expr match {
+      eo.lookup.toList.flatMap { case (expressionId, scopedExpr) =>
+        scopedExpr.expr match {
           case AuthCtx(AuthInfo.ItmpAddress) =>
             val maybeItmpRetrievals: Option[ItmpRetrievals] =
               formModelVisibilityOptics.freeCalculator.evaluationContext.thirdPartyData.itmpRetrievals
@@ -108,7 +108,7 @@ object StructuredFormDataBuilder {
 
           case otherwise =>
             val expressionResultWithInfo: ExpressionResultWithTypeInfo =
-              formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr)
+              formModelVisibilityOptics.evalAndApplyTypeInfoFirst(scopedExpr)
 
             expressionResultWithInfo.evaluationStatus match {
               case EvaluationStatus.DateResult(dateExpr, DateResultFlag.Date) =>
@@ -179,8 +179,11 @@ class StructuredFormDataBuilder(
               indexBasedNel.map { optionData =>
                 val default = (0, optionData)
                 optionData.dynamic.fold(default) {
-                  case Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(_, expr)) =>
-                    val index = exprToIndexNumber(expr)
+                  case Dynamic.DataRetrieveBased(scoped) =>
+                    val index = scoped.expr match {
+                      case IndexOfDataRetrieveCtx(_, expr) => exprToIndexNumber(scoped)
+                      case other                           => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
+                    }
                     index -> optionData
                   case Dynamic.ATLBased(formComponentId) =>
                     formComponentId.modelComponentId.maybeIndex.fold(default)(_ -> optionData)
@@ -197,8 +200,11 @@ class StructuredFormDataBuilder(
             valueBasedNel.map { optionData =>
               val default = (0, optionData)
               optionData.dynamic.fold(default) {
-                case Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(_, expr)) =>
-                  val index = exprToIndexNumber(expr)
+                case Dynamic.DataRetrieveBased(scoped) =>
+                  val index = scoped.expr match {
+                    case IndexOfDataRetrieveCtx(_, expr) => exprToIndexNumber(scoped)
+                    case other                           => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
+                  }
                   index -> optionData
                 case Dynamic.ATLBased(formComponentId) =>
                   formComponentId.modelComponentId.maybeIndex.fold(default)(_ -> optionData)
@@ -218,7 +224,7 @@ class StructuredFormDataBuilder(
         fc.id.modelComponentId -> res
     }
 
-  private def exprToIndexNumber(expr: Expr): Int = {
+  private def exprToIndexNumber(expr: ScopedExpr): Int = {
     val expressionResult = formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr)
     val maybeMumberResult = expressionResult.numberRepresentation
     maybeMumberResult
@@ -574,7 +580,7 @@ class StructuredFormDataBuilder(
                   _,
                   _,
                   _,
-                  Some(Dynamic.DataRetrieveBased(indexOfDataRetrieveCtx)),
+                  Some(Dynamic.DataRetrieveBased(ScopedExpr(IndexOfDataRetrieveCtx(dataRetrieveCtx, _), _))),
                   value,
                   _,
                   _
@@ -587,7 +593,7 @@ class StructuredFormDataBuilder(
                     .stringRepresentation === answer
                 case _ => false
               }) =>
-            selectedIndex -> indexOfDataRetrieveCtx.ctx
+            selectedIndex -> dataRetrieveCtx
         }
 
         maybeDynamicOptionData
@@ -620,13 +626,13 @@ class StructuredFormDataBuilder(
                     _,
                     _,
                     _,
-                    Some(Dynamic.DataRetrieveBased(indexOfDataRetrieveCtx)),
+                    Some(Dynamic.DataRetrieveBased(ScopedExpr(IndexOfDataRetrieveCtx(dataRetrieveCtx, _), _))),
                     _
                   )
                 ),
                 i
               ) if indexAnswer === i =>
-            selectedIndex -> indexOfDataRetrieveCtx.ctx
+            selectedIndex -> dataRetrieveCtx
         }
 
         maybeDynamicIndexBased

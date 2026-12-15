@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "amount"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "amount"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -143,7 +171,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -166,7 +203,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -281,46 +327,51 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "amount"
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "IsLogin": {
-                                    "value": {
-                                      "GGLogin": {}
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "amount"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "IsLogin": {
+                                      "value": {
+                                        "GGLogin": {}
+                                      }
                                     }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "36"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "36"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -328,7 +379,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -416,7 +472,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -449,7 +510,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -459,7 +525,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -517,37 +588,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "amount"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "IsLogin": {
-                                                      "value": {
-                                                        "GGLogin": {}
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "amount"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "IsLogin": {
+                                                        "value": {
+                                                          "GGLogin": {}
+                                                        }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -568,33 +644,38 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amount"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "IsLogin": {
-                                                  "value": {
-                                                    "GGLogin": {}
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amount"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "IsLogin": {
+                                                    "value": {
+                                                      "GGLogin": {}
+                                                    }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -615,8 +696,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "amount"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "amount"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -637,24 +723,29 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "IsLogin": {
-                                              "value": {
-                                                "GGLogin": {}
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "IsLogin": {
+                                                "value": {
+                                                  "GGLogin": {}
+                                                }
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
                                               }
                                             }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
-                                            }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

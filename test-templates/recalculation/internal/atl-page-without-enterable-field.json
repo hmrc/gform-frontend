@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -103,7 +113,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "filmAddAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -194,13 +213,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "filmChoice"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "1"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "filmChoice"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "1"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "filmAddAnother"
                         }
                       }
                     }
@@ -210,7 +238,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "filmAddAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -265,7 +302,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "filmAddAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

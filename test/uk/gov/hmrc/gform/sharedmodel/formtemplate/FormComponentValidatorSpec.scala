@@ -32,7 +32,7 @@ class FormComponentValidatorSpec extends Spec {
 
   "PageValidator" should "round trip field IDs as JSON strings" in {
     val validator = PageValidator(
-      ValidIf(Equals(FormCtx(FormComponentId("first")), FormCtx(FormComponentId("second")))),
+      ValidIf(ScopedBooleanExpr.normal(Equals(FormCtx(FormComponentId("first")), FormCtx(FormComponentId("second"))))),
       NonEmptyList.of(FormComponentId("first"), FormComponentId("second")),
       toSmartString("Aria label"),
       toSmartString("The values must match")
@@ -45,7 +45,7 @@ class FormComponentValidatorSpec extends Spec {
   it should "reject invalid field IDs when reading JSON" in {
     val validator =
       PageValidator(
-        ValidIf(IsTrue),
+        ValidIf(ScopedBooleanExpr.normal(IsTrue)),
         NonEmptyList.one(FormComponentId("first")),
         toSmartString("Aria label"),
         toSmartString("The values must match")
@@ -58,7 +58,7 @@ class FormComponentValidatorSpec extends Spec {
 
   "Page" should "round trip a non-empty validators list" in {
     val validator = PageValidator(
-      ValidIf(IsTrue),
+      ValidIf(ScopedBooleanExpr.normal(IsTrue)),
       NonEmptyList.one(FormComponentId("first")),
       toSmartString("Aria label"),
       toSmartString("The values must match")

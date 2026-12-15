@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -128,7 +143,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -161,7 +181,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -171,7 +196,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -203,18 +233,23 @@
                             },
                             "interpolations": [
                               {
-                                "StringOps": {
-                                  "field1": {
-                                    "AddressLens": {
-                                      "formComponentId": "address",
-                                      "detail": {
-                                        "Line1": {}
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "AddressLens": {
+                                        "formComponentId": "address",
+                                        "detail": {
+                                          "Line1": {}
+                                        }
                                       }
+                                    },
+                                    "stringFnc": {
+                                      "UpperCase": {}
                                     }
-                                  },
-                                  "stringFnc": {
-                                    "UpperCase": {}
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -245,37 +280,42 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "StringOps": {
-                        "field1": {
-                          "StringOps": {
-                            "field1": {
-                              "AddressLens": {
-                                "formComponentId": "address",
-                                "detail": {
-                                  "Postcode": {}
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "StringOps": {
+                          "field1": {
+                            "StringOps": {
+                              "field1": {
+                                "AddressLens": {
+                                  "formComponentId": "address",
+                                  "detail": {
+                                    "Postcode": {}
+                                  }
                                 }
+                              },
+                              "stringFnc": {
+                                "RemoveSpaces": {}
                               }
-                            },
-                            "stringFnc": {
-                              "RemoveSpaces": {}
+                            }
+                          },
+                          "stringFnc": {
+                            "SubString": {
+                              "beginIndex": 0,
+                              "endIndex": 2
                             }
                           }
-                        },
-                        "stringFnc": {
-                          "SubString": {
-                            "beginIndex": 0,
-                            "endIndex": 2
-                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "ZZ"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "ZZ"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -283,7 +323,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

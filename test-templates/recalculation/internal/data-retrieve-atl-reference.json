@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -134,8 +154,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "EORI"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "EORI"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -237,8 +262,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "name"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "name"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -249,15 +283,24 @@
             },
             "includeIf": {
               "booleanExpr": {
-                "GreaterThan": {
-                  "left": {
-                    "DataRetrieveCount": {
-                      "id": "emails"
+                "expr": {
+                  "GreaterThan": {
+                    "left": {
+                      "DataRetrieveCount": {
+                        "id": "emails"
+                      }
+                    },
+                    "right": {
+                      "Constant": {
+                        "value": "0"
+                      }
                     }
-                  },
-                  "right": {
-                    "Constant": {
-                      "value": "0"
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addAnother"
                     }
                   }
                 }
@@ -273,8 +316,17 @@
                       },
                       "interpolations": [
                         {
-                          "DataRetrieveCount": {
-                            "id": "emails"
+                          "expr": {
+                            "DataRetrieveCount": {
+                              "id": "emails"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -285,7 +337,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -298,8 +359,17 @@
                           },
                           "interpolations": [
                             {
-                              "DataRetrieveCount": {
-                                "id": "emails"
+                              "expr": {
+                                "DataRetrieveCount": {
+                                  "id": "emails"
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addAnother"
+                                  }
+                                }
                               }
                             }
                           ]
@@ -324,7 +394,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -347,7 +426,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -443,8 +531,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "name"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "name"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
+                        }
                       }
                     }
                   ]

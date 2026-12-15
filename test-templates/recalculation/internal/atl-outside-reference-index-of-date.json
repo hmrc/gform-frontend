@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "date"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "date"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -144,7 +172,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -172,7 +209,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -213,7 +259,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -330,7 +385,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -363,7 +423,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -373,7 +438,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -405,216 +475,276 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "date"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "date"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IndexOf": {
-                                  "formComponentId": "date",
-                                  "index": 0
+                                "expr": {
+                                  "IndexOf": {
+                                    "formComponentId": "date",
+                                    "index": 0
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "IndexOf": {
-                                          "formComponentId": "date",
-                                          "index": 1
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "IndexOf": {
+                                            "formComponentId": "date",
+                                            "index": 1
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "IndexOf": {
-                                      "formComponentId": "date",
-                                      "index": 1
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "Constant": {
-                                          "value": ""
-                                        }
-                                      },
-                                      "right": {
-                                        "IndexOf": {
-                                          "formComponentId": "date",
-                                          "index": 1
-                                        }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "IndexOf": {
+                                        "formComponentId": "date",
+                                        "index": 1
                                       }
                                     }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "IndexOf": {
-                                      "formComponentId": "date",
-                                      "index": 1
-                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "FormCtx": {
-                                  "formComponentId": "calendarDate"
-                                }
-                              },
-                              {
-                                "IndexOf": {
-                                  "formComponentId": "calendarDate",
-                                  "index": 0
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "IndexOf": {
-                                          "formComponentId": "calendarDate",
-                                          "index": 1
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
+                                        },
+                                        "right": {
+                                          "IndexOf": {
+                                            "formComponentId": "date",
+                                            "index": 1
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "IndexOf": {
-                                      "formComponentId": "calendarDate",
-                                      "index": 1
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "Constant": {
-                                          "value": ""
-                                        }
-                                      },
-                                      "right": {
-                                        "IndexOf": {
-                                          "formComponentId": "calendarDate",
-                                          "index": 1
-                                        }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "IndexOf": {
+                                        "formComponentId": "date",
+                                        "index": 1
                                       }
                                     }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "IndexOf": {
-                                      "formComponentId": "calendarDate",
-                                      "index": 1
-                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "FormCtx": {
-                                  "formComponentId": "taxPeriodDate"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "calendarDate"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IndexOf": {
-                                  "formComponentId": "taxPeriodDate",
-                                  "index": 0
+                                "expr": {
+                                  "IndexOf": {
+                                    "formComponentId": "calendarDate",
+                                    "index": 0
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "IndexOf": {
-                                          "formComponentId": "taxPeriodDate",
-                                          "index": 1
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "IndexOf": {
+                                            "formComponentId": "calendarDate",
+                                            "index": 1
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "IndexOf": {
-                                      "formComponentId": "taxPeriodDate",
-                                      "index": 1
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "IndexOf": {
+                                        "formComponentId": "calendarDate",
+                                        "index": 1
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "Constant": {
-                                          "value": ""
-                                        }
-                                      },
-                                      "right": {
-                                        "IndexOf": {
-                                          "formComponentId": "taxPeriodDate",
-                                          "index": 1
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
+                                        },
+                                        "right": {
+                                          "IndexOf": {
+                                            "formComponentId": "calendarDate",
+                                            "index": 1
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "IndexOf": {
-                                      "formComponentId": "taxPeriodDate",
-                                      "index": 1
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "IndexOf": {
+                                        "formComponentId": "calendarDate",
+                                        "index": 1
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "taxPeriodDate"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IndexOf": {
+                                    "formComponentId": "taxPeriodDate",
+                                    "index": 0
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "IndexOf": {
+                                            "formComponentId": "taxPeriodDate",
+                                            "index": 1
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "IndexOf": {
+                                        "formComponentId": "taxPeriodDate",
+                                        "index": 1
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
+                                        },
+                                        "right": {
+                                          "IndexOf": {
+                                            "formComponentId": "taxPeriodDate",
+                                            "index": 1
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "IndexOf": {
+                                        "formComponentId": "taxPeriodDate",
+                                        "index": 1
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -645,22 +775,27 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Not": {
-                    "e": {
-                      "Equals": {
-                        "left": {
-                          "IndexOf": {
-                            "formComponentId": "date",
-                            "index": 1
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                  "expr": {
+                    "Not": {
+                      "e": {
+                        "Equals": {
+                          "left": {
+                            "IndexOf": {
+                              "formComponentId": "date",
+                              "index": 1
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -668,7 +803,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

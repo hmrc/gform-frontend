@@ -37,10 +37,10 @@ object Javascript {
 
     val fcWithSuccessors: List[(FormComponent, Set[ModelComponentId])] = pageModel.allFormComponents
       .flatMap { formComponent =>
-        val maybeExpr: Option[Expr] = HasValueExpr.unapply(formComponent)
+        val maybeExpr: Option[ScopedExpr] = HasValueExpr.unapply(formComponent)
         maybeExpr
           .map { expr =>
-            val leafs: Set[BaseComponentId] = expr
+            val leafs: Set[BaseComponentId] = expr.expr
               .allFormComponentIds()
               .map(_.baseComponentId)
               .toSet
@@ -59,7 +59,7 @@ object Javascript {
     }.toMap
 
     val fcWithExprs: List[(FormComponent, Expr)] = fcWithSuccessors.map(_._1).collect {
-      case fc @ HasExpr(expr) if fc.editable || fc.submissible => fc -> expr
+      case fc @ HasExpr(expr) if fc.editable || fc.submissible => fc -> expr.expr
     }
 
     fcWithExprs
@@ -147,7 +147,7 @@ object Javascript {
           .toSet // Remove duplicates
         if (sumFcIds.isEmpty) {
           formModelOptics.formModelVisibilityOptics
-            .evalAndApplyTypeInfoFirst(sum)
+            .evalAndApplyTypeInfoFirst(sum.addNormalScope())
             .numberRepresentation
             .map(_.toInt)
             .getOrElse(0)
@@ -174,7 +174,7 @@ object Javascript {
         case Divide(a, b)           => compute("divide", a, b)
         case sum @ Sum(FormCtx(id)) => sumCalc(id, sum)
         case IfElse(cond, a, b) =>
-          if (formModelOptics.formModelVisibilityOptics.freeCalculator.evalBooleanExpr(cond))
+          if (formModelOptics.formModelVisibilityOptics.freeCalculator.evalBooleanExpr(cond.addNormalScope()))
             computeExpr(a)
           else
             computeExpr(b)

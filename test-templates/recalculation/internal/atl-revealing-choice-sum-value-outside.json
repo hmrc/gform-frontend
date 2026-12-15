@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "repayReasonChoice"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "repayReasonChoice"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "anotherItem"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "anotherItem"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -168,7 +196,16 @@
                               {
                                 "mandatory": {
                                   "booleanExpr": {
-                                    "IsTrue": {}
+                                    "expr": {
+                                      "IsTrue": {}
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "anotherItem"
+                                        }
+                                      }
+                                    }
                                   }
                                 },
                                 "notPII": false,
@@ -202,7 +239,16 @@
                                       "IsNotUpperCase": {}
                                     },
                                     "value": {
-                                      "Value": {}
+                                      "expr": {
+                                        "Value": {}
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "anotherItem"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
@@ -248,8 +294,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "repayReasonChoice"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "repayReasonChoice"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "anotherItem"
+                          }
+                        }
                       }
                     }
                   ]
@@ -259,7 +314,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "anotherItem"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -376,7 +440,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -410,12 +479,17 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Sum": {
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "pageA"
+                        "expr": {
+                          "Sum": {
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "pageA"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }

@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -89,7 +99,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addOther"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": true,
@@ -122,7 +141,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addOther"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -140,8 +168,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "amount"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "amount"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addOther"
+                          }
+                        }
                       }
                     }
                   ]
@@ -151,7 +188,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addOther"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -239,8 +285,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "amount"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "amount"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addOther"
+                              }
+                            }
                           }
                         }
                       ]
@@ -257,19 +312,28 @@
                   },
                   "interpolations": [
                     {
-                      "Subtraction": {
-                        "field1": {
-                          "Sum": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "amount"
+                      "expr": {
+                        "Subtraction": {
+                          "field1": {
+                            "Sum": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "amount"
+                                }
                               }
                             }
+                          },
+                          "field2": {
+                            "Constant": {
+                              "value": "10000"
+                            }
                           }
-                        },
-                        "field2": {
-                          "Constant": {
-                            "value": "10000"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addOther"
                           }
                         }
                       }
@@ -280,19 +344,28 @@
             },
             "repeatsWhile": {
               "booleanExpr": {
-                "GreaterThan": {
-                  "left": {
-                    "Sum": {
-                      "field1": {
-                        "FormCtx": {
-                          "formComponentId": "amount"
+                "expr": {
+                  "GreaterThan": {
+                    "left": {
+                      "Sum": {
+                        "field1": {
+                          "FormCtx": {
+                            "formComponentId": "amount"
+                          }
                         }
                       }
+                    },
+                    "right": {
+                      "Constant": {
+                        "value": "10000"
+                      }
                     }
-                  },
-                  "right": {
-                    "Constant": {
-                      "value": "10000"
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addOther"
                     }
                   }
                 }
@@ -302,7 +375,16 @@
               {
                 "mandatory": {
                   "booleanExpr": {
-                    "IsTrue": {}
+                    "expr": {
+                      "IsTrue": {}
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addOther"
+                        }
+                      }
+                    }
                   }
                 },
                 "notPII": false,
@@ -324,10 +406,19 @@
                           },
                           "interpolations": [
                             {
-                              "Sum": {
-                                "field1": {
-                                  "FormCtx": {
-                                    "formComponentId": "amount"
+                              "expr": {
+                                "Sum": {
+                                  "field1": {
+                                    "FormCtx": {
+                                      "formComponentId": "amount"
+                                    }
+                                  }
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addOther"
                                   }
                                 }
                               }
@@ -340,19 +431,28 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "GreaterThan": {
-                      "left": {
-                        "Sum": {
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "amount"
+                    "expr": {
+                      "GreaterThan": {
+                        "left": {
+                          "Sum": {
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "amount"
+                              }
                             }
                           }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "10000"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "10000"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addOther"
                         }
                       }
                     }
@@ -380,10 +480,19 @@
                   },
                   "interpolations": [
                     {
-                      "Sum": {
-                        "field1": {
-                          "FormCtx": {
-                            "formComponentId": "amount"
+                      "expr": {
+                        "Sum": {
+                          "field1": {
+                            "FormCtx": {
+                              "formComponentId": "amount"
+                            }
+                          }
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addOther"
                           }
                         }
                       }

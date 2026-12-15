@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,26 +93,53 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "genre"
-                          }
-                        },
-                        {
-                          "Size": {
-                            "formComponentId": "genre",
-                            "index": {
-                              "ValueBased": {
-                                "value": "film"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "genre"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
                               }
                             }
                           }
                         },
                         {
-                          "Size": {
-                            "formComponentId": "genre",
-                            "index": {
-                              "ValueBased": {
-                                "value": "game"
+                          "expr": {
+                            "Size": {
+                              "formComponentId": "genre",
+                              "index": {
+                                "ValueBased": {
+                                  "value": "film"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "expr": {
+                            "Size": {
+                              "formComponentId": "genre",
+                              "index": {
+                                "ValueBased": {
+                                  "value": "game"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
                               }
                             }
                           }
@@ -129,7 +166,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -231,7 +277,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherField"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

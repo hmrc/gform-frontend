@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -173,15 +188,20 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Contains": {
-                    "multiValueField": {
-                      "formComponentId": "showRepeatingPage"
-                    },
-                    "value": {
-                      "Constant": {
-                        "value": "0"
+                  "expr": {
+                    "Contains": {
+                      "multiValueField": {
+                        "formComponentId": "showRepeatingPage"
+                      },
+                      "value": {
+                        "Constant": {
+                          "value": "0"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -189,7 +209,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -223,7 +248,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -249,15 +279,20 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Contains": {
-                    "multiValueField": {
-                      "formComponentId": "showRepeatingPage"
-                    },
-                    "value": {
-                      "Constant": {
-                        "value": "0"
+                  "expr": {
+                    "Contains": {
+                      "multiValueField": {
+                        "formComponentId": "showRepeatingPage"
+                      },
+                      "value": {
+                        "Constant": {
+                          "value": "0"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -265,7 +300,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -299,7 +339,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -309,8 +354,13 @@
               ]
             },
             "repeats": {
-              "FormCtx": {
-                "formComponentId": "repeatsNumber"
+              "expr": {
+                "FormCtx": {
+                  "formComponentId": "repeatsNumber"
+                }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           }
@@ -332,7 +382,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -365,7 +420,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -375,7 +435,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -407,12 +472,17 @@
                             },
                             "interpolations": [
                               {
-                                "Sum": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "repeating"
+                                "expr": {
+                                  "Sum": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "repeating"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

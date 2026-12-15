@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,18 +93,45 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "filmName"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "filmName"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherFilm"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "totalExpenditure"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "totalExpenditure"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherFilm"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "coreExpenditure"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "coreExpenditure"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherFilm"
+                              }
+                            }
                           }
                         }
                       ]
@@ -119,7 +156,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherFilm"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -152,7 +198,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherFilm"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -176,7 +231,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherFilm"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -209,7 +273,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherFilm"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -219,7 +292,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherFilm"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -252,7 +334,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherFilm"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -275,7 +366,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherFilm"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -392,7 +492,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -464,8 +569,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "filmName"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "filmName"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -483,40 +593,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "LessThanOrEquals": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "coreExpenditure"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "LessThanOrEquals": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "coreExpenditure"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "totalExpenditure"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "coreExpenditure"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "totalExpenditure"
+                                                },
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "coreExpenditure"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "totalExpenditure"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -543,8 +658,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Constant": {
-                                          "value": "Total <="
+                                        "expr": {
+                                          "Constant": {
+                                            "value": "Total <="
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -562,53 +682,58 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Sum": {
-                                              "field1": {
-                                                "Typed": {
-                                                  "expr": {
-                                                    "IfElse": {
-                                                      "cond": {
-                                                        "LessThanOrEquals": {
-                                                          "left": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "coreExpenditure"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Sum": {
+                                                "field1": {
+                                                  "Typed": {
+                                                    "expr": {
+                                                      "IfElse": {
+                                                        "cond": {
+                                                          "LessThanOrEquals": {
+                                                            "left": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "coreExpenditure"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "totalExpenditure"
+                                                              }
                                                             }
                                                           }
-                                                        }
-                                                      },
-                                                      "field1": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "coreExpenditure"
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "totalExpenditure"
+                                                        },
+                                                        "field1": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "coreExpenditure"
+                                                          }
+                                                        },
+                                                        "field2": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "totalExpenditure"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "tpe": {
-                                                    "WholeSterling": {
-                                                      "roundingMode": "Down"
+                                                    },
+                                                    "tpe": {
+                                                      "WholeSterling": {
+                                                        "roundingMode": "Down"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -630,8 +755,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Constant": {
-                                          "value": "Total <"
+                                        "expr": {
+                                          "Constant": {
+                                            "value": "Total <"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -649,53 +779,58 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Sum": {
-                                              "field1": {
-                                                "Typed": {
-                                                  "expr": {
-                                                    "IfElse": {
-                                                      "cond": {
-                                                        "LessThan": {
-                                                          "left": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "coreExpenditure"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Sum": {
+                                                "field1": {
+                                                  "Typed": {
+                                                    "expr": {
+                                                      "IfElse": {
+                                                        "cond": {
+                                                          "LessThan": {
+                                                            "left": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "coreExpenditure"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "totalExpenditure"
+                                                              }
                                                             }
                                                           }
-                                                        }
-                                                      },
-                                                      "field1": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "coreExpenditure"
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "totalExpenditure"
+                                                        },
+                                                        "field1": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "coreExpenditure"
+                                                          }
+                                                        },
+                                                        "field2": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "totalExpenditure"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "tpe": {
-                                                    "WholeSterling": {
-                                                      "roundingMode": "Down"
+                                                    },
+                                                    "tpe": {
+                                                      "WholeSterling": {
+                                                        "roundingMode": "Down"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -717,8 +852,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Constant": {
-                                          "value": "Total >="
+                                        "expr": {
+                                          "Constant": {
+                                            "value": "Total >="
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -736,53 +876,58 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Sum": {
-                                              "field1": {
-                                                "Typed": {
-                                                  "expr": {
-                                                    "IfElse": {
-                                                      "cond": {
-                                                        "GreaterThanOrEquals": {
-                                                          "left": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "coreExpenditure"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Sum": {
+                                                "field1": {
+                                                  "Typed": {
+                                                    "expr": {
+                                                      "IfElse": {
+                                                        "cond": {
+                                                          "GreaterThanOrEquals": {
+                                                            "left": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "coreExpenditure"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "totalExpenditure"
+                                                              }
                                                             }
                                                           }
-                                                        }
-                                                      },
-                                                      "field1": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "coreExpenditure"
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "totalExpenditure"
+                                                        },
+                                                        "field1": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "coreExpenditure"
+                                                          }
+                                                        },
+                                                        "field2": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "totalExpenditure"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "tpe": {
-                                                    "WholeSterling": {
-                                                      "roundingMode": "Down"
+                                                    },
+                                                    "tpe": {
+                                                      "WholeSterling": {
+                                                        "roundingMode": "Down"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -804,8 +949,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Constant": {
-                                          "value": "Total >"
+                                        "expr": {
+                                          "Constant": {
+                                            "value": "Total >"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -823,53 +973,58 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Sum": {
-                                              "field1": {
-                                                "Typed": {
-                                                  "expr": {
-                                                    "IfElse": {
-                                                      "cond": {
-                                                        "GreaterThan": {
-                                                          "left": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "coreExpenditure"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "FormCtx": {
-                                                              "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Sum": {
+                                                "field1": {
+                                                  "Typed": {
+                                                    "expr": {
+                                                      "IfElse": {
+                                                        "cond": {
+                                                          "GreaterThan": {
+                                                            "left": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "coreExpenditure"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "FormCtx": {
+                                                                "formComponentId": "totalExpenditure"
+                                                              }
                                                             }
                                                           }
-                                                        }
-                                                      },
-                                                      "field1": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "coreExpenditure"
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "totalExpenditure"
+                                                        },
+                                                        "field1": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "coreExpenditure"
+                                                          }
+                                                        },
+                                                        "field2": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "totalExpenditure"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "tpe": {
-                                                    "WholeSterling": {
-                                                      "roundingMode": "Down"
+                                                    },
+                                                    "tpe": {
+                                                      "WholeSterling": {
+                                                        "roundingMode": "Down"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -891,40 +1046,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "LessThanOrEquals": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "coreExpenditure"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "LessThanOrEquals": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "coreExpenditure"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "totalExpenditure"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "coreExpenditure"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "totalExpenditure"
+                                                },
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "coreExpenditure"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "totalExpenditure"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -946,40 +1106,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "LessThan": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "coreExpenditure"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "LessThan": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "coreExpenditure"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "totalExpenditure"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "coreExpenditure"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "totalExpenditure"
+                                                },
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "coreExpenditure"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "totalExpenditure"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1001,40 +1166,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "GreaterThanOrEquals": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "coreExpenditure"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "GreaterThanOrEquals": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "coreExpenditure"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "totalExpenditure"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "coreExpenditure"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "totalExpenditure"
+                                                },
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "coreExpenditure"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "totalExpenditure"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1056,40 +1226,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "GreaterThan": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "coreExpenditure"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "GreaterThan": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "coreExpenditure"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "totalExpenditure"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "coreExpenditure"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "totalExpenditure"
+                                                },
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "coreExpenditure"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "totalExpenditure"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "tpe": {
-                                            "WholeSterling": {
-                                              "roundingMode": "Down"
+                                            },
+                                            "tpe": {
+                                              "WholeSterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1111,23 +1286,43 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "coreExpenditure"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "coreExpenditure"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "totalExpenditure"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "coreExpenditure"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "coreExpenditure"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "totalExpenditure"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "totalExpenditure"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

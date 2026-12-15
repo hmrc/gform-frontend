@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.recalculation
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import cats.data.NonEmptyList
 import java.time.LocalDate
 import uk.gov.hmrc.auth.core.{ Enrolment, EnrolmentIdentifier, Enrolments }
@@ -1316,7 +1317,7 @@ object FormModelOpticsTests1 extends DependencyGraphFixture {
                     FormComponentId("returnPeriod"),
                     HmrcTaxPeriod(
                       IdType("eeits"),
-                      FormCtx(FormComponentId("GDreg")),
+                      ScopedExpr.normal(FormCtx(FormComponentId("GDreg"))),
                       RegimeType("GD")
                     )
                   ),

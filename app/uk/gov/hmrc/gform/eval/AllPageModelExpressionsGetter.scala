@@ -40,17 +40,17 @@ object AllPageModelExpressionsGetter extends ExprExtractorHelpers {
       }
 
     val includeIfBooleanExprs: List[BooleanExpr] =
-      singleton.getIncludeIf.toList.map(_.booleanExpr)
+      singleton.getIncludeIf.toList.map(_.booleanExpr.expr)
 
     val includeIfsBooleanExprs: List[BooleanExpr] =
       singleton.allComponentIncludeIfs
         .map(_._1)
-        .map(_.booleanExpr)
+        .map(_.booleanExpr.expr)
 
     val validIfsBooleanExprs: List[BooleanExpr] =
       singleton.allComponentValidIfs
         .flatMap(_._1)
-        .map(_.booleanExpr)
+        .map(_.booleanExpr.expr)
 
     val booleanExprsExprs: List[Expr] =
       (includeIfBooleanExprs ++ includeIfsBooleanExprs ++ validIfsBooleanExprs).flatMap(_.allExpressions)
@@ -59,7 +59,7 @@ object AllPageModelExpressionsGetter extends ExprExtractorHelpers {
   }
 
   def fromCheckYourAnswerPage(cyap: CheckYourAnswersPage): List[Expr] =
-    cyap.updateTitle.allInterpolations ++
+    cyap.updateTitle.allInterpolations.map(_.expr) ++
       fromOption(
         cyap.title,
         cyap.caption,
@@ -88,7 +88,7 @@ object AllPageModelExpressionsGetter extends ExprExtractorHelpers {
     } { repeatingPage =>
       repeatingPage.singletons.map(_.singleton).toList.flatMap(fromSingleton)
     } { addToList =>
-      addToList.includeIf.fold(List.empty[Expr])(includeIf => includeIf.booleanExpr.allExpressions) ++
+      addToList.includeIf.fold(List.empty[Expr])(includeIf => includeIf.booleanExpr.expr.allExpressions) ++
         addToList.iterations.toList.flatMap { iteration =>
           iteration.defaultPage.map(_.singleton).toList.flatMap(fromSingleton) ++
             iteration.singletons.map(_.singleton).toList.flatMap(fromSingleton) ++

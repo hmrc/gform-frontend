@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.summary
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import org.jsoup.Jsoup
 import org.mockito.ArgumentMatchersSugar
 import org.mockito.scalatest.IdiomaticMockito
@@ -367,7 +368,7 @@ class SummaryRenderingServiceSpec
               )
             ),
             (
-              Some(DisplayInSummary(IsTrue)),
+              Some(DisplayInSummary(ScopedBooleanExpr.normal(IsTrue))),
               List(
                 HeaderElement("Some page title"),
                 SummaryListElement(
@@ -381,7 +382,7 @@ class SummaryRenderingServiceSpec
               )
             ),
             (
-              Some(DisplayInSummary(IsFalse)),
+              Some(DisplayInSummary(ScopedBooleanExpr.normal(IsFalse))),
               List(
                 HeaderElement("Some page title"),
                 SummaryListElement(

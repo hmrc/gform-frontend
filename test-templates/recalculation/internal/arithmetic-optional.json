@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsFalse": {}
+                      "expr": {
+                        "IsFalse": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsFalse": {}
+                      "expr": {
+                        "IsFalse": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -154,7 +179,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -182,7 +212,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -215,17 +250,22 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Multiply": {
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "op1"
-                            }
-                          },
-                          "field2": {
-                            "FormCtx": {
-                              "formComponentId": "op2"
+                        "expr": {
+                          "Multiply": {
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "op1"
+                              }
+                            },
+                            "field2": {
+                              "FormCtx": {
+                                "formComponentId": "op2"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -236,7 +276,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -269,17 +314,22 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Divide": {
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "op1"
-                            }
-                          },
-                          "field2": {
-                            "FormCtx": {
-                              "formComponentId": "op2"
+                        "expr": {
+                          "Divide": {
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "op1"
+                              }
+                            },
+                            "field2": {
+                              "FormCtx": {
+                                "formComponentId": "op2"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -290,7 +340,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -323,17 +378,22 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Add": {
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "op1"
-                            }
-                          },
-                          "field2": {
-                            "FormCtx": {
-                              "formComponentId": "op2"
+                        "expr": {
+                          "Add": {
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "op1"
+                              }
+                            },
+                            "field2": {
+                              "FormCtx": {
+                                "formComponentId": "op2"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -344,7 +404,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -377,17 +442,22 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Subtraction": {
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "op1"
-                            }
-                          },
-                          "field2": {
-                            "FormCtx": {
-                              "formComponentId": "op2"
+                        "expr": {
+                          "Subtraction": {
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "op1"
+                              }
+                            },
+                            "field2": {
+                              "FormCtx": {
+                                "formComponentId": "op2"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -398,7 +468,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -456,27 +531,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -497,27 +587,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -538,27 +643,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -579,27 +699,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -620,27 +755,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Multiply": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -661,27 +811,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Multiply": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -702,27 +867,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Divide": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
+                                        "expr": {
+                                          "Divide": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -743,27 +923,42 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Divide": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "op2"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "op1"
+                                        "expr": {
+                                          "Divide": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "op2"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "op1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

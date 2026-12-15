@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "item"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "item"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -236,7 +264,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -268,9 +305,18 @@
                               },
                               "interpolations": [
                                 {
-                                  "NumberedListChoicesSelected": {
-                                    "formComponentId": "item",
-                                    "insideAtl": true
+                                  "expr": {
+                                    "NumberedListChoicesSelected": {
+                                      "formComponentId": "item",
+                                      "insideAtl": true
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -285,7 +331,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -317,9 +372,18 @@
                               },
                               "interpolations": [
                                 {
-                                  "BulletedListChoicesSelected": {
-                                    "formComponentId": "item",
-                                    "insideAtl": true
+                                  "expr": {
+                                    "BulletedListChoicesSelected": {
+                                      "formComponentId": "item",
+                                      "insideAtl": true
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -347,7 +411,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -464,7 +537,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -496,9 +574,14 @@
                             },
                             "interpolations": [
                               {
-                                "NumberedListChoicesSelected": {
-                                  "formComponentId": "item",
-                                  "insideAtl": false
+                                "expr": {
+                                  "NumberedListChoicesSelected": {
+                                    "formComponentId": "item",
+                                    "insideAtl": false
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -513,7 +596,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -545,9 +633,14 @@
                             },
                             "interpolations": [
                               {
-                                "BulletedListChoicesSelected": {
-                                  "formComponentId": "item",
-                                  "insideAtl": false
+                                "expr": {
+                                  "BulletedListChoicesSelected": {
+                                    "formComponentId": "item",
+                                    "insideAtl": false
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -578,35 +671,40 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Or": {
-                    "left": {
-                      "Equals": {
-                        "left": {
-                          "NumberedListChoicesSelected": {
-                            "formComponentId": "item"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                  "expr": {
+                    "Or": {
+                      "left": {
+                        "Equals": {
+                          "left": {
+                            "NumberedListChoicesSelected": {
+                              "formComponentId": "item"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Equals": {
-                        "left": {
-                          "BulletedListChoicesSelected": {
-                            "formComponentId": "item"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                      },
+                      "right": {
+                        "Equals": {
+                          "left": {
+                            "BulletedListChoicesSelected": {
+                              "formComponentId": "item"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -614,7 +712,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

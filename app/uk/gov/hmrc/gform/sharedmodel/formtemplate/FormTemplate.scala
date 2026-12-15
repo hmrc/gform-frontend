@@ -50,7 +50,7 @@ case class FormTemplate(
   fileSizeLimit: Option[Int],
   userResearchUrl: Option[UserResearchUrl],
   referrerConfig: Option[ReferrerConfig],
-  emailExpr: Option[Expr],
+  emailExpr: Option[ScopedExpr],
   accessibilityUrl: Option[AccessibilityUrl],
   expressionsOutput: Option[ExpressionOutput],
   exitPages: Option[NonEmptyList[ExitPage]],

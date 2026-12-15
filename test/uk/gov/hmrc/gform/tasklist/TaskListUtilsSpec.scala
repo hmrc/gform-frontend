@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.tasklist
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import cats.data.NonEmptyList
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpecLike
@@ -57,7 +58,8 @@ class TaskListUtilsSpec extends AnyWordSpecLike with Matchers with FormModelSupp
     declarationSection = None,
     includeIf = None,
     caption = None,
-    startIf = Some(IncludeIf(Equals(TaskStatusExpr(TaskId("task-0")), Constant("Completed")))),
+    startIf =
+      Some(IncludeIf(ScopedBooleanExpr.normal(Equals(TaskStatusExpr(TaskId("task-0")), Constant("Completed"))))),
     notRequiredIf = None,
     hint = None
   )

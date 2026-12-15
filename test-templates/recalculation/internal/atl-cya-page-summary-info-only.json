@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -103,7 +113,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -135,7 +154,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addNotification"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -149,7 +177,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -181,7 +218,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addNotification"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -209,7 +255,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -241,7 +296,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addNotification"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -255,7 +319,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -287,7 +360,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addNotification"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -301,7 +383,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -324,8 +415,71 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Multiply": {
-                            "field1": {
+                          "expr": {
+                            "Multiply": {
+                              "field1": {
+                                "Typed": {
+                                  "expr": {
+                                    "Add": {
+                                      "field1": {
+                                        "Subtraction": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "box1corrected"
+                                            }
+                                          },
+                                          "field2": {
+                                            "FormCtx": {
+                                              "formComponentId": "box1"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "field2": {
+                                        "Subtraction": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "box4"
+                                            }
+                                          },
+                                          "field2": {
+                                            "FormCtx": {
+                                              "formComponentId": "box4corrected"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "tpe": {
+                                    "Sterling": {
+                                      "roundingMode": "Down"
+                                    }
+                                  }
+                                }
+                              },
+                              "field2": {
+                                "Constant": {
+                                  "value": "-1"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addNotification"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "includeIf": {
+                      "booleanExpr": {
+                        "expr": {
+                          "LessThan": {
+                            "left": {
                               "Typed": {
                                 "expr": {
                                   "Add": {
@@ -366,62 +520,17 @@
                                 }
                               }
                             },
-                            "field2": {
+                            "right": {
                               "Constant": {
-                                "value": "-1"
+                                "value": "0"
                               }
                             }
                           }
-                        }
-                      }
-                    },
-                    "includeIf": {
-                      "booleanExpr": {
-                        "LessThan": {
-                          "left": {
-                            "Typed": {
-                              "expr": {
-                                "Add": {
-                                  "field1": {
-                                    "Subtraction": {
-                                      "field1": {
-                                        "FormCtx": {
-                                          "formComponentId": "box1corrected"
-                                        }
-                                      },
-                                      "field2": {
-                                        "FormCtx": {
-                                          "formComponentId": "box1"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "field2": {
-                                    "Subtraction": {
-                                      "field1": {
-                                        "FormCtx": {
-                                          "formComponentId": "box4"
-                                        }
-                                      },
-                                      "field2": {
-                                        "FormCtx": {
-                                          "formComponentId": "box4corrected"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              },
-                              "tpe": {
-                                "Sterling": {
-                                  "roundingMode": "Down"
-                                }
-                              }
-                            }
-                          },
-                          "right": {
-                            "Constant": {
-                              "value": "0"
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
                             }
                           }
                         }
@@ -435,42 +544,51 @@
                           },
                           "interpolations": [
                             {
-                              "Typed": {
-                                "expr": {
-                                  "Add": {
-                                    "field1": {
-                                      "Subtraction": {
-                                        "field1": {
-                                          "FormCtx": {
-                                            "formComponentId": "box1corrected"
-                                          }
-                                        },
-                                        "field2": {
-                                          "FormCtx": {
-                                            "formComponentId": "box1"
+                              "expr": {
+                                "Typed": {
+                                  "expr": {
+                                    "Add": {
+                                      "field1": {
+                                        "Subtraction": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "box1corrected"
+                                            }
+                                          },
+                                          "field2": {
+                                            "FormCtx": {
+                                              "formComponentId": "box1"
+                                            }
                                           }
                                         }
-                                      }
-                                    },
-                                    "field2": {
-                                      "Subtraction": {
-                                        "field1": {
-                                          "FormCtx": {
-                                            "formComponentId": "box4"
-                                          }
-                                        },
-                                        "field2": {
-                                          "FormCtx": {
-                                            "formComponentId": "box4corrected"
+                                      },
+                                      "field2": {
+                                        "Subtraction": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "box4"
+                                            }
+                                          },
+                                          "field2": {
+                                            "FormCtx": {
+                                              "formComponentId": "box4corrected"
+                                            }
                                           }
                                         }
                                       }
                                     }
+                                  },
+                                  "tpe": {
+                                    "Sterling": {
+                                      "roundingMode": "Down"
+                                    }
                                   }
-                                },
-                                "tpe": {
-                                  "Sterling": {
-                                    "roundingMode": "Down"
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addNotification"
                                   }
                                 }
                               }
@@ -485,7 +603,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -508,52 +635,7 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Typed": {
-                            "expr": {
-                              "Add": {
-                                "field1": {
-                                  "Subtraction": {
-                                    "field1": {
-                                      "FormCtx": {
-                                        "formComponentId": "box1corrected"
-                                      }
-                                    },
-                                    "field2": {
-                                      "FormCtx": {
-                                        "formComponentId": "box1"
-                                      }
-                                    }
-                                  }
-                                },
-                                "field2": {
-                                  "Subtraction": {
-                                    "field1": {
-                                      "FormCtx": {
-                                        "formComponentId": "box4"
-                                      }
-                                    },
-                                    "field2": {
-                                      "FormCtx": {
-                                        "formComponentId": "box4corrected"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "tpe": {
-                              "Sterling": {
-                                "roundingMode": "Down"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "includeIf": {
-                      "booleanExpr": {
-                        "GreaterThanOrEquals": {
-                          "left": {
+                          "expr": {
                             "Typed": {
                               "expr": {
                                 "Add": {
@@ -594,22 +676,21 @@
                               }
                             }
                           },
-                          "right": {
-                            "Constant": {
-                              "value": "0"
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addNotification"
+                              }
                             }
                           }
                         }
                       }
                     },
-                    "label": {
-                      "SmartStringBase": {
-                        "internal": {
-                          "localised": {
-                            "en": "Amount you owe HMRC ({0})"
-                          },
-                          "interpolations": [
-                            {
+                    "includeIf": {
+                      "booleanExpr": {
+                        "expr": {
+                          "GreaterThanOrEquals": {
+                            "left": {
                               "Typed": {
                                 "expr": {
                                   "Add": {
@@ -646,6 +727,79 @@
                                 "tpe": {
                                   "Sterling": {
                                     "roundingMode": "Down"
+                                  }
+                                }
+                              }
+                            },
+                            "right": {
+                              "Constant": {
+                                "value": "0"
+                              }
+                            }
+                          }
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addNotification"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "label": {
+                      "SmartStringBase": {
+                        "internal": {
+                          "localised": {
+                            "en": "Amount you owe HMRC ({0})"
+                          },
+                          "interpolations": [
+                            {
+                              "expr": {
+                                "Typed": {
+                                  "expr": {
+                                    "Add": {
+                                      "field1": {
+                                        "Subtraction": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "box1corrected"
+                                            }
+                                          },
+                                          "field2": {
+                                            "FormCtx": {
+                                              "formComponentId": "box1"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "field2": {
+                                        "Subtraction": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "box4"
+                                            }
+                                          },
+                                          "field2": {
+                                            "FormCtx": {
+                                              "formComponentId": "box4corrected"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "tpe": {
+                                    "Sterling": {
+                                      "roundingMode": "Down"
+                                    }
+                                  }
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addNotification"
                                   }
                                 }
                               }
@@ -695,7 +849,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addNotification"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

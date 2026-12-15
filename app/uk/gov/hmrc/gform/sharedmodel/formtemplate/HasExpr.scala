@@ -19,9 +19,9 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 import uk.gov.hmrc.gform.commons.BigDecimalUtil
 
 object HasExpr {
-  def unapply(fc: FormComponent): Option[Expr] = unapply(fc.`type`)
+  def unapply(fc: FormComponent): Option[ScopedExpr] = unapply(fc.`type`)
 
-  def unapply(ct: ComponentType): Option[Expr] =
+  def unapply(ct: ComponentType): Option[ScopedExpr] =
     ct match {
       case Text(_, NonValueExpr(expr), _, _, _, _, _, _, _) => Some(expr)
       case TextArea(_, NonValueExpr(expr), _, _, _, _)      => Some(expr)
@@ -31,9 +31,9 @@ object HasExpr {
 }
 
 object HasValueExpr {
-  def unapply(fc: FormComponent): Option[Expr] = unapply(fc.`type`)
+  def unapply(fc: FormComponent): Option[ScopedExpr] = unapply(fc.`type`)
 
-  def unapply(ct: ComponentType): Option[Expr] =
+  def unapply(ct: ComponentType): Option[ScopedExpr] =
     ct match {
       case Text(_, NonValueExpr(expr), _, _, _, _, _, _, _) => Some(expr)
       case TextArea(_, NonValueExpr(expr), _, _, _, _)      => Some(expr)
@@ -42,10 +42,10 @@ object HasValueExpr {
 }
 
 private object NonValueExpr {
-  def unapply(expr: Expr): Option[Expr] =
-    expr match {
+  def unapply(scopedExpr: ScopedExpr): Option[ScopedExpr] =
+    scopedExpr.expr match {
       case Value => None
-      case _     => Some(expr)
+      case _     => Some(scopedExpr)
     }
 }
 

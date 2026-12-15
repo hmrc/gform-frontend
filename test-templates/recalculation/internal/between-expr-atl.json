@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "startDate"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "startDate"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "endDate"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "endDate"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -149,7 +186,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -198,7 +244,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -231,7 +286,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -241,7 +305,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -273,70 +346,106 @@
                               },
                               "interpolations": [
                                 {
-                                  "FormCtx": {
-                                    "formComponentId": "startDate"
-                                  }
-                                },
-                                {
-                                  "FormCtx": {
-                                    "formComponentId": "endDate"
-                                  }
-                                },
-                                {
-                                  "Between": {
-                                    "dateCtx1": {
-                                      "DateCtx": {
-                                        "value": {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "startDate"
-                                            }
-                                          }
-                                        }
+                                  "expr": {
+                                    "FormCtx": {
+                                      "formComponentId": "startDate"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnotherField"
                                       }
-                                    },
-                                    "dateCtx2": {
-                                      "DateCtx": {
-                                        "value": {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "endDate"
-                                            }
-                                          }
-                                        }
-                                      }
-                                    },
-                                    "measurementType": {
-                                      "Days": {}
                                     }
                                   }
                                 },
                                 {
-                                  "Between": {
-                                    "dateCtx1": {
-                                      "DateCtx": {
-                                        "value": {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "startDate"
+                                  "expr": {
+                                    "FormCtx": {
+                                      "formComponentId": "endDate"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnotherField"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "expr": {
+                                    "Between": {
+                                      "dateCtx1": {
+                                        "DateCtx": {
+                                          "value": {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "startDate"
+                                              }
                                             }
                                           }
                                         }
-                                      }
-                                    },
-                                    "dateCtx2": {
-                                      "DateCtx": {
-                                        "value": {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "endDate"
+                                      },
+                                      "dateCtx2": {
+                                        "DateCtx": {
+                                          "value": {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "endDate"
+                                              }
                                             }
                                           }
                                         }
+                                      },
+                                      "measurementType": {
+                                        "Days": {}
                                       }
-                                    },
-                                    "measurementType": {
-                                      "Weeks": {}
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnotherField"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "expr": {
+                                    "Between": {
+                                      "dateCtx1": {
+                                        "DateCtx": {
+                                          "value": {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "startDate"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "dateCtx2": {
+                                        "DateCtx": {
+                                          "value": {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "endDate"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "measurementType": {
+                                        "Weeks": {}
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnotherField"
+                                      }
                                     }
                                   }
                                 }
@@ -364,39 +473,48 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "GreaterThan": {
-                      "left": {
-                        "Between": {
-                          "dateCtx1": {
-                            "DateCtx": {
-                              "value": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "startDate"
+                    "expr": {
+                      "GreaterThan": {
+                        "left": {
+                          "Between": {
+                            "dateCtx1": {
+                              "DateCtx": {
+                                "value": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "startDate"
+                                    }
                                   }
                                 }
                               }
-                            }
-                          },
-                          "dateCtx2": {
-                            "DateCtx": {
-                              "value": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "endDate"
+                            },
+                            "dateCtx2": {
+                              "DateCtx": {
+                                "value": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "endDate"
+                                    }
                                   }
                                 }
                               }
+                            },
+                            "measurementType": {
+                              "Days": {}
                             }
-                          },
-                          "measurementType": {
-                            "Days": {}
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "100"
                           }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "100"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnotherField"
                         }
                       }
                     }
@@ -406,7 +524,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -507,39 +634,48 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "GreaterThan": {
-                      "left": {
-                        "Between": {
-                          "dateCtx1": {
-                            "DateCtx": {
-                              "value": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "startDate"
+                    "expr": {
+                      "GreaterThan": {
+                        "left": {
+                          "Between": {
+                            "dateCtx1": {
+                              "DateCtx": {
+                                "value": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "startDate"
+                                    }
                                   }
                                 }
                               }
-                            }
-                          },
-                          "dateCtx2": {
-                            "DateCtx": {
-                              "value": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "endDate"
+                            },
+                            "dateCtx2": {
+                              "DateCtx": {
+                                "value": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "endDate"
+                                    }
                                   }
                                 }
                               }
+                            },
+                            "measurementType": {
+                              "Weeks": {}
                             }
-                          },
-                          "measurementType": {
-                            "Weeks": {}
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "100"
                           }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "100"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnotherField"
                         }
                       }
                     }
@@ -549,7 +685,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -651,7 +796,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherField"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -768,7 +922,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -801,7 +960,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -811,7 +975,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -843,137 +1012,167 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "startDate"
-                                }
-                              },
-                              {
-                                "FormCtx": {
-                                  "formComponentId": "endDate"
-                                }
-                              },
-                              {
-                                "Between": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "startDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "endDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "measurementType": {
-                                    "Days": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "startDate"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Sum": {
-                                  "field1": {
-                                    "Between": {
-                                      "dateCtx1": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "startDate"
-                                              }
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "endDate"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Between": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "startDate"
                                             }
                                           }
                                         }
-                                      },
-                                      "dateCtx2": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "endDate"
-                                              }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "endDate"
                                             }
                                           }
                                         }
-                                      },
-                                      "measurementType": {
-                                        "Days": {}
                                       }
+                                    },
+                                    "measurementType": {
+                                      "Days": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Between": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "startDate"
+                                "expr": {
+                                  "Sum": {
+                                    "field1": {
+                                      "Between": {
+                                        "dateCtx1": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "startDate"
+                                                }
+                                              }
+                                            }
                                           }
+                                        },
+                                        "dateCtx2": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "endDate"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "measurementType": {
+                                          "Days": {}
                                         }
                                       }
                                     }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "endDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "measurementType": {
-                                    "Weeks": {}
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Sum": {
-                                  "field1": {
-                                    "Between": {
-                                      "dateCtx1": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "startDate"
-                                              }
+                                "expr": {
+                                  "Between": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "startDate"
                                             }
                                           }
                                         }
-                                      },
-                                      "dateCtx2": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "endDate"
-                                              }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "endDate"
                                             }
                                           }
                                         }
-                                      },
-                                      "measurementType": {
-                                        "Weeks": {}
+                                      }
+                                    },
+                                    "measurementType": {
+                                      "Weeks": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Sum": {
+                                    "field1": {
+                                      "Between": {
+                                        "dateCtx1": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "startDate"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "dateCtx2": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "endDate"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "measurementType": {
+                                          "Weeks": {}
+                                        }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -1004,45 +1203,50 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "Between": {
-                            "dateCtx1": {
-                              "DateCtx": {
-                                "value": {
-                                  "DateFormCtxVar": {
-                                    "formCtx": {
-                                      "formComponentId": "startDate"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "Between": {
+                              "dateCtx1": {
+                                "DateCtx": {
+                                  "value": {
+                                    "DateFormCtxVar": {
+                                      "formCtx": {
+                                        "formComponentId": "startDate"
+                                      }
                                     }
                                   }
                                 }
-                              }
-                            },
-                            "dateCtx2": {
-                              "DateCtx": {
-                                "value": {
-                                  "DateFormCtxVar": {
-                                    "formCtx": {
-                                      "formComponentId": "endDate"
+                              },
+                              "dateCtx2": {
+                                "DateCtx": {
+                                  "value": {
+                                    "DateFormCtxVar": {
+                                      "formCtx": {
+                                        "formComponentId": "endDate"
+                                      }
                                     }
                                   }
                                 }
+                              },
+                              "measurementType": {
+                                "Days": {}
                               }
-                            },
-                            "measurementType": {
-                              "Days": {}
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "100"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "100"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -1050,7 +1254,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -1155,45 +1364,50 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "Between": {
-                            "dateCtx1": {
-                              "DateCtx": {
-                                "value": {
-                                  "DateFormCtxVar": {
-                                    "formCtx": {
-                                      "formComponentId": "startDate"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "Between": {
+                              "dateCtx1": {
+                                "DateCtx": {
+                                  "value": {
+                                    "DateFormCtxVar": {
+                                      "formCtx": {
+                                        "formComponentId": "startDate"
+                                      }
                                     }
                                   }
                                 }
-                              }
-                            },
-                            "dateCtx2": {
-                              "DateCtx": {
-                                "value": {
-                                  "DateFormCtxVar": {
-                                    "formCtx": {
-                                      "formComponentId": "endDate"
+                              },
+                              "dateCtx2": {
+                                "DateCtx": {
+                                  "value": {
+                                    "DateFormCtxVar": {
+                                      "formCtx": {
+                                        "formComponentId": "endDate"
+                                      }
                                     }
                                   }
                                 }
+                              },
+                              "measurementType": {
+                                "Weeks": {}
                               }
-                            },
-                            "measurementType": {
-                              "Weeks": {}
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "100"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "100"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -1201,7 +1415,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

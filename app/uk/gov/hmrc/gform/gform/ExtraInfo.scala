@@ -113,7 +113,7 @@ final case class ExtraInfo(
       case _ => None
     }
 
-  def maxFilesRequired(maxFiles: Option[Expr]): Int = Try(
+  def maxFilesRequired(maxFiles: Option[ScopedExpr]): Int = Try(
     maxFiles
       .map(
         formModelOptics.formModelVisibilityOptics

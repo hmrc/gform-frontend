@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -139,7 +159,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -177,31 +202,36 @@
                               "value": {
                                 "ExprBased": {
                                   "expr": {
-                                    "Add": {
-                                      "field1": {
-                                        "DateFunction": {
-                                          "value": {
-                                            "TaxYear": {
-                                              "dateExpr": {
-                                                "DateValueExpr": {
-                                                  "value": {
-                                                    "ExactDateExprValue": {
-                                                      "year": 2026,
-                                                      "month": 6,
-                                                      "day": 1
+                                    "expr": {
+                                      "Add": {
+                                        "field1": {
+                                          "DateFunction": {
+                                            "value": {
+                                              "TaxYear": {
+                                                "dateExpr": {
+                                                  "DateValueExpr": {
+                                                    "value": {
+                                                      "ExactDateExprValue": {
+                                                        "year": 2026,
+                                                        "month": 6,
+                                                        "day": 1
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
-                                        }
-                                      },
-                                      "field2": {
-                                        "Constant": {
-                                          "value": "1"
+                                        },
+                                        "field2": {
+                                          "Constant": {
+                                            "value": "1"
+                                          }
                                         }
                                       }
+                                    },
+                                    "scope": {
+                                      "Normal": {}
                                     }
                                   }
                                 }
@@ -226,48 +256,58 @@
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "LessThan": {
-                                    "left": {
-                                      "FormCtx": {
-                                        "formComponentId": "pageA"
-                                      }
-                                    },
-                                    "right": {
-                                      "Constant": {
-                                        "value": "50"
+                                  "expr": {
+                                    "LessThan": {
+                                      "left": {
+                                        "FormCtx": {
+                                          "formComponentId": "pageA"
+                                        }
+                                      },
+                                      "right": {
+                                        "Constant": {
+                                          "value": "50"
+                                        }
                                       }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               },
                               "value": {
                                 "ExprBased": {
                                   "expr": {
-                                    "Add": {
-                                      "field1": {
-                                        "DateFunction": {
-                                          "value": {
-                                            "TaxYear": {
-                                              "dateExpr": {
-                                                "DateValueExpr": {
-                                                  "value": {
-                                                    "ExactDateExprValue": {
-                                                      "year": 2026,
-                                                      "month": 6,
-                                                      "day": 1
+                                    "expr": {
+                                      "Add": {
+                                        "field1": {
+                                          "DateFunction": {
+                                            "value": {
+                                              "TaxYear": {
+                                                "dateExpr": {
+                                                  "DateValueExpr": {
+                                                    "value": {
+                                                      "ExactDateExprValue": {
+                                                        "year": 2026,
+                                                        "month": 6,
+                                                        "day": 1
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
-                                        }
-                                      },
-                                      "field2": {
-                                        "Constant": {
-                                          "value": "2"
+                                        },
+                                        "field2": {
+                                          "Constant": {
+                                            "value": "2"
+                                          }
                                         }
                                       }
+                                    },
+                                    "scope": {
+                                      "Normal": {}
                                     }
                                   }
                                 }
@@ -278,7 +318,12 @@
                             {
                               "mandatory": {
                                 "booleanExpr": {
-                                  "IsTrue": {}
+                                  "expr": {
+                                    "IsTrue": {}
+                                  },
+                                  "scope": {
+                                    "Normal": {}
+                                  }
                                 }
                               },
                               "notPII": false,
@@ -312,7 +357,12 @@
                                     "IsNotUpperCase": {}
                                   },
                                   "value": {
-                                    "Value": {}
+                                    "expr": {
+                                      "Value": {}
+                                    },
+                                    "scope": {
+                                      "Normal": {}
+                                    }
                                   }
                                 }
                               },
@@ -338,31 +388,36 @@
                               "value": {
                                 "ExprBased": {
                                   "expr": {
-                                    "Add": {
-                                      "field1": {
-                                        "DateFunction": {
-                                          "value": {
-                                            "TaxYear": {
-                                              "dateExpr": {
-                                                "DateValueExpr": {
-                                                  "value": {
-                                                    "ExactDateExprValue": {
-                                                      "year": 2026,
-                                                      "month": 6,
-                                                      "day": 1
+                                    "expr": {
+                                      "Add": {
+                                        "field1": {
+                                          "DateFunction": {
+                                            "value": {
+                                              "TaxYear": {
+                                                "dateExpr": {
+                                                  "DateValueExpr": {
+                                                    "value": {
+                                                      "ExactDateExprValue": {
+                                                        "year": 2026,
+                                                        "month": 6,
+                                                        "day": 1
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
-                                        }
-                                      },
-                                      "field2": {
-                                        "Constant": {
-                                          "value": "3"
+                                        },
+                                        "field2": {
+                                          "Constant": {
+                                            "value": "3"
+                                          }
                                         }
                                       }
+                                    },
+                                    "scope": {
+                                      "Normal": {}
                                     }
                                   }
                                 }

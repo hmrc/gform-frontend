@@ -88,14 +88,14 @@ class FormComponentSpec extends Spec {
     val toBeCapitalised =
       mkFormComponent(
         "anything",
-        Text(TextConstraint.default, Value, DisplayWidth.DEFAULT, IsUpperCase),
+        Text(TextConstraint.default, ScopedExpr.normal(Value), DisplayWidth.DEFAULT, IsUpperCase),
         "anything",
         "anything"
       )
     val toNotBeCapitalised =
       mkFormComponent(
         "anything",
-        Text(TextConstraint.default, Value, DisplayWidth.DEFAULT, IsNotUpperCase),
+        Text(TextConstraint.default, ScopedExpr.normal(Value), DisplayWidth.DEFAULT, IsNotUpperCase),
         "anything",
         "anything"
       )

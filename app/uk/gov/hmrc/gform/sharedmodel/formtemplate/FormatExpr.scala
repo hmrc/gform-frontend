@@ -40,7 +40,7 @@ final case class TextFormat(number: TextConstraint) extends FormatExpr
 
 sealed trait ValueExpr
 
-final case class TextExpression(expr: Expr) extends ValueExpr
+final case class TextExpression(expr: ScopedExpr) extends ValueExpr
 final case class DateExpression(dateValue: DateValue) extends ValueExpr
 final case class ChoiceExpression(selections: List[Int]) extends ValueExpr
 
@@ -482,8 +482,8 @@ object CsvColumnName {
 sealed trait SelectionCriteriaValue
 
 object SelectionCriteriaValue {
-  case class SelectionCriteriaExpr(expr: FormCtx) extends SelectionCriteriaValue
-  case class SelectionCriteriaReference(expr: FormCtx, name: CsvColumnName) extends SelectionCriteriaValue
+  case class SelectionCriteriaExpr(expr: ScopedExpr) extends SelectionCriteriaValue
+  case class SelectionCriteriaReference(expr: ScopedExpr, name: CsvColumnName) extends SelectionCriteriaValue
   case class SelectionCriteriaSimpleValue(value: List[String]) extends SelectionCriteriaValue
 
   implicit val format: OFormat[SelectionCriteriaValue] = derived.oformat()
@@ -521,7 +521,7 @@ object SimplifiedSelectionCriteria {
 
     case SelectionCriteria(c, SelectionCriteriaReference(expr, cName)) =>
       val aFormComponents: Seq[FormComponent] = formModelVisibilityOptics.formModel.allFormComponents
-      val reg: Option[Register] = aFormComponents.find(_.id === expr.formComponentId).collectFirst {
+      val reg: Option[Register] = aFormComponents.find(c => expr.expr == FormCtx(c.id)).collectFirst {
         case IsText(Text(Lookup(r, _), _, _, _, _, _, _, _, _)) => r
       }
       val ols: List[String] = reg.toList.flatMap { r =>
@@ -548,7 +548,7 @@ object TextExpression {
 
 sealed trait MiniSummaryListValue
 object MiniSummaryListValue {
-  case class AnyExpr(expr: Expr) extends MiniSummaryListValue
-  case class Reference(expr: FormCtx) extends MiniSummaryListValue
+  case class AnyExpr(expr: ScopedExpr) extends MiniSummaryListValue
+  case class Reference(formComponentId: FormComponentId) extends MiniSummaryListValue
   implicit val format: OFormat[MiniSummaryListValue] = derived.oformat()
 }

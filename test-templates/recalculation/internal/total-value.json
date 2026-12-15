@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,8 +126,13 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Constant": {
-                          "value": "168.09"
+                        "expr": {
+                          "Constant": {
+                            "value": "168.09"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -128,7 +148,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -160,71 +185,76 @@
                             },
                             "interpolations": [
                               {
-                                "Add": {
-                                  "field1": {
-                                    "Typed": {
-                                      "expr": {
-                                        "Multiply": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "averageEarn"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "0.9"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "tpe": {
-                                        "Sterling": {
-                                          "roundingMode": "Up"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "field2": {
-                                    "Typed": {
-                                      "expr": {
-                                        "Multiply": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Multiply": {
-                                                  "field1": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "averageEarn"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "0.9"
-                                                    }
-                                                  }
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Up"
-                                                }
+                                "expr": {
+                                  "Add": {
+                                    "field1": {
+                                      "Typed": {
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "averageEarn"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "0.9"
                                               }
                                             }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": ".03"
-                                            }
+                                          }
+                                        },
+                                        "tpe": {
+                                          "Sterling": {
+                                            "roundingMode": "Up"
                                           }
                                         }
-                                      },
-                                      "tpe": {
-                                        "Sterling": {
-                                          "roundingMode": "Up"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Typed": {
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Multiply": {
+                                                    "field1": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "averageEarn"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "0.9"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Up"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": ".03"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "tpe": {
+                                          "Sterling": {
+                                            "roundingMode": "Up"
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

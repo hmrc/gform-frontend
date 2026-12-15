@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": true,
@@ -128,7 +143,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": true,
@@ -182,7 +202,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": true,
@@ -226,18 +251,33 @@
                     },
                     "interpolations": [
                       {
-                        "FormCtx": {
-                          "formComponentId": "address"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "address"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       {
-                        "FormCtx": {
-                          "formComponentId": "addressCounty"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "addressCounty"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       {
-                        "FormCtx": {
-                          "formComponentId": "internationalAddress"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "internationalAddress"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -248,7 +288,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -261,18 +306,33 @@
                         },
                         "interpolations": [
                           {
-                            "FormCtx": {
-                              "formComponentId": "address"
+                            "expr": {
+                              "FormCtx": {
+                                "formComponentId": "address"
+                              }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           },
                           {
-                            "FormCtx": {
-                              "formComponentId": "addressCounty"
+                            "expr": {
+                              "FormCtx": {
+                                "formComponentId": "addressCounty"
+                              }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           },
                           {
-                            "FormCtx": {
-                              "formComponentId": "internationalAddress"
+                            "expr": {
+                              "FormCtx": {
+                                "formComponentId": "internationalAddress"
+                              }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           }
                         ]
@@ -297,7 +357,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -307,7 +372,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -339,18 +409,33 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "address"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "address"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "FormCtx": {
-                                  "formComponentId": "addressCounty"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "addressCounty"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "FormCtx": {
-                                  "formComponentId": "internationalAddress"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "internationalAddress"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

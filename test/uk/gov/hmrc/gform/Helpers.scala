@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import uk.gov.hmrc.gform.sharedmodel.{ LangADT, LocalisedString, SmartString, VariadicFormData }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Expr, FormComponentId }
 
@@ -39,7 +40,7 @@ object Helpers {
     SmartString(toLocalisedString(string), Nil)
 
   def toSmartStringExpression(string: String, expression: Expr): SmartString =
-    SmartString(toLocalisedString(string), expression :: Nil)
+    SmartString(toLocalisedString(string), ScopedExpr.normal(expression) :: Nil)
 
   def toSmartString(stringEn: String, stringCy: String): SmartString =
     SmartString(LocalisedString(Map(LangADT.En -> stringEn, LangADT.Cy -> stringCy)), Nil)

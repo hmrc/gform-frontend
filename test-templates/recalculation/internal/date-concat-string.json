@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -172,35 +197,40 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "Add": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "Constant": {
-                                "value": "Hello-"
-                              }
-                            },
-                            "field2": {
-                              "FormCtx": {
-                                "formComponentId": "startTradingDate"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "Add": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "Constant": {
+                                  "value": "Hello-"
+                                }
+                              },
+                              "field2": {
+                                "FormCtx": {
+                                  "formComponentId": "startTradingDate"
+                                }
                               }
                             }
-                          }
-                        },
-                        "field2": {
-                          "Constant": {
-                            "value": "-Hello"
+                          },
+                          "field2": {
+                            "Constant": {
+                              "value": "-Hello"
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "FormCtx": {
-                        "formComponentId": "pageA"
+                      },
+                      "right": {
+                        "FormCtx": {
+                          "formComponentId": "pageA"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -208,7 +238,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -241,7 +276,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

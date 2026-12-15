@@ -19,12 +19,18 @@ package uk.gov.hmrc.gform.gform
 import cats.instances.int._
 import cats.syntax.eq._
 import uk.gov.hmrc.gform.sharedmodel.DataRetrieveId
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ExprScope
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.InternalLink.PageLink
 import uk.gov.hmrc.gform.sharedmodel.formtemplate._
 
-class ExprUpdater(index: Int, baseIds: List[FormComponentId], baseDataRetrieveIds: List[DataRetrieveId]) {
+class ExprUpdater(
+  index: Int,
+  baseIds: List[FormComponentId],
+  baseDataRetrieveIds: List[DataRetrieveId],
+  scope: ExprScope
+) {
 
-  val beUpdater = new BooleanExprUpdater(index, baseIds, baseDataRetrieveIds)
+  val beUpdater = new BooleanExprUpdater(index, baseIds, baseDataRetrieveIds, scope)
 
   private def expandFcId(fcId: FormComponentId): FormComponentId =
     if (baseIds.contains(fcId) && index =!= 0) FormComponentId(s"${index}_${fcId.value}") else fcId
@@ -117,14 +123,23 @@ class ExprUpdater(index: Int, baseIds: List[FormComponentId], baseDataRetrieveId
 }
 
 object ExprUpdater {
-  def apply(expr: Expr, index: Int, baseIds: List[FormComponentId], dataRetrieveIds: List[DataRetrieveId]) =
-    new ExprUpdater(index, baseIds, dataRetrieveIds).expandExpr(expr)
+  def apply(expr: ScopedExpr, index: Int, baseIds: List[FormComponentId], dataRetrieveIds: List[DataRetrieveId]) =
+    expr.map(e => new ExprUpdater(index, baseIds, dataRetrieveIds, expr.scope).expandExpr(e))
 
   def formCtx(
     formCtx: FormCtx,
     index: Int,
     baseIds: List[FormComponentId],
-    dataRetrieveIds: List[DataRetrieveId]
+    dataRetrieveIds: List[DataRetrieveId],
+    scope: ExprScope
   ): FormCtx =
-    new ExprUpdater(index, baseIds, dataRetrieveIds).expandFormCtx(formCtx)
+    new ExprUpdater(index, baseIds, dataRetrieveIds, scope).expandFormCtx(formCtx)
+
+  def formComponentId(
+    formComponentId: FormComponentId,
+    index: Int,
+    baseIds: List[FormComponentId],
+    dataRetrieveIds: List[DataRetrieveId]
+  ): FormComponentId =
+    new ExprUpdater(index, baseIds, dataRetrieveIds, ExprScope.Normal).expandFcId(formComponentId)
 }

@@ -320,9 +320,11 @@ class EnrolmentController(
       }
 
     val identifierLookup: Map[String, FormCtx] =
-      enrolmentSection.identifiers.map(i => i.key -> i.value).toList.toMap
+      enrolmentSection.identifiers.toList.collect { case IdentifierRecipe(key, ScopedExpr(f: FormCtx, _)) =>
+        key -> f
+      }.toMap
     val verifierLookup: Map[String, FormCtx] =
-      enrolmentSection.verifiers.map(v => v.key -> v.value).toList.toMap
+      enrolmentSection.verifiers.collect { case VerifierRecipe(key, ScopedExpr(f: FormCtx, _)) => key -> f }.toMap
 
     val lookup: Map[String, FormCtx] = identifierLookup ++ verifierLookup
 
@@ -577,7 +579,7 @@ class EnrolmentController(
     AA: Ask[F, Env],
     FR: Raise[F, SubmitEnrolmentError]
   ): F[(NonEmptyList[(IdentifierRecipe, Identifier)], List[Verifier])] = {
-    def evaluate[A, B, G[_]: Traverse](xs: G[A])(g: A => FormCtx, f: A => String => B): F[G[B]] =
+    def evaluate[A, B, G[_]: Traverse](xs: G[A])(g: A => ScopedExpr, f: A => String => B): F[G[B]] =
       for {
         env <- AA.ask
         res <- xs.traverse { x =>

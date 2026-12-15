@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -160,55 +180,60 @@
                     },
                     "interpolations": [
                       {
-                        "IfElse": {
-                          "cond": {
-                            "GreaterThan": {
-                              "left": {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "startDate"
+                        "expr": {
+                          "IfElse": {
+                            "cond": {
+                              "GreaterThan": {
+                                "left": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "startDate"
+                                            }
                                           }
                                         }
                                       }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "endDate"
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "endDate"
+                                            }
                                           }
                                         }
                                       }
+                                    },
+                                    "func": {
+                                      "TotalMonths": {}
                                     }
-                                  },
-                                  "func": {
-                                    "TotalMonths": {}
+                                  }
+                                },
+                                "right": {
+                                  "Constant": {
+                                    "value": "30"
                                   }
                                 }
-                              },
-                              "right": {
-                                "Constant": {
-                                  "value": "30"
-                                }
+                              }
+                            },
+                            "field1": {
+                              "Constant": {
+                                "value": "More than 30"
+                              }
+                            },
+                            "field2": {
+                              "Constant": {
+                                "value": "Less than 30"
                               }
                             }
-                          },
-                          "field1": {
-                            "Constant": {
-                              "value": "More than 30"
-                            }
-                          },
-                          "field2": {
-                            "Constant": {
-                              "value": "Less than 30"
-                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -219,7 +244,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -232,32 +262,37 @@
                         },
                         "interpolations": [
                           {
-                            "Period": {
-                              "dateCtx1": {
-                                "DateCtx": {
-                                  "value": {
-                                    "DateFormCtxVar": {
-                                      "formCtx": {
-                                        "formComponentId": "startDate"
+                            "expr": {
+                              "Period": {
+                                "dateCtx1": {
+                                  "DateCtx": {
+                                    "value": {
+                                      "DateFormCtxVar": {
+                                        "formCtx": {
+                                          "formComponentId": "startDate"
+                                        }
                                       }
                                     }
                                   }
-                                }
-                              },
-                              "dateCtx2": {
-                                "DateCtx": {
-                                  "value": {
-                                    "DateFormCtxVar": {
-                                      "formCtx": {
-                                        "formComponentId": "endDate"
+                                },
+                                "dateCtx2": {
+                                  "DateCtx": {
+                                    "value": {
+                                      "DateFormCtxVar": {
+                                        "formCtx": {
+                                          "formComponentId": "endDate"
+                                        }
                                       }
                                     }
                                   }
+                                },
+                                "func": {
+                                  "TotalMonths": {}
                                 }
-                              },
-                              "func": {
-                                "TotalMonths": {}
                               }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           }
                         ]
@@ -282,7 +317,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

@@ -33,7 +33,7 @@ object FrontEndSubmissionVariablesBuilder extends IdentifierExtractor {
   ): FrontEndSubmissionVariables = {
 
     val identifierValue = formModelVisibilityOptics.formModel.allFormComponents
-      .collectFirst { case HasExpr(UserCtx(UserField.EnrolledIdentifier)) =>
+      .collectFirst { case HasExpr(ScopedExpr(UserCtx(UserField.EnrolledIdentifier), _)) =>
         processContext(retrievals, formTemplate.authConfig)
       }
       .getOrElse("")

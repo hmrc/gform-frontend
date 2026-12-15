@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -79,7 +89,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -112,7 +127,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -122,7 +142,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -164,10 +189,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "PrintAcknowledgementPdf": {}
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "PrintAcknowledgementPdf": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -196,10 +226,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "PrintSummaryPdf": {}
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "PrintSummaryPdf": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -228,12 +263,17 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "NewFormForTemplate": {
-                                            "formTemplateId": "othertemplateid"
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "NewFormForTemplate": {
+                                              "formTemplateId": "othertemplateid"
+                                            }
                                           }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -262,10 +302,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "NewForm": {}
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "NewForm": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -294,10 +339,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "NewSession": {}
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "NewSession": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -326,10 +376,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "NewSession": {}
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "NewSession": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -358,12 +413,17 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "Download": {
-                                            "fileName": "attachement.pdf"
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "Download": {
+                                              "fileName": "attachement.pdf"
+                                            }
                                           }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -392,12 +452,17 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "Image": {
-                                            "fileName": "nature.jpg"
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "Image": {
+                                              "fileName": "nature.jpg"
+                                            }
                                           }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -426,12 +491,17 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "PageLink": {
-                                            "id": "firstPageId"
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "PageLink": {
+                                              "id": "firstPageId"
+                                            }
                                           }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -460,12 +530,17 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LinkCtx": {
-                                        "link": {
-                                          "UrlLink": {
-                                            "url": "https://www.hmrc.gov.uk/submissions"
+                                      "expr": {
+                                        "LinkCtx": {
+                                          "link": {
+                                            "UrlLink": {
+                                              "url": "https://www.hmrc.gov.uk/submissions"
+                                            }
                                           }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -477,7 +552,12 @@
                       ],
                       "displayInSummary": {
                         "booleanExpression": {
-                          "IsFalse": {}
+                          "expr": {
+                            "IsFalse": {}
+                          },
+                          "scope": {
+                            "Normal": {}
+                          }
                         }
                       }
                     }

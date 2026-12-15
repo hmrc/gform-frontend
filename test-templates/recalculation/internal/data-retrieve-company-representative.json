@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -108,7 +123,12 @@
                         "IsUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -131,8 +151,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "crnRepresentative"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "crnRepresentative"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -610,7 +635,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -643,7 +673,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -653,7 +688,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -691,8 +731,13 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "FormCtx": {
-                                    "formComponentId": "crnRepresentative"
+                                  "expr": {
+                                    "FormCtx": {
+                                      "formComponentId": "crnRepresentative"
+                                    }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -714,11 +759,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyRepresentative",
-                                    "attribute": {
-                                      "name": "companyName"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyRepresentative",
+                                      "attribute": {
+                                        "name": "companyName"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -740,11 +790,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyRepresentative",
-                                    "attribute": {
-                                      "name": "registeredOfficeAddress"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyRepresentative",
+                                      "attribute": {
+                                        "name": "registeredOfficeAddress"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -766,43 +821,53 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DateCtx": {
-                                    "value": {
-                                      "DataRetrieveDateCtx": {
-                                        "id": "companyRepresentative",
-                                        "attribute": {
-                                          "name": "dateOfCreation"
+                                  "expr": {
+                                    "DateCtx": {
+                                      "value": {
+                                        "DataRetrieveDateCtx": {
+                                          "id": "companyRepresentative",
+                                          "attribute": {
+                                            "name": "dateOfCreation"
+                                          }
                                         }
                                       }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
                             },
                             "includeIf": {
                               "booleanExpr": {
-                                "Not": {
-                                  "e": {
-                                    "Equals": {
-                                      "left": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DataRetrieveDateCtx": {
-                                              "id": "companyRepresentative",
-                                              "attribute": {
-                                                "name": "dateOfCreation"
+                                "expr": {
+                                  "Not": {
+                                    "e": {
+                                      "Equals": {
+                                        "left": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DataRetrieveDateCtx": {
+                                                "id": "companyRepresentative",
+                                                "attribute": {
+                                                  "name": "dateOfCreation"
+                                                }
                                               }
                                             }
                                           }
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             }
@@ -823,28 +888,9 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "LookupOps": {
-                                    "expr": {
-                                      "DataRetrieveCtx": {
-                                        "id": "companyRepresentative",
-                                        "attribute": {
-                                          "name": "sicCode1"
-                                        }
-                                      }
-                                    },
-                                    "lookupFnc": {
-                                      "SicDescription": {}
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "includeIf": {
-                              "booleanExpr": {
-                                "Not": {
-                                  "e": {
-                                    "Equals": {
-                                      "left": {
+                                  "expr": {
+                                    "LookupOps": {
+                                      "expr": {
                                         "DataRetrieveCtx": {
                                           "id": "companyRepresentative",
                                           "attribute": {
@@ -852,13 +898,42 @@
                                           }
                                         }
                                       },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                      "lookupFnc": {
+                                        "SicDescription": {}
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
+                                  }
+                                }
+                              }
+                            },
+                            "includeIf": {
+                              "booleanExpr": {
+                                "expr": {
+                                  "Not": {
+                                    "e": {
+                                      "Equals": {
+                                        "left": {
+                                          "DataRetrieveCtx": {
+                                            "id": "companyRepresentative",
+                                            "attribute": {
+                                              "name": "sicCode1"
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             }
@@ -867,14 +942,24 @@
                       ],
                       "displayInSummary": {
                         "booleanExpression": {
-                          "IsTrue": {}
+                          "expr": {
+                            "IsTrue": {}
+                          },
+                          "scope": {
+                            "Normal": {}
+                          }
                         }
                       }
                     }
                   },
                   "displayInSummary": {
                     "booleanExpression": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "onlyShowOnSummary": false,

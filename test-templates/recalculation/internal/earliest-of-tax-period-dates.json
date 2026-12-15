@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -106,7 +121,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -152,7 +172,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -182,61 +207,81 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "taxPeriodDateA"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "taxPeriodDateA"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "FormCtx": {
-                                  "formComponentId": "taxPeriodDateB"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "taxPeriodDateB"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "DateCtx": {
-                                  "value": {
-                                    "EarliestOf": {
-                                      "exprs": [
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "taxPeriodDateA"
+                                "expr": {
+                                  "DateCtx": {
+                                    "value": {
+                                      "EarliestOf": {
+                                        "exprs": [
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "taxPeriodDateA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "taxPeriodDateB"
+                                              }
                                             }
                                           }
-                                        },
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "taxPeriodDateB"
-                                            }
-                                          }
-                                        }
-                                      ]
+                                        ]
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "DateCtx": {
-                                  "value": {
-                                    "LatestOf": {
-                                      "exprs": [
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "taxPeriodDateA"
+                                "expr": {
+                                  "DateCtx": {
+                                    "value": {
+                                      "LatestOf": {
+                                        "exprs": [
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "taxPeriodDateA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "taxPeriodDateB"
+                                              }
                                             }
                                           }
-                                        },
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "taxPeriodDateB"
-                                            }
-                                          }
-                                        }
-                                      ]
+                                        ]
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

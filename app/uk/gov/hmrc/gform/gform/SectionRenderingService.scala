@@ -2135,7 +2135,7 @@ class SectionRenderingService(
         )
       }
 
-      val formattedExprStr = (e: Expr) =>
+      val formattedExprStr = (e: ScopedExpr) =>
         MiniSummaryListHelper.getFormattedExprStr(ei.formModelOptics.formModelVisibilityOptics, e)
 
       val slRows = rows.flatMap {
@@ -2151,7 +2151,7 @@ class SectionRenderingService(
                 .getOrElse(fcrd.label(formComponent, ei.formModelOptics.formModelVisibilityOptics.freeCalculator)),
               Html(
                 formattedExprStr(e) + MiniSummaryListHelper
-                  .checkAndReturnSuffix(e, ei.formModelOptics.formModelVisibilityOptics.formModel)
+                  .checkAndReturnSuffix(e.expr, ei.formModelOptics.formModelVisibilityOptics.formModel)
               ),
               Some(""),
               SummaryListRowHelper.getKeyDisplayWidthClass(keyDisplayWidth),
@@ -2162,7 +2162,7 @@ class SectionRenderingService(
             )
           )
 
-        case ValueRow(key, MiniSummaryListValue.Reference(FormCtx(formComponentId)), _, _, _) =>
+        case ValueRow(key, MiniSummaryListValue.Reference(formComponentId), _, _, _) =>
           val formModel = ei.formModelOptics.formModelVisibilityOptics.formModel
 
           formModel.sectionNumberLookup
@@ -2234,10 +2234,12 @@ class SectionRenderingService(
           mayBeIncludeIf.map(iIf => IncludeIf(BooleanExprUpdater(iIf.booleanExpr, index, baseIds, baseDataRetrieveIds)))
 
         val updatedATLRows = atlRows.map {
-          case ValueRow(key, MiniSummaryListValue.Reference(fCtx), includeIf, pageId, taskId) =>
+          case ValueRow(key, MiniSummaryListValue.Reference(fcId), includeIf, pageId, taskId) =>
             ValueRow(
               key.map(_.expand(index, baseIds, baseDataRetrieveIds)),
-              MiniSummaryListValue.Reference(ExprUpdater.formCtx(fCtx, index, baseIds, baseDataRetrieveIds)),
+              MiniSummaryListValue.Reference(
+                ExprUpdater.formComponentId(fcId, index, baseIds, baseDataRetrieveIds)
+              ),
               updatedIncludeIf(includeIf),
               pageId,
               taskId
@@ -2306,8 +2308,8 @@ class SectionRenderingService(
     )
     val formModel = formModelOptics.formModelVisibilityOptics.formModel
 
-    def isNumericFormComponentRef(expr: Expr): Boolean = expr match {
-      case FormCtx(formComponentId) =>
+    def isNumericFormComponentRef(expr: ScopedExpr): Boolean = expr match {
+      case ScopedExpr(FormCtx(formComponentId), _) =>
         formModel.fcLookup.get(formComponentId).exists(_.isNumeric)
       case _ => false
     }
@@ -2315,11 +2317,11 @@ class SectionRenderingService(
     def isNumeric(v: TableValue): Boolean = {
       val interpolationsAreNumeric =
         v.value.interpolations(formModelOptics.formModelVisibilityOptics.freeCalculator.evalBooleanExpr) match {
-          case List(Typed(_, ExplicitExprType.Sterling(_)))      => true
-          case List(Typed(_, ExplicitExprType.WholeSterling(_))) => true
-          case List(Typed(_, ExplicitExprType.Number(_, _)))     => true
-          case exprs if exprs.forall(isNumericFormComponentRef)  => true // !! interpolations contain both en and cy data
-          case _                                                 => false
+          case List(ScopedExpr(Typed(_, ExplicitExprType.Sterling(_)), _))      => true
+          case List(ScopedExpr(Typed(_, ExplicitExprType.WholeSterling(_)), _)) => true
+          case List(ScopedExpr(Typed(_, ExplicitExprType.Number(_, _)), _))     => true
+          case exprs if exprs.forall(isNumericFormComponentRef)                 => true // !! interpolations contain both en and cy data
+          case _                                                                => false
         }
       interpolationsAreNumeric && v.value
         .valueWithoutInterpolations(formModelOptics.formModelVisibilityOptics.freeCalculator.evalBooleanExpr)

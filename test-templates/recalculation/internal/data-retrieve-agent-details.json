@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -72,11 +82,16 @@
                     },
                     "interpolations": [
                       {
-                        "DataRetrieveCtx": {
-                          "id": "agencyInfo",
-                          "attribute": {
-                            "name": "country"
+                        "expr": {
+                          "DataRetrieveCtx": {
+                            "id": "agencyInfo",
+                            "attribute": {
+                              "name": "country"
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -87,7 +102,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -102,31 +122,41 @@
                       "mandatoryFields": [],
                       "countyDisplayed": false,
                       "value": {
-                        "DataRetrieveCtx": {
-                          "id": "agencyInfo",
-                          "attribute": {
-                            "name": "agencyAddress"
+                        "expr": {
+                          "DataRetrieveCtx": {
+                            "id": "agencyInfo",
+                            "attribute": {
+                              "name": "agencyAddress"
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Equals": {
-                        "left": {
-                          "DataRetrieveCtx": {
-                            "id": "agencyInfo",
-                            "attribute": {
-                              "name": "country"
+                      "expr": {
+                        "Equals": {
+                          "left": {
+                            "DataRetrieveCtx": {
+                              "id": "agencyInfo",
+                              "attribute": {
+                                "name": "country"
+                              }
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
                             }
                           }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
-                          }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -146,7 +176,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -161,11 +196,16 @@
                       "optionalFields": [],
                       "mandatoryFields": [],
                       "value": {
-                        "DataRetrieveCtx": {
-                          "id": "agencyInfo",
-                          "attribute": {
-                            "name": "agencyAddress"
+                        "expr": {
+                          "DataRetrieveCtx": {
+                            "id": "agencyInfo",
+                            "attribute": {
+                              "name": "agencyAddress"
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       "countryLookup": false
@@ -173,24 +213,29 @@
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Not": {
-                        "e": {
-                          "Equals": {
-                            "left": {
-                              "DataRetrieveCtx": {
-                                "id": "agencyInfo",
-                                "attribute": {
-                                  "name": "country"
+                      "expr": {
+                        "Not": {
+                          "e": {
+                            "Equals": {
+                              "left": {
+                                "DataRetrieveCtx": {
+                                  "id": "agencyInfo",
+                                  "attribute": {
+                                    "name": "country"
+                                  }
                                 }
-                              }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": ""
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": ""
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -228,7 +273,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -261,7 +311,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -271,7 +326,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -303,11 +363,16 @@
                             },
                             "interpolations": [
                               {
-                                "DataRetrieveCtx": {
-                                  "id": "agencyInfo",
-                                  "attribute": {
-                                    "name": "agencyAddress"
+                                "expr": {
+                                  "DataRetrieveCtx": {
+                                    "id": "agencyInfo",
+                                    "attribute": {
+                                      "name": "agencyAddress"
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -375,50 +440,55 @@
       },
       "if": {
         "booleanExpr": {
-          "And": {
-            "left": {
-              "Equals": {
-                "left": {
-                  "UserCtx": {
-                    "value": {
-                      "AffinityGroup": {}
+          "expr": {
+            "And": {
+              "left": {
+                "Equals": {
+                  "left": {
+                    "UserCtx": {
+                      "value": {
+                        "AffinityGroup": {}
+                      }
+                    }
+                  },
+                  "right": {
+                    "Constant": {
+                      "value": "agent"
                     }
                   }
-                },
-                "right": {
-                  "Constant": {
-                    "value": "agent"
-                  }
                 }
-              }
-            },
-            "right": {
-              "Not": {
-                "e": {
-                  "Equals": {
-                    "left": {
-                      "UserCtx": {
-                        "value": {
-                          "Enrolment": {
-                            "serviceName": {
-                              "value": "HMRC-AS-AGENT"
-                            },
-                            "identifierName": {
-                              "value": "AgentReferenceNumber"
+              },
+              "right": {
+                "Not": {
+                  "e": {
+                    "Equals": {
+                      "left": {
+                        "UserCtx": {
+                          "value": {
+                            "Enrolment": {
+                              "serviceName": {
+                                "value": "HMRC-AS-AGENT"
+                              },
+                              "identifierName": {
+                                "value": "AgentReferenceNumber"
+                              }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
+                        }
                       }
                     }
                   }
                 }
               }
             }
+          },
+          "scope": {
+            "Normal": {}
           }
         }
       },
@@ -432,17 +502,22 @@
             }
           },
           "expr": {
-            "UserCtx": {
-              "value": {
-                "Enrolment": {
-                  "serviceName": {
-                    "value": "HMRC-AS-AGENT"
-                  },
-                  "identifierName": {
-                    "value": "AgentReferenceNumber"
+            "expr": {
+              "UserCtx": {
+                "value": {
+                  "Enrolment": {
+                    "serviceName": {
+                      "value": "HMRC-AS-AGENT"
+                    },
+                    "identifierName": {
+                      "value": "AgentReferenceNumber"
+                    }
                   }
                 }
               }
+            },
+            "scope": {
+              "Normal": {}
             }
           }
         }

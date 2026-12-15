@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "amountA"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "amountA"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "amountB"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "amountB"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -147,7 +184,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -157,7 +203,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -190,7 +245,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -213,7 +277,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -330,7 +403,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -363,7 +441,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -373,7 +456,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -431,8 +519,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "amountA"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "amountA"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -453,8 +546,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "amountB"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "amountB"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -475,40 +573,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -529,40 +637,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -583,17 +701,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -614,17 +737,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -645,40 +773,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -699,40 +837,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -753,17 +901,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -784,17 +937,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -815,40 +973,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Multiply": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -869,40 +1037,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Multiply": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -923,17 +1101,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Multiply": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -954,17 +1137,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Multiply": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                        "expr": {
+                                          "Multiply": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -985,40 +1173,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Divide": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Divide": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1039,40 +1237,50 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Typed": {
-                                          "expr": {
-                                            "Constant": {
-                                              "value": "12"
-                                            }
-                                          },
-                                          "tpe": {
-                                            "Sterling": {
-                                              "roundingMode": "Down"
+                                        "expr": {
+                                          "Typed": {
+                                            "expr": {
+                                              "Constant": {
+                                                "value": "12"
+                                              }
+                                            },
+                                            "tpe": {
+                                              "Sterling": {
+                                                "roundingMode": "Down"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Divide": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Constant": {
-                                                  "value": "12"
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                        "expr": {
+                                          "Divide": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Constant": {
+                                                    "value": "12"
+                                                  }
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1093,17 +1301,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Divide": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
+                                        "expr": {
+                                          "Divide": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1124,17 +1337,22 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Divide": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountB"
-                                            }
-                                          },
-                                          "field2": {
-                                            "FormCtx": {
-                                              "formComponentId": "amountA"
+                                        "expr": {
+                                          "Divide": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountB"
+                                              }
+                                            },
+                                            "field2": {
+                                              "FormCtx": {
+                                                "formComponentId": "amountA"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

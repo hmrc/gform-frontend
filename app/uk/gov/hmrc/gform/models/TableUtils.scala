@@ -20,7 +20,7 @@ import cats.data.NonEmptyList
 import uk.gov.hmrc.gform.models.ids.BaseComponentId
 import uk.gov.hmrc.gform.recalculation.{ EvaluationStatus, FreeCalculator }
 import uk.gov.hmrc.gform.sharedmodel.DataRetrieveId
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Dynamic, FormComponent, FormComponentId, IndexOfDataRetrieveCtx, TableComp, TableValue, TableValueRow }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Dynamic, FormComponent, FormComponentId, IndexOfDataRetrieveCtx, ScopedExpr, TableComp, TableValue, TableValueRow }
 
 object TableUtils {
 
@@ -43,7 +43,7 @@ object TableUtils {
 
   def determineBaseIds(tableValueRow: TableValueRow, freeCalculator: FreeCalculator): List[FormComponentId] =
     tableValueRow.values.flatMap { tableValue =>
-      tableValue.value.interpolations(freeCalculator.evalBooleanExpr(_)).flatMap(_.allFormComponentIds())
+      tableValue.value.interpolations(freeCalculator.evalBooleanExpr(_)).flatMap(_.expr.allFormComponentIds())
     }
 
   private def expandTableValue(
@@ -109,10 +109,14 @@ object TableUtils {
 
   private def expandDataRetrieveTable(
     tableValueRow: TableValueRow,
-    indexOfDataRetrieveCtx: IndexOfDataRetrieveCtx,
+    scopedIndexOfDataRetrieveCtx: ScopedExpr,
     freeCalculator: FreeCalculator
   ): List[TableValueRow] = {
-    val evaluationStatus = freeCalculator.evalExpr(indexOfDataRetrieveCtx.ctx).evaluationStatus
+    val indexOfDataRetrieveCtx = scopedIndexOfDataRetrieveCtx.map {
+      case ctx: IndexOfDataRetrieveCtx => ctx.ctx
+      case other                       => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
+    }
+    val evaluationStatus = freeCalculator.evalExpr(indexOfDataRetrieveCtx).evaluationStatus
     evaluationStatus match {
       case EvaluationStatus.ListResult(statuses) =>
         statuses.zipWithIndex.map { case (_, index) => updateDataRetrieveTableValueRow(index, tableValueRow) }

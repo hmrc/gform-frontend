@@ -30,42 +30,42 @@ import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.Destination.Submi
 import uk.gov.hmrc.gform.sharedmodel.notifier.NotifierPersonalisationFieldId
 
 sealed trait DestinationWithCustomerId extends Destination {
-  def customerId(): Expr
+  def customerId(): ScopedExpr
 }
 
 sealed trait DestinationWithCustomerCaseflow {
-  def customerId(): Expr
-  def caseId(): Option[Expr]
+  def customerId(): ScopedExpr
+  def caseId(): Option[ScopedExpr]
 }
 
 sealed trait DestinationWithTaxpayerId extends Destination {
-  def taxpayerId(): Expr
+  def taxpayerId(): ScopedExpr
 }
 
 sealed trait DestinationWithPaymentReference extends Destination {
-  def paymentReference: Expr
-  def nino: Option[Expr]
-  def utr: Option[Expr]
-  def postalCode: Option[Expr]
+  def paymentReference: ScopedExpr
+  def nino: Option[ScopedExpr]
+  def utr: Option[ScopedExpr]
+  def postalCode: Option[ScopedExpr]
 }
 
 sealed trait DestinationWithPegaCaseId extends Destination {
-  def caseId: Expr
+  def caseId: ScopedExpr
 }
 
 sealed trait DestinationWithNiRefundClaimBankDetails extends Destination {
-  def bankAccountName: Expr
-  def sortCode: Expr
-  def accountNumber: Expr
-  def rollNumber: Option[Expr]
-  def refundClaimReference: Expr
-  def nino: Expr
+  def bankAccountName: ScopedExpr
+  def sortCode: ScopedExpr
+  def accountNumber: ScopedExpr
+  def rollNumber: Option[ScopedExpr]
+  def refundClaimReference: ScopedExpr
+  def nino: ScopedExpr
 }
 
 sealed trait DestinationWithNrsOrchestrator extends Destination {
   def businessId: String
   def notableEvent: String
-  def searchKeys: Map[String, Expr]
+  def searchKeys: Map[String, ScopedExpr]
 }
 
 sealed trait DestinationIncludeIf extends Product with Serializable
@@ -88,7 +88,7 @@ object Destination {
     id: DestinationId,
     routing: SdesDestination,
     dmsFormId: String,
-    customerId: Expr,
+    customerId: ScopedExpr,
     classificationType: String,
     businessArea: String,
     includeIf: DestinationIncludeIf,
@@ -103,7 +103,7 @@ object Destination {
     roboticsAsAttachment: Option[Boolean],
     includeAttachmentNames: Option[Boolean],
     submissionPrefix: Option[String],
-    caseId: Option[Expr]
+    caseId: Option[ScopedExpr]
   ) extends Destination with DestinationWithCustomerCaseflow
 
   case class DataStore(
@@ -113,7 +113,7 @@ object Destination {
     failOnError: Boolean,
     formId: FormId,
     version: String,
-    taxpayerId: Expr,
+    taxpayerId: ScopedExpr,
     regime: String,
     includeSessionInfo: Boolean,
     handlebarPayload: Boolean,
@@ -130,16 +130,16 @@ object Destination {
     includeIf: DestinationIncludeIf,
     failOnError: Boolean,
     formId: FormId,
-    paymentReference: Expr,
-    nino: Option[Expr],
-    utr: Option[Expr],
-    postalCode: Option[Expr]
+    paymentReference: ScopedExpr,
+    nino: Option[ScopedExpr],
+    utr: Option[ScopedExpr],
+    postalCode: Option[ScopedExpr]
   ) extends Destination with DestinationWithPaymentReference
 
   case class SubmissionConsolidator(
     id: DestinationId,
     projectId: ProjectId,
-    customerId: Expr,
+    customerId: ScopedExpr,
     includeIf: DestinationIncludeIf,
     failOnError: Boolean
   ) extends Destination with DestinationWithCustomerId
@@ -155,7 +155,7 @@ object Destination {
     failOnError: Boolean,
     multiRequestPayload: Boolean,
     convertSingleQuotes: Option[Boolean],
-    httpHeaders: Map[String, Expr],
+    httpHeaders: Map[String, ScopedExpr],
     validateHandlebarPayload: Boolean,
     jsonSchemaName: Option[String],
     jsonSchema: Option[JsValue]
@@ -171,7 +171,7 @@ object Destination {
     includeIf: DestinationIncludeIf,
     failOnError: Boolean,
     convertSingleQuotes: Option[Boolean],
-    httpHeaders: Map[String, Expr],
+    httpHeaders: Map[String, ScopedExpr],
     validateHandlebarPayload: Boolean,
     jsonSchemaName: Option[String],
     jsonSchema: Option[JsValue]
@@ -202,19 +202,19 @@ object Destination {
     id: DestinationId,
     includeIf: DestinationIncludeIf,
     failOnError: Boolean,
-    caseId: Expr
+    caseId: ScopedExpr
   ) extends Destination with DestinationWithPegaCaseId
 
   case class NiRefundClaimApi(
     id: DestinationId,
     includeIf: DestinationIncludeIf,
     failOnError: Boolean,
-    bankAccountName: Expr,
-    sortCode: Expr,
-    accountNumber: Expr,
-    rollNumber: Option[Expr],
-    refundClaimReference: Expr,
-    nino: Expr
+    bankAccountName: ScopedExpr,
+    sortCode: ScopedExpr,
+    accountNumber: ScopedExpr,
+    rollNumber: Option[ScopedExpr],
+    refundClaimReference: ScopedExpr,
+    nino: ScopedExpr
   ) extends Destination with DestinationWithNiRefundClaimBankDetails
 
   case class NRSOrchestrator(
@@ -223,7 +223,7 @@ object Destination {
     failOnError: Boolean,
     businessId: String,
     notableEvent: String,
-    searchKeys: Map[String, Expr]
+    searchKeys: Map[String, ScopedExpr]
   ) extends DestinationWithNrsOrchestrator
 
   val typeDiscriminatorFieldName: String = "type"
@@ -404,7 +404,7 @@ case class UploadableInfoArchiveDestination(
 case class UploadableSubmissionConsolidator(
   id: DestinationId,
   projectId: ProjectId,
-  customerId: Expr,
+  customerId: ScopedExpr,
   convertSingleQuotes: Option[Boolean],
   includeIf: DestinationIncludeIf,
   failOnError: Option[Boolean]

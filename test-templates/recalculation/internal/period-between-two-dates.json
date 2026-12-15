@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -166,7 +186,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -199,7 +224,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -209,7 +239,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -241,1050 +276,1230 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "dateA"
-                                }
-                              },
-                              {
-                                "FormCtx": {
-                                  "formComponentId": "dateB"
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "dateA"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "TotalMonths": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "dateB"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Years": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Months": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Days": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Sum": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "GreaterThan": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P15Y"
-                                        }
-                                      },
-                                      "right": {
-                                        "Period": {
-                                          "dateCtx1": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateA"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "dateCtx2": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateB"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "func": {
-                                            "Identity": {}
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "less than 15 years"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "more than 15 years"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "GreaterThan": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P10Y"
-                                        }
-                                      },
-                                      "right": {
-                                        "Period": {
-                                          "dateCtx1": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateA"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "dateCtx2": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateB"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "func": {
-                                            "Identity": {}
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "less than 10 years"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "more than 10 years"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Subtraction": {
-                                  "field1": {
-                                    "Period": {
-                                      "dateCtx1": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateA"
-                                              }
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
                                             }
                                           }
                                         }
-                                      },
-                                      "dateCtx2": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateB"
-                                              }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
                                             }
                                           }
                                         }
-                                      },
-                                      "func": {
-                                        "Identity": {}
                                       }
-                                    }
-                                  },
-                                  "field2": {
-                                    "PeriodValue": {
-                                      "value": "P-1M"
+                                    },
+                                    "func": {
+                                      "Identity": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Add": {
-                                  "field1": {
-                                    "Period": {
-                                      "dateCtx1": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateA"
-                                              }
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
                                             }
                                           }
                                         }
-                                      },
-                                      "dateCtx2": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateB"
-                                              }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
                                             }
                                           }
                                         }
-                                      },
-                                      "func": {
-                                        "Identity": {}
                                       }
-                                    }
-                                  },
-                                  "field2": {
-                                    "PeriodValue": {
-                                      "value": "P-1M"
+                                    },
+                                    "func": {
+                                      "TotalMonths": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Subtraction": {
-                                  "field1": {
-                                    "Period": {
-                                      "dateCtx1": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateA"
-                                              }
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
                                             }
                                           }
                                         }
-                                      },
-                                      "dateCtx2": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateB"
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "func": {
-                                        "Identity": {}
                                       }
-                                    }
-                                  },
-                                  "field2": {
-                                    "PeriodValue": {
-                                      "value": "P1M"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
                                           }
                                         }
                                       }
+                                    },
+                                    "func": {
+                                      "Years": {}
                                     }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
                                           }
                                         }
                                       }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
-                                  }
-                                }
-                              },
-                              {
-                                "Add": {
-                                  "field1": {
-                                    "Period": {
-                                      "dateCtx1": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateA"
-                                              }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
                                             }
                                           }
                                         }
-                                      },
-                                      "dateCtx2": {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateB"
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "func": {
-                                        "Identity": {}
                                       }
-                                    }
-                                  },
-                                  "field2": {
-                                    "PeriodValue": {
-                                      "value": "P1M"
+                                    },
+                                    "func": {
+                                      "Months": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Subtraction": {
-                                  "field1": {
-                                    "PeriodValue": {
-                                      "value": "P1Y"
-                                    }
-                                  },
-                                  "field2": {
-                                    "PeriodValue": {
-                                      "value": "P1Y"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "Add": {
-                                  "field1": {
-                                    "PeriodValue": {
-                                      "value": "P1Y"
-                                    }
-                                  },
-                                  "field2": {
-                                    "PeriodValue": {
-                                      "value": "P1Y"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "Period": {
-                                          "dateCtx1": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateA"
-                                                  }
-                                                }
-                                              }
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
                                             }
-                                          },
-                                          "dateCtx2": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateB"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "func": {
-                                            "Identity": {}
                                           }
                                         }
-                                      },
-                                      "right": {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "Period": {
-                                              "dateCtx1": {
-                                                "DateCtx": {
-                                                  "value": {
-                                                    "DateFormCtxVar": {
-                                                      "formCtx": {
-                                                        "formComponentId": "dateA"
-                                                      }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Days": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Sum": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Identity": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "GreaterThan": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P15Y"
+                                          }
+                                        },
+                                        "right": {
+                                          "Period": {
+                                            "dateCtx1": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateA"
                                                     }
                                                   }
                                                 }
-                                              },
-                                              "dateCtx2": {
-                                                "DateCtx": {
-                                                  "value": {
-                                                    "DateFormCtxVar": {
-                                                      "formCtx": {
-                                                        "formComponentId": "dateB"
-                                                      }
+                                              }
+                                            },
+                                            "dateCtx2": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateB"
                                                     }
                                                   }
                                                 }
-                                              },
-                                              "func": {
-                                                "Identity": {}
                                               }
-                                            }
-                                          },
-                                          "field2": {
-                                            "PeriodValue": {
-                                              "value": "P-1M"
+                                            },
+                                            "func": {
+                                              "Identity": {}
                                             }
                                           }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "Equal"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "Not equal"
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "less than 15 years"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "more than 15 years"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "Period": {
-                                          "dateCtx1": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateA"
-                                                  }
-                                                }
-                                              }
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
                                             }
-                                          },
-                                          "dateCtx2": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateB"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "func": {
-                                            "Identity": {}
-                                          }
-                                        }
-                                      },
-                                      "right": {
-                                        "Period": {
-                                          "dateCtx1": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateA"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "dateCtx2": {
-                                            "DateCtx": {
-                                              "value": {
-                                                "DateFormCtxVar": {
-                                                  "formCtx": {
-                                                    "formComponentId": "dateB"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "func": {
-                                            "Identity": {}
                                           }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "Equal"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "Not equal"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "LessThan": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
+                                    },
+                                    "func": {
+                                      "Identity": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "LessThanOrEquals": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "GreaterThan": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P10Y"
+                                          }
+                                        },
+                                        "right": {
+                                          "Period": {
+                                            "dateCtx1": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateA"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "dateCtx2": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateB"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "func": {
+                                              "Identity": {}
+                                            }
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "GreaterThan": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
-                                        }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "less than 10 years"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "more than 10 years"
                                       }
                                     }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
-                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "GreaterThanOrEquals": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "PeriodValue": {
-                                  "value": "P1Y-1M"
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "LessThan": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y-1M"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
+                                    },
+                                    "func": {
+                                      "Identity": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "PeriodValue": {
-                                  "value": "P1Y+1M"
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "LessThanOrEquals": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y+1M"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
+                                "expr": {
+                                  "Subtraction": {
+                                    "field1": {
+                                      "Period": {
+                                        "dateCtx1": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateA"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "dateCtx2": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateB"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "func": {
+                                          "Identity": {}
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "PeriodValue": {
-                                  "value": "P1Y+1M"
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "GreaterThan": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y+1M"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
-                                        }
+                                    },
+                                    "field2": {
+                                      "PeriodValue": {
+                                        "value": "P-1M"
                                       }
                                     }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
-                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "PeriodValue": {
-                                  "value": "P1Y-1M"
-                                }
-                              },
-                              {
-                                "IfElse": {
-                                  "cond": {
-                                    "GreaterThanOrEquals": {
-                                      "left": {
-                                        "PeriodValue": {
-                                          "value": "P1Y-1M"
-                                        }
-                                      },
-                                      "right": {
-                                        "PeriodValue": {
-                                          "value": "P1Y"
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "True"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "False"
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Identity": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Add": {
+                                    "field1": {
+                                      "Period": {
+                                        "dateCtx1": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateA"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "dateCtx2": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateB"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "func": {
+                                          "Identity": {}
+                                        }
+                                      }
+                                    },
+                                    "field2": {
+                                      "PeriodValue": {
+                                        "value": "P-1M"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Identity": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Subtraction": {
+                                    "field1": {
+                                      "Period": {
+                                        "dateCtx1": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateA"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "dateCtx2": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateB"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "func": {
+                                          "Identity": {}
+                                        }
+                                      }
+                                    },
+                                    "field2": {
+                                      "PeriodValue": {
+                                        "value": "P1M"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Identity": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Add": {
+                                    "field1": {
+                                      "Period": {
+                                        "dateCtx1": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateA"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "dateCtx2": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateB"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "func": {
+                                          "Identity": {}
+                                        }
+                                      }
+                                    },
+                                    "field2": {
+                                      "PeriodValue": {
+                                        "value": "P1M"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Subtraction": {
+                                    "field1": {
+                                      "PeriodValue": {
+                                        "value": "P1Y"
+                                      }
+                                    },
+                                    "field2": {
+                                      "PeriodValue": {
+                                        "value": "P1Y"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Add": {
+                                    "field1": {
+                                      "PeriodValue": {
+                                        "value": "P1Y"
+                                      }
+                                    },
+                                    "field2": {
+                                      "PeriodValue": {
+                                        "value": "P1Y"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "Period": {
+                                            "dateCtx1": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateA"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "dateCtx2": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateB"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "func": {
+                                              "Identity": {}
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "Period": {
+                                                "dateCtx1": {
+                                                  "DateCtx": {
+                                                    "value": {
+                                                      "DateFormCtxVar": {
+                                                        "formCtx": {
+                                                          "formComponentId": "dateA"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "dateCtx2": {
+                                                  "DateCtx": {
+                                                    "value": {
+                                                      "DateFormCtxVar": {
+                                                        "formCtx": {
+                                                          "formComponentId": "dateB"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "func": {
+                                                  "Identity": {}
+                                                }
+                                              }
+                                            },
+                                            "field2": {
+                                              "PeriodValue": {
+                                                "value": "P-1M"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "Equal"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "Not equal"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "Period": {
+                                            "dateCtx1": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateA"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "dateCtx2": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateB"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "func": {
+                                              "Identity": {}
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "Period": {
+                                            "dateCtx1": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateA"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "dateCtx2": {
+                                              "DateCtx": {
+                                                "value": {
+                                                  "DateFormCtxVar": {
+                                                    "formCtx": {
+                                                      "formComponentId": "dateB"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "func": {
+                                              "Identity": {}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "Equal"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "Not equal"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "LessThan": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "LessThanOrEquals": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "GreaterThan": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "GreaterThanOrEquals": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "PeriodValue": {
+                                    "value": "P1Y-1M"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "LessThan": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y-1M"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "PeriodValue": {
+                                    "value": "P1Y+1M"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "LessThanOrEquals": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y+1M"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "PeriodValue": {
+                                    "value": "P1Y+1M"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "GreaterThan": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y+1M"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "PeriodValue": {
+                                    "value": "P1Y-1M"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "GreaterThanOrEquals": {
+                                        "left": {
+                                          "PeriodValue": {
+                                            "value": "P1Y-1M"
+                                          }
+                                        },
+                                        "right": {
+                                          "PeriodValue": {
+                                            "value": "P1Y"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "True"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "False"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

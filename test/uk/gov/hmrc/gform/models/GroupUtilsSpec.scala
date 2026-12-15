@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.models
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import org.scalatest.prop.TableDrivenPropertyChecks.{ Table, forAll }
 import org.scalatest.flatspec.AnyFlatSpecLike
 import org.scalatest.matchers.should.Matchers
@@ -68,7 +69,7 @@ class GroupUtilsSpec extends AnyFlatSpecLike with Matchers with FormModelSupport
 
     val sections: List[Section] =
       mkSection(
-        mkFormComponent("regular", Text(ShortText.default, Value)) ::
+        mkFormComponent("regular", Text(ShortText.default, ScopedExpr.normal(Value))) ::
           mkFormComponent("regularFile", FileUpload(None, None)) :: Nil
       ) ::
         mkSection(
@@ -77,7 +78,7 @@ class GroupUtilsSpec extends AnyFlatSpecLike with Matchers with FormModelSupport
             mkGroup(
               5,
               List(
-                mkFormComponent("a", Text(ShortText.default, Value)),
+                mkFormComponent("a", Text(ShortText.default, ScopedExpr.normal(Value))),
                 mkFormComponent("f", FileUpload(None, None))
               )
             )

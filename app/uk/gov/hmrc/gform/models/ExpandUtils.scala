@@ -64,9 +64,10 @@ object ExpandUtils {
     smartString
       .updateInterpolations(
         {
-          case ctx @ DataRetrieveCtx(_, _) => IndexOfDataRetrieveCtx(ctx, Constant(index.toString))
-          case DateCtx(DataRetrieveDateCtx(drId, attr)) =>
-            IndexOfDataRetrieveCtx(DataRetrieveCtx(drId, attr), Constant(index.toString))
+          case ScopedExpr(ctx @ DataRetrieveCtx(_, _), scope) =>
+            ScopedExpr(IndexOfDataRetrieveCtx(ctx, Constant(index.toString)), scope)
+          case ScopedExpr(DateCtx(DataRetrieveDateCtx(drId, attr)), scope) =>
+            ScopedExpr(IndexOfDataRetrieveCtx(DataRetrieveCtx(drId, attr), Constant(index.toString)), scope)
           case otherwise => otherwise
         },
         boolExpr => BooleanExprUpdater(boolExpr, index, List.empty[FormComponentId], List.empty[DataRetrieveId])
@@ -119,16 +120,26 @@ object ExpandUtils {
   def expandOptionDataDynamic(n: Int, dynamic: Dynamic): Dynamic = dynamic match {
     case Dynamic.ATLBased(formComponentId) =>
       Dynamic.ATLBased(ExpandUtils.addPrefix(n, formComponentId))
-    case Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(ctx, _)) =>
-      Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(ctx, Constant(n.toString)))
+    case Dynamic.DataRetrieveBased(scoped) =>
+      scoped.expr match {
+        case IndexOfDataRetrieveCtx(ctx, _) =>
+          Dynamic.DataRetrieveBased(scoped.copy(expr = IndexOfDataRetrieveCtx(ctx, Constant(n.toString))))
+        case _ => dynamic
+      }
   }
 
   def expandOptionDataDynamicDataRetrieveCtx(n: Int, dynamic: Dynamic, dataRetrieveIds: List[DataRetrieveId]) =
     dynamic match {
-      case Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(ctx, index)) if dataRetrieveIds.contains(ctx.id) =>
-        Dynamic.DataRetrieveBased(
-          IndexOfDataRetrieveCtx(ctx.copy(id = DataRetrieveId(addPrefixToString(n, ctx.id.value))), index)
-        )
+      case Dynamic.DataRetrieveBased(scoped) =>
+        scoped.expr match {
+          case IndexOfDataRetrieveCtx(ctx, index) if dataRetrieveIds.contains(ctx.id) =>
+            Dynamic.DataRetrieveBased(
+              scoped.copy(expr =
+                IndexOfDataRetrieveCtx(ctx.copy(id = DataRetrieveId(addPrefixToString(n, ctx.id.value))), index)
+              )
+            )
+          case _ => dynamic
+        }
       case _ => dynamic
     }
 

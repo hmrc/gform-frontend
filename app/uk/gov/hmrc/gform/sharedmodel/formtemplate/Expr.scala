@@ -22,9 +22,13 @@ import java.time.LocalDate
 import julienrf.json.derived
 import play.api.libs.json._
 import uk.gov.hmrc.gform.models.Atom
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ ExprScope, ScopedExpr }
 import uk.gov.hmrc.gform.sharedmodel.{ DataRetrieve, DataRetrieveId }
 
 sealed trait Expr extends Product with Serializable {
+
+  def addNormalScope(): ScopedExpr = ScopedExpr(this, ExprScope.Normal)
+  def withScope(scope: ExprScope): ScopedExpr = ScopedExpr(this, scope)
 
   def booleanExprs(): List[BooleanExpr] = collect {
     case Add(field1: Expr, field2: Expr)          => field1.booleanExprs() ++ field2.booleanExprs()

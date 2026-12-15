@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.models.helpers
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import org.scalatest.prop.TableDrivenPropertyChecks.{ Table, forAll }
 import munit.FunSuite
 import play.api.i18n.{ I18nSupport, Messages, MessagesApi }
@@ -77,7 +78,7 @@ class MiniSummaryListHelperSpec extends FunSuite with FormModelSupport {
       (
         buildFormComponent(
           "textField",
-          Text(ShortText(3, 5), Value, suffix = Some(toSmartString("kg"))),
+          Text(ShortText(3, 5), ScopedExpr.normal(Value), suffix = Some(toSmartString("kg"))),
           None
         ),
         " kg",
@@ -86,7 +87,7 @@ class MiniSummaryListHelperSpec extends FunSuite with FormModelSupport {
       (
         buildFormComponent(
           "textField",
-          Text(ShortText(3, 5), Value),
+          Text(ShortText(3, 5), ScopedExpr.normal(Value)),
           None
         ),
         "",

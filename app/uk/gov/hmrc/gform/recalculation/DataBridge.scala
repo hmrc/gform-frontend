@@ -26,6 +26,7 @@ trait DataBridge {
   def evalFormCtx(formComponentId: FormComponentId, behaviour: Behaviour): EvaluationStatus
   def maybeIndex(formComponentId: FormComponentId): Option[Int]
   def liftDataRetrieveId(id: DataRetrieveId): DataRetrieveId
+  // TODO remove insideAtl and outsideAtl, this information is now available in ScopedExpr/ScopedBooleanExpr
   def insideAtl(formCtx: FormCtx): Boolean
   def outsideAtl(formCtx: FormCtx): Boolean
   def allModelComponentIds(modelComponentId: ModelComponentId): List[(ModelComponentId, EvaluationStatus)]

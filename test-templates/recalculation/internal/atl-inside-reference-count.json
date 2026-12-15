@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "genre"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "genre"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "repeatingField"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "repeatingField"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -215,13 +252,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "genre"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "game"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "genre"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "game"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnotherField"
                         }
                       }
                     }
@@ -231,7 +277,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -264,7 +319,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -282,8 +346,17 @@
                       },
                       "interpolations": [
                         {
-                          "Count": {
-                            "formComponentId": "repeatingField"
+                          "expr": {
+                            "Count": {
+                              "formComponentId": "repeatingField"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
                           }
                         }
                       ]
@@ -294,7 +367,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -327,7 +409,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -337,7 +428,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -412,15 +512,24 @@
                     },
                     "includeIf": {
                       "booleanExpr": {
-                        "GreaterThan": {
-                          "left": {
-                            "Count": {
-                              "formComponentId": "repeatingField"
+                        "expr": {
+                          "GreaterThan": {
+                            "left": {
+                              "Count": {
+                                "formComponentId": "repeatingField"
+                              }
+                            },
+                            "right": {
+                              "Constant": {
+                                "value": "2"
+                              }
                             }
-                          },
-                          "right": {
-                            "Constant": {
-                              "value": "2"
+                          }
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
                             }
                           }
                         }
@@ -454,13 +563,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "secret"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "reveal"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "secret"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "reveal"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnotherField"
                         }
                       }
                     }
@@ -470,7 +588,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -502,14 +629,23 @@
                               },
                               "interpolations": [
                                 {
-                                  "Concat": {
-                                    "exprs": [
-                                      {
-                                        "Constant": {
-                                          "value": "tada"
+                                  "expr": {
+                                    "Concat": {
+                                      "exprs": [
+                                        {
+                                          "Constant": {
+                                            "value": "tada"
+                                          }
                                         }
+                                      ]
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnotherField"
                                       }
-                                    ]
+                                    }
                                   }
                                 }
                               ]
@@ -537,7 +673,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherField"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

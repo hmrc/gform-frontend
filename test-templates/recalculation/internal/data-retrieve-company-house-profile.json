@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -108,7 +123,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -131,8 +151,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "crn"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "crn"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -552,7 +577,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -585,7 +615,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -595,7 +630,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -632,11 +672,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "caseType"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "caseType"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -658,11 +703,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "caseNumber"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "caseNumber"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -684,11 +734,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "name"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "name"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -710,11 +765,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "role"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "role"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -736,15 +796,20 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DateCtx": {
-                                    "value": {
-                                      "DataRetrieveDateCtx": {
-                                        "id": "companyHouseInsolvency",
-                                        "attribute": {
-                                          "name": "appointedOn"
+                                  "expr": {
+                                    "DateCtx": {
+                                      "value": {
+                                        "DataRetrieveDateCtx": {
+                                          "id": "companyHouseInsolvency",
+                                          "attribute": {
+                                            "name": "appointedOn"
+                                          }
                                         }
                                       }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -766,11 +831,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "primaryAddress"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "primaryAddress"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -792,11 +862,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "address_line_1"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "address_line_1"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -818,11 +893,16 @@
                             "value": {
                               "AnyExpr": {
                                 "expr": {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyHouseInsolvency",
-                                    "attribute": {
-                                      "name": "address_line_2"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyHouseInsolvency",
+                                      "attribute": {
+                                        "name": "address_line_2"
+                                      }
                                     }
+                                  },
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -832,7 +912,12 @@
                       ],
                       "displayInSummary": {
                         "booleanExpression": {
-                          "IsFalse": {}
+                          "expr": {
+                            "IsFalse": {}
+                          },
+                          "scope": {
+                            "Normal": {}
+                          }
                         }
                       }
                     }

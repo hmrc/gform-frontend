@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -139,7 +159,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -172,7 +197,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -182,7 +212,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -240,25 +275,30 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "HideZeroDecimals": {
-                                          "expr": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Sum": {
-                                                  "field1": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "overpayment"
+                                        "expr": {
+                                          "HideZeroDecimals": {
+                                            "expr": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Sum": {
+                                                    "field1": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "overpayment"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -279,12 +319,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "HideZeroDecimals": {
-                                          "expr": {
-                                            "FormCtx": {
-                                              "formComponentId": "overpayment"
+                                        "expr": {
+                                          "HideZeroDecimals": {
+                                            "expr": {
+                                              "FormCtx": {
+                                                "formComponentId": "overpayment"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

@@ -25,7 +25,6 @@ import uk.gov.hmrc.gform.sharedmodel.formtemplate._
 import uk.gov.hmrc.gform.sharedmodel.{ LangADT, SmartString }
 import uk.gov.hmrc.gform.views.summary.TextFormatter
 import uk.gov.hmrc.gform.gform.{ ConcatFormatSubstituter, ConcatFormatSubstitutions, Substituter }
-import ConcatFormatSubstituter._
 import cats.implicits.catsSyntaxEq
 import uk.gov.hmrc.gform.eval.ExprType.ChoiceSelection
 
@@ -60,12 +59,12 @@ class RealSmartStringEvaluatorFactory(englishMessages: Messages) extends SmartSt
   def noForm(evalExpr: Expr => String)(implicit l: LangADT): SmartStringEvaluator =
     new SmartStringEvaluator {
       override def apply(s: SmartString, markDown: Boolean): String =
-        evalSmartString(s.rawDefaultValue(l), s.interpolations(_ => false))
+        evalSmartString(s.rawDefaultValue(l), s.interpolations(_ => false).map(_.expr))
 
       override def evalEnglish(s: SmartString, markDown: Boolean): String =
         evalSmartString(
           s.rawDefaultValue(LangADT.En),
-          s.interpolations(_ => false)
+          s.interpolations(_ => false).map(_.expr)
         )
 
       private def evalSmartString(rawDefaultValue: String, interpolations: List[Expr]) =
@@ -85,56 +84,82 @@ private class Executor(
   l: LangADT
 ) {
   def apply(s: SmartString, markDown: Boolean): String = {
-    val substitutions = ConcatFormatSubstitutions(concat => formatConcatExpr(concat, markDown))
+    val substitutions = ConcatFormatSubstitutions(concat => scope => formatConcatExpr(concat, scope, markDown))
     new MessageFormat(s.rawValue(formModelVisibilityOptics.freeCalculator.evalBooleanExpr)(l))
       .format(
         s.interpolations(formModelVisibilityOptics.freeCalculator.evalBooleanExpr)
-          .map(expr => implicitly[Substituter[ConcatFormatSubstitutions, Expr]].substitute(substitutions, expr))
+          .map { scopedExpr =>
+            val concatFormatSubstituter = new ConcatFormatSubstituter(scopedExpr.scope)
+            import concatFormatSubstituter._
+            scopedExpr.map(expr =>
+              implicitly[Substituter[ConcatFormatSubstitutions, Expr]].substitute(substitutions, expr)
+            )
+          }
           .map(formatExpr(_, markDown))
           .asJava
           .toArray
       )
   }
 
-  private def getTypeInfo(expr: Expr): TypeInfo = {
-    val staticTypeData = formModelVisibilityOptics.freeCalculator.metadata.exprStaticType(expr)
+  private def getTypeInfo(expr: ScopedExpr): TypeInfo = {
+    val staticTypeData = formModelVisibilityOptics.freeCalculator.metadata.exprStaticType(expr.expr)
     TypeInfo(expr, staticTypeData)
   }
+  private def getTypeInfo(expr: Expr, scope: ExprScope): TypeInfo = {
+    val staticTypeData = formModelVisibilityOptics.freeCalculator.metadata.exprStaticType(expr)
+    TypeInfo(ScopedExpr(expr, scope), staticTypeData)
+  }
 
-  private def formatExpr(expr: Expr, markDown: Boolean): String = {
+  private def formatExpr(expr: ScopedExpr, markDown: Boolean): String = {
 
     val typeInfo: TypeInfo = getTypeInfo(expr)
 
     val interpolated = typeInfo.staticTypeData.exprType match {
       case ExprType.ChoiceSelection =>
-        typeInfo.expr match {
+        typeInfo.expr.expr match {
           case FormCtx(formComponentId) if typeInfo.staticTypeData.exprType == ExprType.ChoiceSelection =>
-            evalChoiceAsString(formComponentId, typeInfo, markDown)
+            evalChoiceAsString(formComponentId, typeInfo, markDown, expr.scope)
           case IndexOf(formComponentId, index) if typeInfo.staticTypeData.exprType == ExprType.ChoiceSelection =>
-            evalChoiceAsString(formComponentId.withIndex(index + 1), typeInfo, false)
+            evalChoiceAsString(formComponentId.withIndex(index + 1), typeInfo, false, expr.scope)
           case _ => stringRepresentation(typeInfo, escape = false)
         }
       case _ =>
-        expr match {
+        expr.expr match {
           case NumberedList(fcId) =>
-            govukListRepresentation(getTypeInfo(FormCtx(fcId)), markDown = markDown, isBulleted = false, fcId = fcId)
-          case BulletedList(fcId) =>
-            govukListRepresentation(getTypeInfo(FormCtx(fcId)), markDown = markDown, isBulleted = true, fcId = fcId)
-          case NumberedListChoicesSelected(fcId, insideAtl) =>
             govukListRepresentation(
-              getTypeInfo(FormCtx(fcId)),
+              getTypeInfo(FormCtx(fcId), expr.scope),
               markDown = markDown,
               isBulleted = false,
               fcId = fcId,
-              maybeInsideAtl = insideAtl
+              scope = expr.scope
             )
-          case BulletedListChoicesSelected(fcId, insideAtl) =>
+          case BulletedList(fcId) =>
             govukListRepresentation(
-              getTypeInfo(FormCtx(fcId)),
+              getTypeInfo(FormCtx(fcId), expr.scope),
               markDown = markDown,
               isBulleted = true,
               fcId = fcId,
-              maybeInsideAtl = insideAtl
+              scope = expr.scope
+            )
+          // TODO remove insideAtl variable - expr.scope has same functionality and it is more generic
+          case NumberedListChoicesSelected(fcId, insideAtl) =>
+            govukListRepresentation(
+              getTypeInfo(FormCtx(fcId), expr.scope),
+              markDown = markDown,
+              isBulleted = false,
+              fcId = fcId,
+              maybeInsideAtl = insideAtl,
+              scope = expr.scope
+            )
+          // TODO remove insideAtl variable - expr.scope has same functionality and it is more generic
+          case BulletedListChoicesSelected(fcId, insideAtl) =>
+            govukListRepresentation(
+              getTypeInfo(FormCtx(fcId), expr.scope),
+              markDown = markDown,
+              isBulleted = true,
+              fcId = fcId,
+              maybeInsideAtl = insideAtl,
+              scope = expr.scope
             )
           case ChoicesRevealedField(fcId) =>
             formModelVisibilityOptics.formModel.fcLookup
@@ -182,13 +207,13 @@ private class Executor(
       val intermediateValue: String = TextFormatter.componentTextReadonly(interpolated, textConstraint)(
         l
       ) // TODO JoVl componentTextReadonly call instead of here should be done in def stringRepresentation of EvaluationStatus as is done for list result
-      expr match {
+      expr.expr match {
         case HideZeroDecimals(_) => TextFormatter.hideZeroDecimals(textConstraint, intermediateValue)
         case _                   => intermediateValue
       }
     }
 
-    expr match {
+    expr.expr match {
       case _: NumberedList | _: BulletedList | _: NumberedListChoicesSelected | _: BulletedListChoicesSelected =>
         formatted
       case _ =>
@@ -204,17 +229,17 @@ private class Executor(
     }
   }
 
-  private def formatConcatExpr(concatExpr: Concat, markDown: Boolean): String = {
+  private def formatConcatExpr(concatExpr: Concat, scope: ExprScope, markDown: Boolean): String = {
     val exprsFormatted = concatExpr.exprs.map {
       case c @ Constant(_) => c
-      case expr            => Constant(formatExpr(expr, markDown))
+      case expr            => Constant(formatExpr(ScopedExpr(expr, scope), markDown))
     }
     val concatUpdated = Concat(exprsFormatted)
-    formatExpr(concatUpdated, markDown)
+    formatExpr(ScopedExpr(concatUpdated, scope), markDown)
   }
 
-  private def evalCurrentChoiceIndex(fcId: FormComponentId): Option[Seq[String]] = {
-    val tpeInfo = TypeInfo(FormCtx(fcId), StaticTypeData(ChoiceSelection, None))
+  private def evalCurrentChoiceIndex(fcId: FormComponentId, scope: ExprScope): Option[Seq[String]] = {
+    val tpeInfo = TypeInfo(ScopedExpr(FormCtx(fcId), scope), StaticTypeData(ChoiceSelection, None))
     formModelVisibilityOptics
       .evalAndApplyTypeInfo(tpeInfo)
       .optionRepresentation
@@ -234,12 +259,13 @@ private class Executor(
   private def applyAtlFiltering(
     listRep: List[String],
     fcId: FormComponentId,
-    insideAtl: Boolean
+    insideAtl: Boolean,
+    scope: ExprScope
   ): List[String] =
     if (!insideAtl) {
       listRep
     } else {
-      evalCurrentChoiceIndex(fcId) match {
+      evalCurrentChoiceIndex(fcId, scope) match {
         case Some(items) =>
           val joinedItems = items.mkString(",")
           listRep.filterNot(_ == joinedItems)
@@ -247,8 +273,11 @@ private class Executor(
       }
     }
 
-  private def createAtlTypeInfo(fcId: FormComponentId): TypeInfo =
-    TypeInfo(FormCtx(FormComponentId(fcId.baseComponentId.value)), StaticTypeData(ChoiceSelection, None))
+  private def createAtlTypeInfo(fcId: FormComponentId, scope: ExprScope): TypeInfo =
+    TypeInfo(
+      ScopedExpr(FormCtx(FormComponentId(fcId.baseComponentId.value)), scope),
+      StaticTypeData(ChoiceSelection, None)
+    )
 
   private def getSelectedOptionKeys(typeInfo: TypeInfo): List[String] =
     formModelVisibilityOptics
@@ -269,14 +298,15 @@ private class Executor(
     fcId: FormComponentId,
     choice: Choice,
     markDown: Boolean,
-    insideAtl: Boolean
+    insideAtl: Boolean,
+    scope: ExprScope
   ): List[String] = {
     val optionsList = getChoiceOptions(choice)
-    val tpeInfo = createAtlTypeInfo(fcId)
+    val tpeInfo = createAtlTypeInfo(fcId, scope)
     val exprResult = formModelVisibilityOptics.evalAndApplyTypeInfo(tpeInfo)
 
     val listRep = exprResult.listRepresentation(messages)
-    val filteredOps = applyAtlFiltering(listRep, fcId, insideAtl)
+    val filteredOps = applyAtlFiltering(listRep, fcId, insideAtl, scope)
 
     processChoiceKeys(filteredOps, optionsList, markDown)
   }
@@ -286,10 +316,11 @@ private class Executor(
     choice: Choice,
     typeInfo: TypeInfo,
     markDown: Boolean,
-    maybeInsideAtl: Option[Boolean]
+    maybeInsideAtl: Option[Boolean],
+    scope: ExprScope
   ): List[String] =
     maybeInsideAtl match {
-      case Some(insideAtl) => evalChoiceWithAtlContext(fcId, choice, markDown, insideAtl)
+      case Some(insideAtl) => evalChoiceWithAtlContext(fcId, choice, markDown, insideAtl, scope)
       case None =>
         val optionsList = getChoiceOptions(choice)
         val selectedKeys = getSelectedOptionKeys(typeInfo)
@@ -307,9 +338,10 @@ private class Executor(
     fc: FormComponent,
     typeInfo: TypeInfo,
     markDown: Boolean,
-    maybeInsideAtl: Option[Boolean]
+    maybeInsideAtl: Option[Boolean],
+    scope: ExprScope
   ): List[String] = fc match {
-    case IsChoice(choice)                   => evalStandardChoice(fcId, choice, typeInfo, markDown, maybeInsideAtl)
+    case IsChoice(choice)                   => evalStandardChoice(fcId, choice, typeInfo, markDown, maybeInsideAtl, scope)
     case IsRevealingChoice(revealingChoice) => evalRevealingChoice(revealingChoice, markDown)
     case _                                  => List(stringRepresentation(typeInfo, escape = false))
   }
@@ -318,33 +350,36 @@ private class Executor(
     fcId: FormComponentId,
     typeInfo: TypeInfo,
     markDown: Boolean,
-    maybeInsideAtl: Option[Boolean]
+    maybeInsideAtl: Option[Boolean],
+    scope: ExprScope
   ): List[String] =
     fcId.modelComponentId.maybeIndex match {
       case Some(_) => List.empty
-      case None    => evalChoiceForBaseComponent(fcId, typeInfo, markDown, maybeInsideAtl)
+      case None    => evalChoiceForBaseComponent(fcId, typeInfo, markDown, maybeInsideAtl, scope)
     }
 
   private def evalChoiceForBaseComponent(
     fcId: FormComponentId,
     typeInfo: TypeInfo,
     markDown: Boolean,
-    maybeInsideAtl: Option[Boolean]
+    maybeInsideAtl: Option[Boolean],
+    scope: ExprScope
   ): List[String] =
     maybeInsideAtl match {
-      case Some(insideAtl) => evalChoiceWithAtlContextForBaseComponent(fcId, markDown, insideAtl)
-      case None            => evalChoiceForAllComponentsWithBaseId(fcId, markDown)
+      case Some(insideAtl) => evalChoiceWithAtlContextForBaseComponent(fcId, markDown, insideAtl, scope)
+      case None            => evalChoiceForAllComponentsWithBaseId(fcId, markDown, scope)
     }
 
   private def evalChoiceWithAtlContextForBaseComponent(
     fcId: FormComponentId,
     markDown: Boolean,
-    insideAtl: Boolean
+    insideAtl: Boolean,
+    scope: ExprScope
   ): List[String] =
     findComponentsByBaseId(fcId)
       .collectFirst { case (_, fc) =>
         fc match {
-          case IsChoice(choice) => evalChoiceWithAtlContext(fcId, choice, markDown, insideAtl)
+          case IsChoice(choice) => evalChoiceWithAtlContext(fcId, choice, markDown, insideAtl, scope)
           case _                => List.empty
         }
       }
@@ -352,29 +387,32 @@ private class Executor(
 
   private def evalChoiceForAllComponentsWithBaseId(
     fcId: FormComponentId,
-    markDown: Boolean
+    markDown: Boolean,
+    scope: ExprScope
   ): List[String] =
     findComponentsByBaseId(fcId).map { case (formCompId, _) =>
-      evalChoiceAsString(formCompId, getTypeInfo(FormCtx(formCompId)), markDown)
+      evalChoiceAsString(formCompId, getTypeInfo(ScopedExpr(FormCtx(formCompId), scope)), markDown, scope)
     }.toList
 
   private def evalChoice(
     fcId: FormComponentId,
     typeInfo: TypeInfo,
     markDown: Boolean,
-    maybeInsideAtl: Option[Boolean]
+    maybeInsideAtl: Option[Boolean],
+    scope: ExprScope
   ): List[String] =
     formModelVisibilityOptics.formModel.fcLookup.get(fcId) match {
-      case Some(fc) => evalChoiceForComponentInLookup(fcId, fc, typeInfo, markDown, maybeInsideAtl)
-      case None     => evalChoiceForComponentNotInLookup(fcId, typeInfo, markDown, maybeInsideAtl)
+      case Some(fc) => evalChoiceForComponentInLookup(fcId, fc, typeInfo, markDown, maybeInsideAtl, scope)
+      case None     => evalChoiceForComponentNotInLookup(fcId, typeInfo, markDown, maybeInsideAtl, scope)
     }
 
   private def evalChoiceAsString(
     fcId: FormComponentId,
     typeInfo: TypeInfo,
-    markDown: Boolean
+    markDown: Boolean,
+    scope: ExprScope
   ): String =
-    evalChoice(fcId, typeInfo, markDown, None).mkString(", ")
+    evalChoice(fcId, typeInfo, markDown, None, scope).mkString(", ")
 
   private def summaryValueOrLabel(label: SmartString, summaryValue: Option[SmartString]): SmartString =
     summaryValue match {
@@ -391,8 +429,8 @@ private class Executor(
           value -> summaryValueOrLabel(label, summaryValue)
         case (OptionData.ValueBased(label, _, _, _, OptionDataValue.ExprBased(expr), summaryValue, _), _) =>
           val prefix = expr match {
-            case FormCtx(fcId) => fcId.value + "_"
-            case _             => ""
+            case ScopedExpr(FormCtx(fcId), _) => fcId.value + "_"
+            case _                            => ""
           }
           prefix +
             formModelVisibilityOptics
@@ -415,10 +453,11 @@ private class Executor(
     isBulleted: Boolean,
     markDown: Boolean,
     fcId: FormComponentId,
+    scope: ExprScope,
     maybeInsideAtl: Option[Boolean] = None
   ): String = {
     val choiceList: List[String] = typeInfo.staticTypeData match {
-      case StaticTypeData(ChoiceSelection, None) => evalChoice(fcId, typeInfo, markDown, maybeInsideAtl)
+      case StaticTypeData(ChoiceSelection, None) => evalChoice(fcId, typeInfo, markDown, maybeInsideAtl, scope)
       case _ =>
         formModelVisibilityOptics
           .evalAndApplyTypeInfo(typeInfo)

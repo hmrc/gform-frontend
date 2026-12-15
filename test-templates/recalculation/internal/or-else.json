@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsFalse": {}
+                      "expr": {
+                        "IsFalse": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -112,7 +127,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -122,7 +142,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsFalse": {}
+                      "expr": {
+                        "IsFalse": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -156,7 +181,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -184,7 +214,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -217,7 +252,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -227,7 +267,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -285,36 +330,51 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op1"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op1"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "op2"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "op2"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "Else": {
-                                          "field1": {
-                                            "Else": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "op1"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "op2"
+                                        "expr": {
+                                          "Else": {
+                                            "field1": {
+                                              "Else": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "op1"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "op2"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "Fallback"
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "Fallback"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -335,7 +395,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -358,41 +423,51 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Equals": {
-                        "left": {
-                          "Else": {
-                            "field1": {
-                              "Else": {
-                                "field1": {
-                                  "FormCtx": {
-                                    "formComponentId": "op1"
-                                  }
-                                },
-                                "field2": {
-                                  "FormCtx": {
-                                    "formComponentId": "op2"
+                      "expr": {
+                        "Equals": {
+                          "left": {
+                            "Else": {
+                              "field1": {
+                                "Else": {
+                                  "field1": {
+                                    "FormCtx": {
+                                      "formComponentId": "op1"
+                                    }
+                                  },
+                                  "field2": {
+                                    "FormCtx": {
+                                      "formComponentId": "op2"
+                                    }
                                   }
                                 }
-                              }
-                            },
-                            "field2": {
-                              "Constant": {
-                                "value": "Fallback"
+                              },
+                              "field2": {
+                                "Constant": {
+                                  "value": "Fallback"
+                                }
                               }
                             }
-                          }
-                        },
-                        "right": {
-                          "FormCtx": {
-                            "formComponentId": "op1"
+                          },
+                          "right": {
+                            "FormCtx": {
+                              "formComponentId": "op1"
+                            }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -412,7 +487,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -435,41 +515,51 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Equals": {
-                        "left": {
-                          "Else": {
-                            "field1": {
-                              "Else": {
-                                "field1": {
-                                  "FormCtx": {
-                                    "formComponentId": "op1"
-                                  }
-                                },
-                                "field2": {
-                                  "FormCtx": {
-                                    "formComponentId": "op2"
+                      "expr": {
+                        "Equals": {
+                          "left": {
+                            "Else": {
+                              "field1": {
+                                "Else": {
+                                  "field1": {
+                                    "FormCtx": {
+                                      "formComponentId": "op1"
+                                    }
+                                  },
+                                  "field2": {
+                                    "FormCtx": {
+                                      "formComponentId": "op2"
+                                    }
                                   }
                                 }
-                              }
-                            },
-                            "field2": {
-                              "Constant": {
-                                "value": "Fallback"
+                              },
+                              "field2": {
+                                "Constant": {
+                                  "value": "Fallback"
+                                }
                               }
                             }
-                          }
-                        },
-                        "right": {
-                          "FormCtx": {
-                            "formComponentId": "op2"
+                          },
+                          "right": {
+                            "FormCtx": {
+                              "formComponentId": "op2"
+                            }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -489,7 +579,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -512,41 +607,51 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Equals": {
-                        "left": {
-                          "Else": {
-                            "field1": {
-                              "Else": {
-                                "field1": {
-                                  "FormCtx": {
-                                    "formComponentId": "op1"
-                                  }
-                                },
-                                "field2": {
-                                  "FormCtx": {
-                                    "formComponentId": "op2"
+                      "expr": {
+                        "Equals": {
+                          "left": {
+                            "Else": {
+                              "field1": {
+                                "Else": {
+                                  "field1": {
+                                    "FormCtx": {
+                                      "formComponentId": "op1"
+                                    }
+                                  },
+                                  "field2": {
+                                    "FormCtx": {
+                                      "formComponentId": "op2"
+                                    }
                                   }
                                 }
-                              }
-                            },
-                            "field2": {
-                              "Constant": {
-                                "value": "Fallback"
+                              },
+                              "field2": {
+                                "Constant": {
+                                  "value": "Fallback"
+                                }
                               }
                             }
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": "Fallback"
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": "Fallback"
+                            }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },

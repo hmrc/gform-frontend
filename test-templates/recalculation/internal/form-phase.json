@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -69,10 +79,15 @@
                   "ifConditions": [
                     [
                       {
-                        "FormPhase": {
-                          "value": {
-                            "InstructionPDF": {}
+                        "expr": {
+                          "FormPhase": {
+                            "value": {
+                              "InstructionPDF": {}
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       {
@@ -95,7 +110,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -105,10 +125,15 @@
                       "ifConditions": [
                         [
                           {
-                            "FormPhase": {
-                              "value": {
-                                "InstructionPDF": {}
+                            "expr": {
+                              "FormPhase": {
+                                "value": {
+                                  "InstructionPDF": {}
+                                }
                               }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           },
                           {
@@ -145,7 +170,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -173,7 +203,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -196,18 +231,28 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Constant": {
-                          "value": "123"
+                        "expr": {
+                          "Constant": {
+                            "value": "123"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "FormPhase": {
-                        "value": {
-                          "InstructionPDF": {}
+                      "expr": {
+                        "FormPhase": {
+                          "value": {
+                            "InstructionPDF": {}
+                          }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -227,7 +272,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -250,20 +300,30 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Not": {
-                        "e": {
-                          "FormPhase": {
-                            "value": {
-                              "InstructionPDF": {}
+                      "expr": {
+                        "Not": {
+                          "e": {
+                            "FormPhase": {
+                              "value": {
+                                "InstructionPDF": {}
+                              }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -312,8 +372,13 @@
             },
             "classificationType": "type",
             "customerId": {
-              "Constant": {
-                "value": "id"
+              "expr": {
+                "Constant": {
+                  "value": "id"
+                }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             "businessArea": "ba",

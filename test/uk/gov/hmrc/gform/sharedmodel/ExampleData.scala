@@ -94,7 +94,7 @@ trait ExampleDestination { self: ExampleAuthConfig =>
     DestinationId("TestHmrcDmsId"),
     SdesDestination.Dms,
     "TestHmrcDmsFormId",
-    Constant("TestHmrcDmsCustomerId"),
+    ScopedExpr.normal(Constant("TestHmrcDmsCustomerId")),
     "TestHmrcDmsClassificationType",
     "TestHmrcDmsBusinessArea",
     HandlebarValue(""),
@@ -166,7 +166,7 @@ trait ExampleDestination { self: ExampleAuthConfig =>
 trait ExampleAuthConfig {
 
   def buildFormComponent(name: String, expr: Expr, instruction: Option[Instruction] = None): FormComponent =
-    buildFormComponent(name, Text(TextConstraint.default, expr), instruction)
+    buildFormComponent(name, Text(TextConstraint.default, ScopedExpr.normal(expr)), instruction)
 
   def buildFormComponent(
     name: String,
@@ -174,7 +174,7 @@ trait ExampleAuthConfig {
     instruction: Option[Instruction],
     displayInSummary: Option[DisplayInSummary]
   ): FormComponent =
-    buildFormComponent(name, Text(TextConstraint.default, expr), instruction, displayInSummary)
+    buildFormComponent(name, Text(TextConstraint.default, ScopedExpr.normal(expr)), instruction, displayInSummary)
 
   def buildFormComponentWithTextConstraint(
     name: String,
@@ -182,7 +182,7 @@ trait ExampleAuthConfig {
     textConstraint: TextConstraint,
     instruction: Option[Instruction] = None
   ): FormComponent =
-    buildFormComponent(name, Text(textConstraint, expr), instruction)
+    buildFormComponent(name, Text(textConstraint, ScopedExpr.normal(expr)), instruction)
 
   def buildFormComponent(
     name: String,
@@ -226,7 +226,7 @@ trait ExampleAuthConfig {
     Some(toSmartString("Some noPII enrolment section title")),
     None,
     List.empty,
-    NonEmptyList.one(IdentifierRecipe("key", FormCtx(FormComponentId("field")))),
+    NonEmptyList.one(IdentifierRecipe("key", ScopedExpr.normal(FormCtx(FormComponentId("field"))))),
     List.empty,
     None
   )
@@ -314,7 +314,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - firstName` = FormComponent(
     `fieldId - firstName`,
-    Text(TextConstraint.default, Constant("any text")),
+    Text(TextConstraint.default, ScopedExpr.normal(Constant("any text"))),
     toSmartString("First Name"),
     false,
     None,
@@ -332,7 +332,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - surname` = FormComponent(
     `fieldId - surname`,
-    Text(TextConstraint.default, Constant("any text")),
+    Text(TextConstraint.default, ScopedExpr.normal(Constant("any text"))),
     toSmartString("Last Name"),
     false,
     None,
@@ -368,7 +368,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - iptRegNum` = FormComponent(
     `fieldId - iptRegNum`,
-    Text(TextConstraint.default, Constant("any text")),
+    Text(TextConstraint.default, ScopedExpr.normal(Constant("any text"))),
     toSmartString("Insurance Premium Tax (IPT) number"),
     false,
     None,
@@ -386,7 +386,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - businessName` = FormComponent(
     `fieldId - businessName`,
-    Text(TextConstraint.default, Constant("any text")),
+    Text(TextConstraint.default, ScopedExpr.normal(Constant("any text"))),
     toSmartString("Name of business"),
     false,
     None,
@@ -463,7 +463,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - number` = FormComponent(
     `fieldId - number`,
-    Text(Number(), Value),
+    Text(Number(), ScopedExpr.normal(Value)),
     toSmartString("sample label"),
     false,
     None,
@@ -516,7 +516,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - text1` =
     fieldValue(
-      Text(TextConstraint.default, Constant("value1")),
+      Text(TextConstraint.default, ScopedExpr.normal(Constant("value1"))),
       fcId = FormComponentId("text1"),
       label = "text1",
       instruction = instruction("text1 - instruction")
@@ -524,7 +524,7 @@ trait ExampleFieldValue { dependecies: ExampleFieldId =>
 
   def `fieldValue - text2` =
     fieldValue(
-      Text(TextConstraint.default, Constant("value2")),
+      Text(TextConstraint.default, ScopedExpr.normal(Constant("value2"))),
       fcId = FormComponentId("text2"),
       label = "text2",
       instruction = instruction("text2 - instruction")
@@ -709,7 +709,7 @@ trait ExampleSection { dependecies: ExampleFieldId with ExampleFieldValue =>
         None,
         validators = None
       ),
-      repeats = repeatsExpr
+      repeats = ScopedExpr.normal(repeatsExpr)
     )
 
   def addToListSection(
@@ -819,8 +819,8 @@ trait ExampleFormTemplate {
     Some(
       NonEmptyList
         .of(
-          EmailParameter("fullNameVariable", FormCtx(FormComponentId("fullName"))),
-          EmailParameter("emailVariable", FormCtx(FormComponentId("email")))
+          EmailParameter("fullNameVariable", ScopedExpr.normal(FormCtx(FormComponentId("fullName")))),
+          EmailParameter("emailVariable", ScopedExpr.normal(FormCtx(FormComponentId("email"))))
         )
     )
 

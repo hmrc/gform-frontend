@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.gform
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import cats.data.NonEmptyList
 import cats.implicits.catsSyntaxApplicativeId
 import org.apache.pekko.actor.ActorSystem
@@ -472,9 +473,9 @@ class NewFormControllerSpec
 
     lazy val sections: List[Section] =
       mkSection(
-        mkFormComponent("a", Text(ShortText.default, Value)) :: Nil
+        mkFormComponent("a", Text(ShortText.default, ScopedExpr.normal(Value))) :: Nil
       ) :: mkSection(
-        mkFormComponent("b", Text(ShortText.default, Value)) :: Nil
+        mkFormComponent("b", Text(ShortText.default, ScopedExpr.normal(Value))) :: Nil
       ) :: Nil
 
     lazy val formTemplate: FormTemplate = mkFormTemplate(sections)

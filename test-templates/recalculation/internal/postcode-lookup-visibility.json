@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -183,15 +198,20 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Contains": {
-                    "multiValueField": {
-                      "formComponentId": "postcodeLookupControl"
-                    },
-                    "value": {
-                      "Constant": {
-                        "value": "showPostcodeLookup"
+                  "expr": {
+                    "Contains": {
+                      "multiValueField": {
+                        "formComponentId": "postcodeLookupControl"
+                      },
+                      "value": {
+                        "Constant": {
+                          "value": "showPostcodeLookup"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -199,7 +219,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -245,7 +270,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -278,7 +308,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -288,7 +323,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -320,68 +360,83 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "postcodeLookup"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "postcodeLookup"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "FormCtx": {
-                                          "formComponentId": "postcodeLookup"
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "FormCtx": {
+                                            "formComponentId": "postcodeLookup"
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "hidden"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "visible"
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "hidden"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "visible"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Not": {
-                                      "e": {
-                                        "Equals": {
-                                          "left": {
-                                            "FormCtx": {
-                                              "formComponentId": "postcodeLookup"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": ""
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Not": {
+                                        "e": {
+                                          "Equals": {
+                                            "left": {
+                                              "FormCtx": {
+                                                "formComponentId": "postcodeLookup"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": ""
+                                              }
                                             }
                                           }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "visible"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "hidden"
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "visible"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "hidden"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -412,21 +467,26 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Not": {
-                    "e": {
-                      "Equals": {
-                        "left": {
-                          "FormCtx": {
-                            "formComponentId": "postcodeLookup"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                  "expr": {
+                    "Not": {
+                      "e": {
+                        "Equals": {
+                          "left": {
+                            "FormCtx": {
+                              "formComponentId": "postcodeLookup"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -434,7 +494,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -467,7 +532,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

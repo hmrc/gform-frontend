@@ -3,52 +3,57 @@
     "en": "gform"
   },
   "emailExpr": {
-    "Else": {
-      "field1": {
-        "FormCtx": {
-          "formComponentId": "emailAddressAgent"
-        }
-      },
-      "field2": {
-        "Else": {
-          "field1": {
-            "IfElse": {
-              "cond": {
-                "Contains": {
-                  "multiValueField": {
-                    "formComponentId": "agentEmail"
-                  },
-                  "value": {
-                    "Constant": {
-                      "value": "Known"
+    "expr": {
+      "Else": {
+        "field1": {
+          "FormCtx": {
+            "formComponentId": "emailAddressAgent"
+          }
+        },
+        "field2": {
+          "Else": {
+            "field1": {
+              "IfElse": {
+                "cond": {
+                  "Contains": {
+                    "multiValueField": {
+                      "formComponentId": "agentEmail"
+                    },
+                    "value": {
+                      "Constant": {
+                        "value": "Known"
+                      }
                     }
                   }
-                }
-              },
-              "field1": {
-                "DataRetrieveCtx": {
-                  "id": "agencyInfo",
-                  "attribute": {
-                    "name": "agencyEmail"
+                },
+                "field1": {
+                  "DataRetrieveCtx": {
+                    "id": "agencyInfo",
+                    "attribute": {
+                      "name": "agencyEmail"
+                    }
+                  }
+                },
+                "field2": {
+                  "Constant": {
+                    "value": ""
                   }
                 }
-              },
-              "field2": {
-                "Constant": {
-                  "value": ""
-                }
               }
-            }
-          },
-          "field2": {
-            "AuthCtx": {
-              "value": {
-                "EmailId": {}
+            },
+            "field2": {
+              "AuthCtx": {
+                "value": {
+                  "EmailId": {}
+                }
               }
             }
           }
         }
       }
+    },
+    "scope": {
+      "Normal": {}
     }
   },
   "version": {
@@ -86,17 +91,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -125,19 +140,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "UserCtx": {
-                        "value": {
-                          "AffinityGroup": {}
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "UserCtx": {
+                          "value": {
+                            "AffinityGroup": {}
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "agent"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "agent"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -145,7 +165,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -178,10 +203,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AuthCtx": {
-                                        "value": {
-                                          "EmailId": {}
+                                      "expr": {
+                                        "AuthCtx": {
+                                          "value": {
+                                            "EmailId": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -201,10 +231,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AuthCtx": {
-                                        "value": {
-                                          "EmailId": {}
+                                      "expr": {
+                                        "AuthCtx": {
+                                          "value": {
+                                            "EmailId": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -223,11 +258,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "agencyInfo",
-                                        "attribute": {
-                                          "name": "agencyEmail"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "agencyInfo",
+                                          "attribute": {
+                                            "name": "agencyEmail"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -236,24 +276,29 @@
                             },
                             "includeIf": {
                               "booleanExpr": {
-                                "Not": {
-                                  "e": {
-                                    "Equals": {
-                                      "left": {
-                                        "DataRetrieveCtx": {
-                                          "id": "agencyInfo",
-                                          "attribute": {
-                                            "name": "agencyEmail"
+                                "expr": {
+                                  "Not": {
+                                    "e": {
+                                      "Equals": {
+                                        "left": {
+                                          "DataRetrieveCtx": {
+                                            "id": "agencyInfo",
+                                            "attribute": {
+                                              "name": "agencyEmail"
+                                            }
                                           }
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": ""
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": ""
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             },
@@ -270,11 +315,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "agencyInfo",
-                                        "attribute": {
-                                          "name": "agencyEmail"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "agencyInfo",
+                                          "attribute": {
+                                            "name": "agencyEmail"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -346,55 +396,60 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "And": {
-                    "left": {
-                      "And": {
-                        "left": {
-                          "Equals": {
-                            "left": {
-                              "UserCtx": {
-                                "value": {
-                                  "AffinityGroup": {}
+                  "expr": {
+                    "And": {
+                      "left": {
+                        "And": {
+                          "left": {
+                            "Equals": {
+                              "left": {
+                                "UserCtx": {
+                                  "value": {
+                                    "AffinityGroup": {}
+                                  }
+                                }
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": "agent"
                                 }
                               }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": "agent"
-                              }
                             }
-                          }
-                        },
-                        "right": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "agentEmail"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "Different"
+                          },
+                          "right": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "agentEmail"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "Different"
+                                }
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Not": {
-                        "e": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "agentEmail"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "Known"
+                      },
+                      "right": {
+                        "Not": {
+                          "e": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "agentEmail"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "Known"
+                                }
                               }
                             }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -402,7 +457,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -432,7 +492,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -460,7 +525,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -493,7 +563,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -503,7 +578,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -561,52 +641,57 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Else": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "emailAddressAgent"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Else": {
-                                              "field1": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "Contains": {
-                                                      "multiValueField": {
-                                                        "formComponentId": "agentEmail"
-                                                      },
-                                                      "value": {
-                                                        "Constant": {
-                                                          "value": "Known"
+                                        "expr": {
+                                          "Else": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "emailAddressAgent"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Else": {
+                                                "field1": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "Contains": {
+                                                        "multiValueField": {
+                                                          "formComponentId": "agentEmail"
+                                                        },
+                                                        "value": {
+                                                          "Constant": {
+                                                            "value": "Known"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "DataRetrieveCtx": {
-                                                      "id": "agencyInfo",
-                                                      "attribute": {
-                                                        "name": "agencyEmail"
+                                                    },
+                                                    "field1": {
+                                                      "DataRetrieveCtx": {
+                                                        "id": "agencyInfo",
+                                                        "attribute": {
+                                                          "name": "agencyEmail"
+                                                        }
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": ""
                                                       }
                                                     }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": ""
-                                                    }
                                                   }
-                                                }
-                                              },
-                                              "field2": {
-                                                "AuthCtx": {
-                                                  "value": {
-                                                    "EmailId": {}
+                                                },
+                                                "field2": {
+                                                  "AuthCtx": {
+                                                    "value": {
+                                                      "EmailId": {}
+                                                    }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -690,50 +775,55 @@
       },
       "if": {
         "booleanExpr": {
-          "And": {
-            "left": {
-              "Equals": {
-                "left": {
-                  "UserCtx": {
-                    "value": {
-                      "AffinityGroup": {}
+          "expr": {
+            "And": {
+              "left": {
+                "Equals": {
+                  "left": {
+                    "UserCtx": {
+                      "value": {
+                        "AffinityGroup": {}
+                      }
+                    }
+                  },
+                  "right": {
+                    "Constant": {
+                      "value": "agent"
                     }
                   }
-                },
-                "right": {
-                  "Constant": {
-                    "value": "agent"
-                  }
                 }
-              }
-            },
-            "right": {
-              "Not": {
-                "e": {
-                  "Equals": {
-                    "left": {
-                      "UserCtx": {
-                        "value": {
-                          "Enrolment": {
-                            "serviceName": {
-                              "value": "HMRC-AS-AGENT"
-                            },
-                            "identifierName": {
-                              "value": "AgentReferenceNumber"
+              },
+              "right": {
+                "Not": {
+                  "e": {
+                    "Equals": {
+                      "left": {
+                        "UserCtx": {
+                          "value": {
+                            "Enrolment": {
+                              "serviceName": {
+                                "value": "HMRC-AS-AGENT"
+                              },
+                              "identifierName": {
+                                "value": "AgentReferenceNumber"
+                              }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
+                        }
                       }
                     }
                   }
                 }
               }
             }
+          },
+          "scope": {
+            "Normal": {}
           }
         }
       },
@@ -747,17 +837,22 @@
             }
           },
           "expr": {
-            "UserCtx": {
-              "value": {
-                "Enrolment": {
-                  "serviceName": {
-                    "value": "HMRC-AS-AGENT"
-                  },
-                  "identifierName": {
-                    "value": "AgentReferenceNumber"
+            "expr": {
+              "UserCtx": {
+                "value": {
+                  "Enrolment": {
+                    "serviceName": {
+                      "value": "HMRC-AS-AGENT"
+                    },
+                    "identifierName": {
+                      "value": "AgentReferenceNumber"
+                    }
                   }
                 }
               }
+            },
+            "scope": {
+              "Normal": {}
             }
           }
         }

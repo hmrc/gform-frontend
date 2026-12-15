@@ -20,15 +20,15 @@ import munit.ScalaCheckSuite
 import uk.gov.hmrc.gform.models.{ FormModelSupport, VariadicFormDataSupport }
 import uk.gov.hmrc.gform.Helpers.{ toSmartString, toSmartStringExpression }
 import uk.gov.hmrc.gform.graph.FormTemplateBuilder.mkFormComponent
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Choice, FormComponentId, InformationMessage, LastOption, OptionData, OptionDataValue, Radio, StandardInfo, Vertical }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Choice, ExprScope, FormComponentId, InformationMessage, LastOption, OptionData, OptionDataValue, Radio, StandardInfo, Vertical }
 
 class ExprUpdaterSpec extends ScalaCheckSuite with FormModelSupport with VariadicFormDataSupport {
 
   test("lastOption expands references to the current repeated item") {
     val choiceId = FormComponentId("approvalType")
-    val updated = new ExprUpdater(2, List(choiceId), Nil).expandExpr(LastOption(choiceId))
+    val updated = new ExprUpdater(2, List(choiceId), Nil, ExprScope.Normal).expandExpr(LastOption(choiceId))
     assertEquals(updated, LastOption(FormComponentId("2_approvalType")))
-    assertEquals(new ExprUpdater(2, Nil, Nil).expandExpr(LastOption(choiceId)), LastOption(choiceId))
+    assertEquals(new ExprUpdater(2, Nil, Nil, ExprScope.Normal).expandExpr(LastOption(choiceId)), LastOption(choiceId))
   }
 
   test("choice expansion updates the replacement info's lastOption reference") {
@@ -53,7 +53,7 @@ class ExprUpdaterSpec extends ScalaCheckSuite with FormModelSupport with Variadi
     val replacement = updated.`type`.asInstanceOf[Choice].whenOnlyOneChoiceRemains.get
     assertEquals(replacement.id, FormComponentId("2_lastInfo"))
     assertEquals(
-      replacement.`type`.asInstanceOf[InformationMessage].infoText.allInterpolations,
+      replacement.`type`.asInstanceOf[InformationMessage].infoText.allInterpolations.map(_.expr),
       List(LastOption(FormComponentId("2_approvalType")))
     )
   }

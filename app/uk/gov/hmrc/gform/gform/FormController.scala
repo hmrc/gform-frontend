@@ -162,29 +162,16 @@ class FormController(
                       .collect {
                         case IsMiniSummaryList(MiniSummaryList(rows, _, _)) =>
                           rows.collect {
-                            case MiniSummaryRow.ValueRow(
-                                  _,
-                                  MiniSummaryListValue.Reference(FormCtx(r)),
-                                  _,
-                                  _,
-                                  _
-                                ) =>
-                              List(r)
+                            case MiniSummaryRow.ValueRow(_, MiniSummaryListValue.Reference(r), _, _, _) => List(r)
                             case MiniSummaryRow.ATLRow(atlId, _, rs) =>
                               atlId ::
                                 rs collect {
-                                  case MiniSummaryRow.ValueRow(
-                                        _,
-                                        MiniSummaryListValue.Reference(FormCtx(r)),
-                                        _,
-                                        _,
-                                        _
-                                      ) =>
-                                    r
+                                  case MiniSummaryRow.ValueRow(_, MiniSummaryListValue.Reference(r), _, _, _) => r
                                 }
                           }
-                        case IsOverseasAddress(OverseasAddress(_, _, _, Some(FormCtx(r)), _, _)) => List(List(r))
-                        case IsAddress(Address(_, _, _, Some(FormCtx(r))))                       => List(List(r))
+                        case IsOverseasAddress(OverseasAddress(_, _, _, Some(ScopedExpr(FormCtx(r), _)), _, _)) =>
+                          List(List(r))
+                        case IsAddress(Address(_, _, _, Some(ScopedExpr(FormCtx(r), _)))) => List(List(r))
                       }
                       .flatten
                       .flatten

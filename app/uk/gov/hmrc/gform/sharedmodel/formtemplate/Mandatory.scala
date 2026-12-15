@@ -20,14 +20,14 @@ import julienrf.json.derived
 import play.api.libs.json.OFormat
 import uk.gov.hmrc.gform.recalculation.FreeCalculator
 
-final case class Mandatory(booleanExpr: BooleanExpr) extends AnyVal {
+final case class Mandatory(booleanExpr: ScopedBooleanExpr) extends AnyVal {
   def eval(freeCalculator: FreeCalculator): Boolean =
     freeCalculator.evalBooleanExpr(booleanExpr)
 }
 
 object Mandatory {
-  val True: Mandatory = Mandatory(IsTrue)
-  val False: Mandatory = Mandatory(IsFalse)
+  val True: Mandatory = Mandatory(ScopedBooleanExpr.normal(IsTrue))
+  val False: Mandatory = Mandatory(ScopedBooleanExpr.normal(IsFalse))
 
   implicit val format: OFormat[Mandatory] = derived.oformat()
 }

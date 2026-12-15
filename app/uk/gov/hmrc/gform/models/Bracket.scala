@@ -33,7 +33,7 @@ sealed trait Bracket extends Product with Serializable {
 
   private def booleanExprs(): List[BooleanExpr] =
     toPageModel.toList.flatMap(_.booleanExprs()) ++
-      fold(_ => Option.empty[BooleanExpr])(_ => Option.empty)(_.includeIf.map(_.booleanExpr))
+      fold(_ => Option.empty[BooleanExpr])(_ => Option.empty)(_.includeIf.map(_.booleanExpr.expr))
 
   def hasSectionNumber(sectionNumber: SectionNumber): Boolean
 

@@ -85,7 +85,7 @@
     @Html(
       maybeSpecimenNote.fold(
         maybeIncludeIf.fold(""){ includeIf =>
-          "Only visible if: " + ExprPrettyPrint.prettyPrintBooleanExpr(includeIf.booleanExpr)
+          "Only visible if: " + ExprPrettyPrint.prettyPrintBooleanExpr(includeIf.booleanExpr.expr)
         }
       )(note => note)
     )

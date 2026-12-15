@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,86 +93,95 @@
                       },
                       "interpolations": [
                         {
-                          "Typed": {
-                            "expr": {
-                              "Multiply": {
-                                "field1": {
-                                  "FormCtx": {
-                                    "formComponentId": "weightOfFinishedPPT"
-                                  }
-                                },
-                                "field2": {
-                                  "Divide": {
-                                    "field1": {
-                                      "Typed": {
-                                        "expr": {
-                                          "IfElse": {
-                                            "cond": {
-                                              "GreaterThan": {
-                                                "left": {
-                                                  "IfElse": {
-                                                    "cond": {
-                                                      "Contains": {
-                                                        "multiValueField": {
-                                                          "formComponentId": "taxYear"
-                                                        },
-                                                        "value": {
-                                                          "Constant": {
-                                                            "value": "0"
+                          "expr": {
+                            "Typed": {
+                              "expr": {
+                                "Multiply": {
+                                  "field1": {
+                                    "FormCtx": {
+                                      "formComponentId": "weightOfFinishedPPT"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Divide": {
+                                      "field1": {
+                                        "Typed": {
+                                          "expr": {
+                                            "IfElse": {
+                                              "cond": {
+                                                "GreaterThan": {
+                                                  "left": {
+                                                    "IfElse": {
+                                                      "cond": {
+                                                        "Contains": {
+                                                          "multiValueField": {
+                                                            "formComponentId": "taxYear"
+                                                          },
+                                                          "value": {
+                                                            "Constant": {
+                                                              "value": "0"
+                                                            }
                                                           }
                                                         }
-                                                      }
-                                                    },
-                                                    "field1": {
-                                                      "Constant": {
-                                                        "value": "2023"
-                                                      }
-                                                    },
-                                                    "field2": {
-                                                      "Constant": {
-                                                        "value": "2022"
+                                                      },
+                                                      "field1": {
+                                                        "Constant": {
+                                                          "value": "2023"
+                                                        }
+                                                      },
+                                                      "field2": {
+                                                        "Constant": {
+                                                          "value": "2022"
+                                                        }
                                                       }
                                                     }
-                                                  }
-                                                },
-                                                "right": {
-                                                  "Constant": {
-                                                    "value": "2022"
+                                                  },
+                                                  "right": {
+                                                    "Constant": {
+                                                      "value": "2022"
+                                                    }
                                                   }
                                                 }
-                                              }
-                                            },
-                                            "field1": {
-                                              "Constant": {
-                                                "value": "210.82"
-                                              }
-                                            },
-                                            "field2": {
-                                              "Constant": {
-                                                "value": "200"
+                                              },
+                                              "field1": {
+                                                "Constant": {
+                                                  "value": "210.82"
+                                                }
+                                              },
+                                              "field2": {
+                                                "Constant": {
+                                                  "value": "200"
+                                                }
                                               }
                                             }
-                                          }
-                                        },
-                                        "tpe": {
-                                          "Sterling": {
-                                            "roundingMode": "Down"
+                                          },
+                                          "tpe": {
+                                            "Sterling": {
+                                              "roundingMode": "Down"
+                                            }
                                           }
                                         }
-                                      }
-                                    },
-                                    "field2": {
-                                      "Constant": {
-                                        "value": "1000"
+                                      },
+                                      "field2": {
+                                        "Constant": {
+                                          "value": "1000"
+                                        }
                                       }
                                     }
                                   }
                                 }
+                              },
+                              "tpe": {
+                                "Sterling": {
+                                  "roundingMode": "Down"
+                                }
                               }
-                            },
-                            "tpe": {
-                              "Sterling": {
-                                "roundingMode": "Down"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -215,7 +234,16 @@
                     "isPageHeading": false,
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "errorMessage": {
@@ -312,7 +340,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -345,7 +382,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         },
                         "suffix": {
                           "SmartStringBase": {
@@ -366,7 +412,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -399,59 +454,68 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Typed": {
-                            "expr": {
-                              "IfElse": {
-                                "cond": {
-                                  "GreaterThan": {
-                                    "left": {
-                                      "IfElse": {
-                                        "cond": {
-                                          "Contains": {
-                                            "multiValueField": {
-                                              "formComponentId": "taxYear"
-                                            },
-                                            "value": {
-                                              "Constant": {
-                                                "value": "0"
+                          "expr": {
+                            "Typed": {
+                              "expr": {
+                                "IfElse": {
+                                  "cond": {
+                                    "GreaterThan": {
+                                      "left": {
+                                        "IfElse": {
+                                          "cond": {
+                                            "Contains": {
+                                              "multiValueField": {
+                                                "formComponentId": "taxYear"
+                                              },
+                                              "value": {
+                                                "Constant": {
+                                                  "value": "0"
+                                                }
                                               }
                                             }
-                                          }
-                                        },
-                                        "field1": {
-                                          "Constant": {
-                                            "value": "2023"
-                                          }
-                                        },
-                                        "field2": {
-                                          "Constant": {
-                                            "value": "2022"
+                                          },
+                                          "field1": {
+                                            "Constant": {
+                                              "value": "2023"
+                                            }
+                                          },
+                                          "field2": {
+                                            "Constant": {
+                                              "value": "2022"
+                                            }
                                           }
                                         }
-                                      }
-                                    },
-                                    "right": {
-                                      "Constant": {
-                                        "value": "2022"
+                                      },
+                                      "right": {
+                                        "Constant": {
+                                          "value": "2022"
+                                        }
                                       }
                                     }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "210.82"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "200"
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "210.82"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "200"
+                                    }
                                   }
                                 }
+                              },
+                              "tpe": {
+                                "Sterling": {
+                                  "roundingMode": "Down"
+                                }
                               }
-                            },
-                            "tpe": {
-                              "Sterling": {
-                                "roundingMode": "Down"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -477,7 +541,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -594,7 +667,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -627,7 +705,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -637,7 +720,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -695,39 +783,44 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Multiply": {
-                                                  "field1": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "weightOfFinishedPPT"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Divide": {
-                                                      "field1": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "pptRateAtl"
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "Constant": {
-                                                          "value": "1000"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Multiply": {
+                                                    "field1": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "weightOfFinishedPPT"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Divide": {
+                                                        "field1": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "pptRateAtl"
+                                                          }
+                                                        },
+                                                        "field2": {
+                                                          "Constant": {
+                                                            "value": "1000"
+                                                          }
                                                         }
                                                       }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -748,92 +841,97 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Typed": {
-                                              "expr": {
-                                                "Multiply": {
-                                                  "field1": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "weightOfFinishedPPT"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Divide": {
-                                                      "field1": {
-                                                        "Typed": {
-                                                          "expr": {
-                                                            "IfElse": {
-                                                              "cond": {
-                                                                "GreaterThan": {
-                                                                  "left": {
-                                                                    "IfElse": {
-                                                                      "cond": {
-                                                                        "Contains": {
-                                                                          "multiValueField": {
-                                                                            "formComponentId": "taxYear"
-                                                                          },
-                                                                          "value": {
-                                                                            "Constant": {
-                                                                              "value": "0"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Typed": {
+                                                "expr": {
+                                                  "Multiply": {
+                                                    "field1": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "weightOfFinishedPPT"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Divide": {
+                                                        "field1": {
+                                                          "Typed": {
+                                                            "expr": {
+                                                              "IfElse": {
+                                                                "cond": {
+                                                                  "GreaterThan": {
+                                                                    "left": {
+                                                                      "IfElse": {
+                                                                        "cond": {
+                                                                          "Contains": {
+                                                                            "multiValueField": {
+                                                                              "formComponentId": "taxYear"
+                                                                            },
+                                                                            "value": {
+                                                                              "Constant": {
+                                                                                "value": "0"
+                                                                              }
                                                                             }
                                                                           }
-                                                                        }
-                                                                      },
-                                                                      "field1": {
-                                                                        "Constant": {
-                                                                          "value": "2023"
-                                                                        }
-                                                                      },
-                                                                      "field2": {
-                                                                        "Constant": {
-                                                                          "value": "2022"
+                                                                        },
+                                                                        "field1": {
+                                                                          "Constant": {
+                                                                            "value": "2023"
+                                                                          }
+                                                                        },
+                                                                        "field2": {
+                                                                          "Constant": {
+                                                                            "value": "2022"
+                                                                          }
                                                                         }
                                                                       }
-                                                                    }
-                                                                  },
-                                                                  "right": {
-                                                                    "Constant": {
-                                                                      "value": "2022"
+                                                                    },
+                                                                    "right": {
+                                                                      "Constant": {
+                                                                        "value": "2022"
+                                                                      }
                                                                     }
                                                                   }
-                                                                }
-                                                              },
-                                                              "field1": {
-                                                                "Constant": {
-                                                                  "value": "210.82"
-                                                                }
-                                                              },
-                                                              "field2": {
-                                                                "Constant": {
-                                                                  "value": "200"
+                                                                },
+                                                                "field1": {
+                                                                  "Constant": {
+                                                                    "value": "210.82"
+                                                                  }
+                                                                },
+                                                                "field2": {
+                                                                  "Constant": {
+                                                                    "value": "200"
+                                                                  }
                                                                 }
                                                               }
-                                                            }
-                                                          },
-                                                          "tpe": {
-                                                            "Sterling": {
-                                                              "roundingMode": "Down"
+                                                            },
+                                                            "tpe": {
+                                                              "Sterling": {
+                                                                "roundingMode": "Down"
+                                                              }
                                                             }
                                                           }
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "Constant": {
-                                                          "value": "1000"
+                                                        },
+                                                        "field2": {
+                                                          "Constant": {
+                                                            "value": "1000"
+                                                          }
                                                         }
                                                       }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "tpe": {
-                                                "Sterling": {
-                                                  "roundingMode": "Down"
+                                                },
+                                                "tpe": {
+                                                  "Sterling": {
+                                                    "roundingMode": "Down"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

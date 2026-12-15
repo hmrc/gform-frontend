@@ -18,7 +18,7 @@ package uk.gov.hmrc.gform.gform
 
 import uk.gov.hmrc.gform.sharedmodel.formtemplate._
 
-object ConcatFormatSubstituter {
+class ConcatFormatSubstituter(scope: ExprScope) {
 
   import Substituter._
 
@@ -73,7 +73,7 @@ object ConcatFormatSubstituter {
         case e: NumberedListChoicesSelected => e
         case e: BulletedListChoicesSelected => e
         case StringOps(field1, stringFnc)   => StringOps(substitute(substitutions, field1), stringFnc)
-        case e: Concat                      => Constant(substitutions.formatConcat(e))
+        case e: Concat                      => Constant(substitutions.formatConcat(e, scope))
         case CountryOfItmpAddress           => CountryOfItmpAddress
         case e: ChoicesRevealedField        => e
         case e: ChoicesSelected             => e
@@ -145,6 +145,6 @@ object ConcatFormatSubstituter {
     }
 }
 
-case class ConcatFormatSubstitutions(concatFormatFunction: Concat => String) {
-  def formatConcat(conc: Concat): String = concatFormatFunction(conc)
+case class ConcatFormatSubstitutions(concatFormatFunction: Concat => ExprScope => String) {
+  def formatConcat(conc: Concat, scope: ExprScope): String = concatFormatFunction(conc)(scope)
 }

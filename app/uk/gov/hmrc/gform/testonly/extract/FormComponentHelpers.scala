@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.gform.testonly.extract
 
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, ChildBenefitNumber, CompanyRegistrationNumber, CountryCode, CtUTR, Date, EORI, Email, FormComponent, IsAddress, IsDate, IsOverseasAddress, IsTaxPeriodDate, IsText, IsTextArea, NINO, NonUkCountryCode, Number, OverseasAddress, PayeReference, PositiveNumber, ReferenceNumber, SaUTR, ShortText, Sterling, TelephoneNumber, Text, TextArea, TextWithRestrictions, TimeFormat, UkBankAccountNumber, UkEORI, UkSortCodeFormat, UkVrn, Value, WholeSterling, YearFormat }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, ChildBenefitNumber, CompanyRegistrationNumber, CountryCode, CtUTR, Date, EORI, Email, FormComponent, IsAddress, IsDate, IsOverseasAddress, IsTaxPeriodDate, IsText, IsTextArea, NINO, NonUkCountryCode, Number, OverseasAddress, PayeReference, PositiveNumber, ReferenceNumber, SaUTR, ScopedExpr, ShortText, Sterling, TelephoneNumber, Text, TextArea, TextWithRestrictions, TimeFormat, UkBankAccountNumber, UkEORI, UkSortCodeFormat, UkVrn, Value, WholeSterling, YearFormat }
 
 object FormComponentHelpers {
   def showFormatExample(formComponent: FormComponent): String =
@@ -68,13 +68,13 @@ object FormComponentHelpers {
 
   def getValue(formComponent: FormComponent): Option[String] =
     formComponent match {
-      case IsText(Text(_, Value, _, _, _, _, _, _, _))                   => None
-      case IsText(Text(_, expr, _, _, _, _, _, _, _))                    => Some(expr.prettyPrint)
-      case IsTextArea(TextArea(_, Value, _, _, _, _))                    => None
-      case IsTextArea(TextArea(_, expr, _, _, _, _))                     => Some(expr.prettyPrint)
+      case IsText(Text(_, ScopedExpr(Value, _), _, _, _, _, _, _, _))    => None
+      case IsText(Text(_, expr, _, _, _, _, _, _, _))                    => Some(expr.expr.prettyPrint)
+      case IsTextArea(TextArea(_, ScopedExpr(Value, _), _, _, _, _))     => None
+      case IsTextArea(TextArea(_, expr, _, _, _, _))                     => Some(expr.expr.prettyPrint)
       case IsDate(Date(_, _, Some(dateExpr)))                            => Some(dateExpr.toString)
-      case IsAddress(Address(_, _, _, Some(expr)))                       => Some(expr.prettyPrint)
-      case IsOverseasAddress(OverseasAddress(_, _, _, Some(expr), _, _)) => Some(expr.prettyPrint)
+      case IsAddress(Address(_, _, _, Some(expr)))                       => Some(expr.expr.prettyPrint)
+      case IsOverseasAddress(OverseasAddress(_, _, _, Some(expr), _, _)) => Some(expr.expr.prettyPrint)
       case _                                                             => None
     }
 

@@ -19,7 +19,7 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 import julienrf.json.derived
 import play.api.libs.json.OFormat
 
-final case class CustomSubmissionRef(expr: Expr) extends AnyVal
+final case class CustomSubmissionRef(expr: ScopedExpr) extends AnyVal
 
 object CustomSubmissionRef {
 

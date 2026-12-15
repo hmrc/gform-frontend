@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -217,8 +232,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "employer"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "employer"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherEmployer"
+                              }
+                            }
                           }
                         }
                       ]
@@ -243,7 +267,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherEmployer"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -276,7 +309,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherEmployer"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -299,7 +341,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherEmployer"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -421,13 +472,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "ChoicesAvailable": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "ChoicesAvailable": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -456,8 +525,17 @@
                       },
                       "interpolations": [
                         {
-                          "ChoicesAvailable": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "ChoicesAvailable": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -468,7 +546,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -501,8 +588,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "employer"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "employer"
+                                          }
+                                        },
+                                        "scope": {
+                                          "InAddToList": {
+                                            "id": {
+                                              "formComponentId": "addAnother"
+                                            }
+                                          }
                                         }
                                       }
                                     ]
@@ -511,17 +607,26 @@
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "Not": {
-                                    "e": {
-                                      "Contains": {
-                                        "multiValueField": {
-                                          "formComponentId": "visibilityOptions"
-                                        },
-                                        "value": {
-                                          "Constant": {
-                                            "value": "hideAtlBased"
+                                  "expr": {
+                                    "Not": {
+                                      "e": {
+                                        "Contains": {
+                                          "multiValueField": {
+                                            "formComponentId": "visibilityOptions"
+                                          },
+                                          "value": {
+                                            "Constant": {
+                                              "value": "hideAtlBased"
+                                            }
                                           }
                                         }
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -553,17 +658,26 @@
                               },
                               "includeIf": {
                                 "booleanExpr": {
-                                  "Not": {
-                                    "e": {
-                                      "Contains": {
-                                        "multiValueField": {
-                                          "formComponentId": "visibilityOptions"
-                                        },
-                                        "value": {
-                                          "Constant": {
-                                            "value": "hideOther"
+                                  "expr": {
+                                    "Not": {
+                                      "e": {
+                                        "Contains": {
+                                          "multiValueField": {
+                                            "formComponentId": "visibilityOptions"
+                                          },
+                                          "value": {
+                                            "Constant": {
+                                              "value": "hideOther"
+                                            }
                                           }
                                         }
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -623,7 +737,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -655,9 +778,18 @@
                               },
                               "interpolations": [
                                 {
-                                  "ChoicesAvailable": {
-                                    "formComponentId": "typeOfIncome",
-                                    "insideAtl": true
+                                  "expr": {
+                                    "ChoicesAvailable": {
+                                      "formComponentId": "typeOfIncome",
+                                      "insideAtl": true
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -684,15 +816,24 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "LessThan": {
-                      "left": {
-                        "ChoicesAvailable": {
-                          "formComponentId": "typeOfIncome"
+                    "expr": {
+                      "LessThan": {
+                        "left": {
+                          "ChoicesAvailable": {
+                            "formComponentId": "typeOfIncome"
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "2"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "2"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -702,7 +843,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -791,7 +941,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -823,9 +982,18 @@
                               },
                               "interpolations": [
                                 {
-                                  "ChoicesAvailable": {
-                                    "formComponentId": "typeOfIncome",
-                                    "insideAtl": true
+                                  "expr": {
+                                    "ChoicesAvailable": {
+                                      "formComponentId": "typeOfIncome",
+                                      "insideAtl": true
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -853,7 +1021,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.gform.processor
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import org.mockito.MockitoSugar.mock
 import org.scalatest.prop.TableDrivenPropertyChecks
 import org.scalatest.prop.Tables.Table
@@ -105,7 +106,7 @@ class FormProcessorSpec extends Spec with FormModelSupport with VariadicFormData
         fields = List(
           FormComponent(
             FormComponentId(s"comp$i"),
-            Text(ShortText.default, Value),
+            Text(ShortText.default, ScopedExpr.normal(Value)),
             ls,
             false,
             None,

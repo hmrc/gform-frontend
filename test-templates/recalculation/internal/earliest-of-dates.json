@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -166,7 +186,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -196,61 +221,81 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "dateA"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "dateA"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "FormCtx": {
-                                  "formComponentId": "dateB"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "dateB"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "DateCtx": {
-                                  "value": {
-                                    "EarliestOf": {
-                                      "exprs": [
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "dateA"
+                                "expr": {
+                                  "DateCtx": {
+                                    "value": {
+                                      "EarliestOf": {
+                                        "exprs": [
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "dateA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "dateB"
+                                              }
                                             }
                                           }
-                                        },
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "dateB"
-                                            }
-                                          }
-                                        }
-                                      ]
+                                        ]
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "DateCtx": {
-                                  "value": {
-                                    "LatestOf": {
-                                      "exprs": [
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "dateA"
+                                "expr": {
+                                  "DateCtx": {
+                                    "value": {
+                                      "LatestOf": {
+                                        "exprs": [
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "dateA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "dateB"
+                                              }
                                             }
                                           }
-                                        },
-                                        {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "dateB"
-                                            }
-                                          }
-                                        }
-                                      ]
+                                        ]
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

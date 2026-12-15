@@ -29,6 +29,7 @@ import uk.gov.hmrc.gform.models.mappings.{ IRCT, IRSA, NINO, VATReg }
 import uk.gov.hmrc.gform.models.optics.FormModelVisibilityOptics
 import uk.gov.hmrc.gform.objectStore.File
 import uk.gov.hmrc.gform.recalculation.DateResultFlag
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormCtx, ScopedExpr }
 import uk.gov.hmrc.gform.sharedmodel.{ DataRetrieve, DataRetrieveId, RetrieveDataType }
 import uk.gov.hmrc.gform.sharedmodel.LangADT.langADTToString
 import uk.gov.hmrc.gform.recalculation.EvaluationStatus
@@ -36,7 +37,7 @@ import uk.gov.hmrc.gform.sharedmodel.form.{ Form, FormData, ThirdPartyData }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.AuthInfo.ItmpDateOfBirth
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.DataRetrieveCtx
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.DmsDestinationResponse
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ AuthCtx, Expr, FormComponent, FormComponentId, FormTemplate, IncludeIf, InformationMessage, IsAddress, IsInformationMessage, IsMiniSummaryList, IsOverseasAddress, MiniSummaryList, MiniSummaryListValue, MiniSummaryRow }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ AuthCtx, FormComponent, FormComponentId, FormTemplate, IncludeIf, InformationMessage, IsAddress, IsInformationMessage, IsMiniSummaryList, IsOverseasAddress, MiniSummaryList, MiniSummaryListValue, MiniSummaryRow }
 import uk.gov.hmrc.gform.sharedmodel.{ AffinityGroupUtil, LangADT, SmartString, SubmissionRef, VariadicValue }
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.audit.http.connector.AuditConnector
@@ -186,7 +187,7 @@ trait AuditService {
       infoComponents: List[(String, InformationMessage)]
     ): Map[String, SummaryAuditItem] = {
 
-      def processExpressionResult(evaluationStatus: EvaluationStatus, expr: Expr): SummaryAuditItem = {
+      def processExpressionResult(evaluationStatus: EvaluationStatus, expr: ScopedExpr): SummaryAuditItem = {
 
         def extractItmpData[T](extractor: ItmpRetrievals => Option[T]): Option[T] =
           thirdPartyData.itmpRetrievals.flatMap(extractor)
@@ -230,7 +231,7 @@ trait AuditService {
             SummaryAuditItem.fromText(value.toString())
 
           case EvaluationStatus.StringResult(value) =>
-            expr match {
+            expr.expr match {
               case AuthCtx(authInfo) if authInfo == ItmpDateOfBirth =>
                 extractItmpData(_.itmpDateOfBirth) match {
                   case Some(dateOfBirth) => SummaryAuditItem.fromDate(dateOfBirth)
@@ -262,7 +263,7 @@ trait AuditService {
             val processedResults = results.map(processExpressionResult(_, expr))
             SummaryAuditItem.combineAll(processedResults)
           case EvaluationStatus.AddressResult(_) =>
-            expr match {
+            expr.expr match {
               case AuthCtx(_) =>
                 extractItmpData(_.itmpAddress) match {
                   case Some(address) =>
@@ -300,7 +301,8 @@ trait AuditService {
           case MiniSummaryListValue.AnyExpr(expr) =>
             val result = formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr)
             processExpressionResult(result.evaluationStatus, expr)
-          case MiniSummaryListValue.Reference(expr) =>
+          case MiniSummaryListValue.Reference(formComponentId) =>
+            val expr = FormCtx(formComponentId).addNormalScope()
             val result = formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr)
             processExpressionResult(result.evaluationStatus, expr)
         }

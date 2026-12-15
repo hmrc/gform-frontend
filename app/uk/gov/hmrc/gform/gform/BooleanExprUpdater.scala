@@ -19,22 +19,29 @@ package uk.gov.hmrc.gform.gform
 import uk.gov.hmrc.gform.sharedmodel.DataRetrieveId
 import uk.gov.hmrc.gform.sharedmodel.formtemplate._
 
-class BooleanExprUpdater(index: Int, baseIds: List[FormComponentId], baseDataRetrieveIds: List[DataRetrieveId]) {
+class BooleanExprUpdater(
+  index: Int,
+  baseIds: List[FormComponentId],
+  baseDataRetrieveIds: List[DataRetrieveId],
+  scope: ExprScope
+) {
 
-  private def expandExpr(expr: Expr): Expr = ExprUpdater(expr, index, baseIds, baseDataRetrieveIds)
+  private def expandExpr(expr: Expr): Expr =
+    ExprUpdater(ScopedExpr(expr, scope), index, baseIds, baseDataRetrieveIds).expr
   private def expandFormCtx(formCtx: FormCtx): FormCtx =
-    ExprUpdater.formCtx(formCtx, index, baseIds, baseDataRetrieveIds)
+    ExprUpdater.formCtx(formCtx, index, baseIds, baseDataRetrieveIds, scope)
   private def expandDateExpr(dateExpr: DateExpr): DateExpr = dateExpr match {
-    case de @ DateValueExpr(value: DateExprValue)               => de
-    case DateFormCtxVar(formCtx: FormCtx)                       => DateFormCtxVar(expandFormCtx(formCtx))
-    case DateExprWithOffset(dExpr: DateExpr, offset: OffsetYMD) => DateExprWithOffset(expandDateExpr(dExpr), offset)
-    case HmrcTaxPeriodCtx(formCtx: FormCtx, _)                  => DateFormCtxVar(expandFormCtx(formCtx))
-    case DataRetrieveDateCtx(id, attribute)                     => DataRetrieveDateCtx(id.withIndex(index), attribute)
-    case DateIfElse(cond, field1, field2)                       => DateIfElse(apply(cond), expandDateExpr(field1), expandDateExpr(field2))
-    case DateOrElse(field1, field2)                             => DateOrElse(expandDateExpr(field1), expandDateExpr(field2))
-    case DateConstructExpr(dm, year)                            => DateConstructExpr(dm, expandExpr(year))
-    case EarliestOf(exprs)                                      => EarliestOf(exprs.map(expandDateExpr))
-    case LatestOf(exprs)                                        => LatestOf(exprs.map(expandDateExpr))
+    case de @ DateValueExpr(value: DateExprValue) => de
+    case DateFormCtxVar(formCtx: FormCtx)         => DateFormCtxVar(expandFormCtx(formCtx))
+    case DateExprWithOffset(dExpr: DateExpr, offset: OffsetYMD) =>
+      DateExprWithOffset(expandDateExpr(dExpr), offset)
+    case HmrcTaxPeriodCtx(formCtx: FormCtx, _) => DateFormCtxVar(expandFormCtx(formCtx))
+    case DataRetrieveDateCtx(id, attribute)    => DataRetrieveDateCtx(id.withIndex(index), attribute)
+    case DateIfElse(cond, field1, field2)      => DateIfElse(apply(cond), expandDateExpr(field1), expandDateExpr(field2))
+    case DateOrElse(field1, field2)            => DateOrElse(expandDateExpr(field1), expandDateExpr(field2))
+    case DateConstructExpr(dm, year)           => DateConstructExpr(dm, expandExpr(year))
+    case EarliestOf(exprs)                     => EarliestOf(exprs.map(expandDateExpr))
+    case LatestOf(exprs)                       => LatestOf(exprs.map(expandDateExpr))
   }
   def apply(booleanExpr: BooleanExpr): BooleanExpr = booleanExpr match {
     case Equals(left, right)              => Equals(expandExpr(left), expandExpr(right))
@@ -59,10 +66,10 @@ class BooleanExprUpdater(index: Int, baseIds: List[FormComponentId], baseDataRet
 
 object BooleanExprUpdater {
   def apply(
-    booleanExpr: BooleanExpr,
+    booleanExpr: ScopedBooleanExpr,
     index: Int,
     baseIds: List[FormComponentId],
     baseDataRetrieveIds: List[DataRetrieveId]
-  ): BooleanExpr =
-    new BooleanExprUpdater(index, baseIds, baseDataRetrieveIds)(booleanExpr)
+  ): ScopedBooleanExpr =
+    booleanExpr.map(be => new BooleanExprUpdater(index, baseIds, baseDataRetrieveIds, booleanExpr.scope)(be))
 }

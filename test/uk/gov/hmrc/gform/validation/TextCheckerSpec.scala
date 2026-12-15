@@ -73,7 +73,7 @@ class TextCheckerSpec
 
   private val numberWithPlus = FormatExprGen.telephoneNumberGen(FormatExprGen.International)
   private val numberWithoutPlus = FormatExprGen.telephoneNumberGen(FormatExprGen.UK)
-  private val telephoneConstraint = Text(TelephoneNumber, Value)
+  private val telephoneConstraint = Text(TelephoneNumber, ScopedExpr.normal(Value))
   private val testFormComponent = FormComponent(
     FormComponentId("testFormComponent"),
     telephoneConstraint,
@@ -157,7 +157,7 @@ class TextCheckerSpec
 
   private val shortTextComponent = FormComponent(
     FormComponentId("testFormComponent"),
-    Text(ShortText(3, 5), Value),
+    Text(ShortText(3, 5), ScopedExpr.normal(Value)),
     toSmartString("formComponentLabel"),
     false,
     None,
@@ -217,7 +217,7 @@ class TextCheckerSpec
 
   private val textComponent = FormComponent(
     FormComponentId("testFormComponent"),
-    TextArea(ShortText.default, Value, dataThreshold = None),
+    TextArea(ShortText.default, ScopedExpr.normal(Value), dataThreshold = None),
     toSmartString("formComponentLabel"),
     false,
     None,
@@ -256,7 +256,7 @@ class TextCheckerSpec
 
   "validateText" should "validate when FormComponent constraint is WholeSterling(true)" in {
     val constraint = WholeSterling(true, RoundingMode.defaultRoundingMode)
-    val fc = textComponent.copy(`type` = Text(constraint, Value))
+    val fc = textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
     val table = TableDrivenPropertyChecks.Table(
       ("input", "expected"),
       ("1", ().asRight.asRight),
@@ -276,7 +276,7 @@ class TextCheckerSpec
 
     TableDrivenPropertyChecks.forAll(table) { (inputData, expected) =>
       val formModelOptics = mkFormModelOptics(
-        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
         mkData(textComponent.id.value -> inputData)
       )
       val result = TextChecker.validateText(fc, constraint, formTemplate, envelopeId)(
@@ -289,7 +289,7 @@ class TextCheckerSpec
 
   it should "validate when FormComponent constraint is UkVrn" in {
     val constraint = UkVrn
-    val fc = textComponent.copy(`type` = Text(constraint, Value))
+    val fc = textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
     val table = TableDrivenPropertyChecks.Table(
       ("input", "expected"),
       ("107 5563 20", ().asRight.asRight),
@@ -341,7 +341,7 @@ class TextCheckerSpec
 
     TableDrivenPropertyChecks.forAll(table) { (inputData, expected) =>
       val formModelOptics = mkFormModelOptics(
-        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
         mkData(textComponent.id.value -> inputData)
       )
       val result = TextChecker.validateText(fc, constraint, formTemplate, envelopeId)(
@@ -354,7 +354,7 @@ class TextCheckerSpec
 
   it should "validate when FormComponent constraint is YearFormat" in {
     val constraint = YearFormat
-    val fc = textComponent.copy(`type` = Text(constraint, Value))
+    val fc = textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
     val table = TableDrivenPropertyChecks.Table(
       ("input", "expected"),
       ("1900", ().asRight.asRight),
@@ -376,7 +376,7 @@ class TextCheckerSpec
 
     TableDrivenPropertyChecks.forAll(table) { (inputData, expected) =>
       val formModelOptics = mkFormModelOptics(
-        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
         mkData(textComponent.id.value -> inputData)
       )
       val result = TextChecker.validateText(fc, constraint, formTemplate, envelopeId)(
@@ -389,7 +389,7 @@ class TextCheckerSpec
 
   it should "validate when FormComponent constraint is TimeFormat" in {
     val constraint = TimeFormat
-    val fc = textComponent.copy(`type` = Text(constraint, Value))
+    val fc = textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
     val table = TableDrivenPropertyChecks.Table(
       ("input", "expected"),
       ("00", ().asRight.asRight),
@@ -467,7 +467,7 @@ class TextCheckerSpec
 
     TableDrivenPropertyChecks.forAll(table) { (inputData, expected) =>
       val formModelOptics = mkFormModelOptics(
-        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
         mkData(textComponent.id.value -> inputData)
       )
       val result = TextChecker.validateText(fc, constraint, formTemplate, envelopeId)(
@@ -480,7 +480,7 @@ class TextCheckerSpec
 
   it should "validate when FormComponent constraint is TimeFormat (Welsh)" in {
     val constraint = TimeFormat
-    val fc = textComponent.copy(`type` = Text(constraint, Value))
+    val fc = textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
     val table = TableDrivenPropertyChecks.Table(
       ("input", "expected"),
       ("00", ().asRight.asRight),
@@ -566,7 +566,7 @@ class TextCheckerSpec
 
     TableDrivenPropertyChecks.forAll(table) { (inputData, expected) =>
       val formModelOptics = mkFormModelOptics(
-        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
         mkData(textComponent.id.value -> inputData)
       )
       val result = TextChecker.validateText(fc, constraint, formTemplate, envelopeId)(
@@ -618,12 +618,12 @@ class TextCheckerSpec
 
     TableDrivenPropertyChecks.forAll(table) { (inputData, expected, label, shortName, errorShortName) =>
       val fc = textComponent
-        .copy(`type` = Text(constraint, Value))
+        .copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
         .copy(errorShortName = errorShortName)
         .copy(shortName = shortName)
         .copy(label = label)
       val formModelOptics = mkFormModelOptics(
-        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+        mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
         mkData(textComponent.id.value -> inputData)
       )
 
@@ -645,12 +645,12 @@ class TextCheckerSpec
 
   it should "validate when FormComponent constraint is lookup(port)" in new WithLookupDataPort {
     val fc = textComponent
-      .copy(`type` = Text(constraint, Value))
+      .copy(`type` = Text(constraint, ScopedExpr.normal(Value)))
       .copy(errorShortName = None)
       .copy(shortName = None)
       .copy(label = toSmartString("Port"))
     val formModelOptics = mkFormModelOptics(
-      mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, Value)))),
+      mkFormTemplate(mkSection(textComponent.copy(`type` = Text(constraint, ScopedExpr.normal(Value))))),
       mkData(textComponent.id.value -> "Not a port")
     )
     val result = TextChecker.validateText(fc, constraint, formTemplate, envelopeId)(

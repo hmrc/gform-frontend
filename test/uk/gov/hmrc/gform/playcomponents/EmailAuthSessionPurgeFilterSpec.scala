@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.playcomponents
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import cats.data.NonEmptyList
 import org.apache.pekko.stream.Materializer
 import org.mockito.MockitoSugar.mock
@@ -123,7 +124,7 @@ class EmailAuthSessionPurgeFilterSpec extends Spec {
                   id = FormComponentId("textField1"),
                   `type` = uk.gov.hmrc.gform.sharedmodel.formtemplate.Text(
                     constraint = TextConstraint.default,
-                    value = uk.gov.hmrc.gform.sharedmodel.formtemplate.Value
+                    value = ScopedExpr.normal(uk.gov.hmrc.gform.sharedmodel.formtemplate.Value)
                   ),
                   label = toSmartString("Text field 1"),
                   isPageHeading = false,
@@ -162,7 +163,7 @@ class EmailAuthSessionPurgeFilterSpec extends Spec {
           id = DestinationId("HMRCDMS"),
           routing = SdesDestination.Dms,
           dmsFormId = "HMRCDMS",
-          customerId = AuthCtx(AuthInfo.GG),
+          customerId = ScopedExpr.normal(AuthCtx(AuthInfo.GG)),
           businessArea = "BusinessArea",
           classificationType = "ClassificationType",
           includeIf = HandlebarValue("true"),

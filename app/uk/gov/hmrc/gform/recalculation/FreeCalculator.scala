@@ -75,7 +75,7 @@ final class FreeCalculator(
 
   def recalculateDependenciesWithValue(formComponents: List[FormComponent])(implicit messages: Messages): FormData = {
 
-    val fcToRecalculate: List[(FormComponent, Expr)] = formComponents.collect {
+    val fcToRecalculate: List[(FormComponent, ScopedExpr)] = formComponents.collect {
       case fc @ HasValueExpr(expr) if !fc.editable =>
         fc -> expr
     }
@@ -110,11 +110,11 @@ final class FreeCalculator(
 
   def evalValidIf(validIf: ValidIf): Boolean = evalBooleanExpr(validIf.booleanExpr)
 
-  def evalBooleanExpr(booleanExpr: BooleanExpr): Boolean = calc.evalBooleanExpr(booleanExpr)
+  def evalBooleanExpr(booleanExpr: ScopedBooleanExpr): Boolean = calc.evalBooleanExpr(booleanExpr)
 
-  def evalExpr(expr: Expr): ExpressionResultWithTypeInfo = calc.evalExpr(expr)
+  def evalExpr(expr: ScopedExpr): ExpressionResultWithTypeInfo = calc.evalExpr(expr)
 
-  def evalExpr(expr: Expr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus =
+  def evalExpr(expr: ScopedExpr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus =
     calc.evalExpr(expr, staticTypeData, behaviour)
 
   def evalTypeInfo(typeInfo: TypeInfo): EvaluationStatus =

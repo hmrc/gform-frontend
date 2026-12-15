@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "employer"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "employer"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -142,7 +170,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -165,7 +202,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -282,7 +328,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -315,8 +366,13 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "FormCtx": {
-                                        "formComponentId": "employer"
+                                      "expr": {
+                                        "FormCtx": {
+                                          "formComponentId": "employer"
+                                        }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -363,7 +419,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -396,8 +457,13 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "FormCtx": {
-                                        "formComponentId": "employer"
+                                      "expr": {
+                                        "FormCtx": {
+                                          "formComponentId": "employer"
+                                        }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -444,7 +510,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -502,18 +573,23 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "field2": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue",
-                                              "insideAtl": false
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "field2": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue",
+                                                "insideAtl": false
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -534,18 +610,23 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "field2": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse",
-                                              "insideAtl": false
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "field2": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse",
+                                                "insideAtl": false
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -566,8 +647,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesCount": {
-                                          "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "ChoicesCount": {
+                                            "formComponentId": "noDuplicatesTrue"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -588,8 +674,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesCount": {
-                                          "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "ChoicesCount": {
+                                            "formComponentId": "noDuplicatesFalse"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -610,9 +701,14 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesAvailable": {
-                                          "formComponentId": "noDuplicatesTrue",
-                                          "insideAtl": false
+                                        "expr": {
+                                          "ChoicesAvailable": {
+                                            "formComponentId": "noDuplicatesTrue",
+                                            "insideAtl": false
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -633,9 +729,14 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesAvailable": {
-                                          "formComponentId": "noDuplicatesFalse",
-                                          "insideAtl": false
+                                        "expr": {
+                                          "ChoicesAvailable": {
+                                            "formComponentId": "noDuplicatesFalse",
+                                            "insideAtl": false
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -656,8 +757,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "CountSelectedChoices": {
-                                          "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "CountSelectedChoices": {
+                                            "formComponentId": "noDuplicatesTrue"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -678,8 +784,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "CountSelectedChoices": {
-                                          "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "CountSelectedChoices": {
+                                            "formComponentId": "noDuplicatesFalse"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -700,8 +811,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesSelected": {
-                                          "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "ChoicesSelected": {
+                                            "formComponentId": "noDuplicatesTrue"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -722,8 +838,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesSelected": {
-                                          "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "ChoicesSelected": {
+                                            "formComponentId": "noDuplicatesFalse"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -744,7 +865,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -799,26 +925,31 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesTrue"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -830,26 +961,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesTrue"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -861,26 +997,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesTrue"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -892,26 +1033,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesTrue"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -923,26 +1069,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesTrue"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -954,26 +1105,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesTrue"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesTrue"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -990,18 +1146,23 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "field2": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue",
-                                              "insideAtl": false
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "field2": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue",
+                                                "insideAtl": false
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1019,26 +1180,31 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesFalse"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1050,26 +1216,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesFalse"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1081,26 +1252,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesFalse"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1112,26 +1288,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesFalse"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1143,26 +1324,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesFalse"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1174,26 +1360,31 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "Subtraction": {
-                                              "field1": {
-                                                "ChoicesCount": {
-                                                  "formComponentId": "noDuplicatesFalse"
-                                                }
-                                              },
-                                              "field2": {
-                                                "ChoicesAvailable": {
-                                                  "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "Subtraction": {
+                                                "field1": {
+                                                  "ChoicesCount": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "ChoicesAvailable": {
+                                                    "formComponentId": "noDuplicatesFalse"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1210,18 +1401,23 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Subtraction": {
-                                          "field1": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "field2": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse",
-                                              "insideAtl": false
+                                        "expr": {
+                                          "Subtraction": {
+                                            "field1": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "field2": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse",
+                                                "insideAtl": false
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1239,17 +1435,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1261,17 +1462,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1283,17 +1489,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1305,17 +1516,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1327,17 +1543,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1349,17 +1570,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1376,8 +1602,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesCount": {
-                                          "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "ChoicesCount": {
+                                            "formComponentId": "noDuplicatesTrue"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1395,17 +1626,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1417,17 +1653,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1439,17 +1680,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1461,17 +1707,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1483,17 +1734,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1505,17 +1761,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesCount": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesCount": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1532,8 +1793,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesCount": {
-                                          "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "ChoicesCount": {
+                                            "formComponentId": "noDuplicatesFalse"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1551,17 +1817,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1573,17 +1844,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1595,17 +1871,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1617,17 +1898,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1639,17 +1925,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1661,17 +1952,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1688,9 +1984,14 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesAvailable": {
-                                          "formComponentId": "noDuplicatesTrue",
-                                          "insideAtl": false
+                                        "expr": {
+                                          "ChoicesAvailable": {
+                                            "formComponentId": "noDuplicatesTrue",
+                                            "insideAtl": false
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1708,17 +2009,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1730,17 +2036,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1752,17 +2063,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1774,17 +2090,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1796,17 +2117,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1818,17 +2144,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesAvailable": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesAvailable": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1845,9 +2176,14 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesAvailable": {
-                                          "formComponentId": "noDuplicatesFalse",
-                                          "insideAtl": false
+                                        "expr": {
+                                          "ChoicesAvailable": {
+                                            "formComponentId": "noDuplicatesFalse",
+                                            "insideAtl": false
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1865,17 +2201,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1887,17 +2228,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1909,17 +2255,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1931,17 +2282,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1953,17 +2309,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -1975,17 +2336,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2002,8 +2368,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "CountSelectedChoices": {
-                                          "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "CountSelectedChoices": {
+                                            "formComponentId": "noDuplicatesTrue"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -2021,17 +2392,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2043,17 +2419,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2065,17 +2446,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2087,17 +2473,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2109,17 +2500,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2131,17 +2527,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "CountSelectedChoices": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "CountSelectedChoices": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2158,8 +2559,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "CountSelectedChoices": {
-                                          "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "CountSelectedChoices": {
+                                            "formComponentId": "noDuplicatesFalse"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -2177,17 +2583,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2199,17 +2610,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2221,17 +2637,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2243,17 +2664,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2265,17 +2691,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2287,17 +2718,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesTrue"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesTrue"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2314,8 +2750,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesSelected": {
-                                          "formComponentId": "noDuplicatesTrue"
+                                        "expr": {
+                                          "ChoicesSelected": {
+                                            "formComponentId": "noDuplicatesTrue"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -2333,17 +2774,22 @@
                                   "ifConditions": [
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "0"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "0"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2355,17 +2801,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "1"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "1"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2377,17 +2828,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "2"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "2"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2399,17 +2855,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "3"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "3"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2421,17 +2882,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "4"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "4"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2443,17 +2909,22 @@
                                     ],
                                     [
                                       {
-                                        "Equals": {
-                                          "left": {
-                                            "ChoicesSelected": {
-                                              "formComponentId": "noDuplicatesFalse"
-                                            }
-                                          },
-                                          "right": {
-                                            "Constant": {
-                                              "value": "5"
+                                        "expr": {
+                                          "Equals": {
+                                            "left": {
+                                              "ChoicesSelected": {
+                                                "formComponentId": "noDuplicatesFalse"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "5"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
@@ -2470,8 +2941,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "ChoicesSelected": {
-                                          "formComponentId": "noDuplicatesFalse"
+                                        "expr": {
+                                          "ChoicesSelected": {
+                                            "formComponentId": "noDuplicatesFalse"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

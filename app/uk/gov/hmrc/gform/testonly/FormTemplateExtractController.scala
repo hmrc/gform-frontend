@@ -66,7 +66,7 @@ class FormTemplateExtractController(
       .format(
         smartString
           .interpolations(_ => false)
-          .map(i => s"$${${i.prettyPrint}}")
+          .map(i => s"$${${i.expr.prettyPrint}}")
           .toArray
       )
 
@@ -339,7 +339,7 @@ class FormTemplateExtractController(
         ),
         Some(
           ReportTableRow(
-            content = Text(row.pageCondition.map(cond => s"$${${cond.booleanExpr.prettyPrint}}").getOrElse("")),
+            content = Text(row.pageCondition.map(cond => s"$${${cond.booleanExpr.expr.prettyPrint}}").getOrElse("")),
             rowspan = Some(row.pageTitle.rowSpan)
           )
         ),
@@ -353,7 +353,7 @@ class FormTemplateExtractController(
         Some(ReportTableRow(content = Text(row.fieldValueSource.getOrElse("")))),
         Some(
           ReportTableRow(content =
-            Text(row.fieldCondition.map(cond => s"$${${cond.booleanExpr.prettyPrint}}").getOrElse(""))
+            Text(row.fieldCondition.map(cond => s"$${${cond.booleanExpr.expr.prettyPrint}}").getOrElse(""))
           )
         ),
         Some(ReportTableRow(content = Text(if (row.fieldRepeats) "Y" else "N"))),

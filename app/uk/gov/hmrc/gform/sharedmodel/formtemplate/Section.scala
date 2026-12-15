@@ -33,6 +33,9 @@ sealed trait Section extends Product with Serializable {
       case a: Section.AddToList        => h(a)
     }
 
+  def exprScope(): ExprScope =
+    fold[ExprScope](_ => ExprScope.Normal)(_ => ExprScope.Normal)(addToList => ExprScope.InAddToList(addToList.id))
+
   def getTitle: SmartString = fold(_.page.title)(_.page.title)(_.title)
   def getCaption: Option[SmartString] = fold(_.page.caption)(_.page.caption)(_ => None)
   def continueLabel: Option[SmartString] = fold(_.page.continueLabel)(_.page.continueLabel)(_ => None)
@@ -53,7 +56,7 @@ sealed trait Section extends Product with Serializable {
 object Section {
   case class NonRepeatingPage(page: Page) extends Section
 
-  case class RepeatingPage(page: Page, repeats: Expr) extends Section {
+  case class RepeatingPage(page: Page, repeats: ScopedExpr) extends Section {
     val allIds: List[FormComponentId] = page.allIds
   }
 
@@ -244,12 +247,12 @@ object EnrolmentSection {
   implicit val format: OFormat[EnrolmentSection] = Json.format[EnrolmentSection]
 }
 
-case class IdentifierRecipe(key: String, value: FormCtx)
+case class IdentifierRecipe(key: String, value: ScopedExpr)
 object IdentifierRecipe {
   implicit val format: OFormat[IdentifierRecipe] = Json.format[IdentifierRecipe]
 }
 
-case class VerifierRecipe(key: String, value: FormCtx)
+case class VerifierRecipe(key: String, value: ScopedExpr)
 object VerifierRecipe {
   implicit val format: OFormat[VerifierRecipe] = Json.format[VerifierRecipe]
 }

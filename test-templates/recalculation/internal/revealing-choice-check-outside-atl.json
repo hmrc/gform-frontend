@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "choiceField"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "choiceField"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -168,7 +196,16 @@
                               {
                                 "mandatory": {
                                   "booleanExpr": {
-                                    "IsTrue": {}
+                                    "expr": {
+                                      "IsTrue": {}
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "addAnother"
+                                        }
+                                      }
+                                    }
                                   }
                                 },
                                 "notPII": true,
@@ -201,7 +238,16 @@
                                       "IsNotUpperCase": {}
                                     },
                                     "value": {
-                                      "Value": {}
+                                      "expr": {
+                                        "Value": {}
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
@@ -230,7 +276,16 @@
                               {
                                 "mandatory": {
                                   "booleanExpr": {
-                                    "IsTrue": {}
+                                    "expr": {
+                                      "IsTrue": {}
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "addAnother"
+                                        }
+                                      }
+                                    }
                                   }
                                 },
                                 "notPII": false,
@@ -345,8 +400,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "choiceField"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "choiceField"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
+                        }
                       }
                     }
                   ]
@@ -356,7 +420,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -467,8 +540,13 @@
                     },
                     "interpolations": [
                       {
-                        "FormCtx": {
-                          "formComponentId": "text"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "text"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -477,33 +555,38 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "And": {
-                    "left": {
-                      "Contains": {
-                        "multiValueField": {
-                          "formComponentId": "choiceField"
-                        },
-                        "value": {
-                          "Constant": {
-                            "value": "1"
+                  "expr": {
+                    "And": {
+                      "left": {
+                        "Contains": {
+                          "multiValueField": {
+                            "formComponentId": "choiceField"
+                          },
+                          "value": {
+                            "Constant": {
+                              "value": "1"
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Equals": {
-                        "left": {
-                          "FormCtx": {
-                            "formComponentId": "text"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": "FOO"
+                      },
+                      "right": {
+                        "Equals": {
+                          "left": {
+                            "FormCtx": {
+                              "formComponentId": "text"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": "FOO"
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -511,7 +594,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -544,10 +632,15 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "FormTemplateCtx": {
-                          "value": {
-                            "SubmissionReference": {}
+                        "expr": {
+                          "FormTemplateCtx": {
+                            "value": {
+                              "SubmissionReference": {}
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -558,7 +651,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -581,37 +679,47 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "And": {
-                        "left": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "choiceField"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "2"
+                      "expr": {
+                        "And": {
+                          "left": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "choiceField"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "2"
+                                }
                               }
                             }
-                          }
-                        },
-                        "right": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "dutyType"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "1"
+                          },
+                          "right": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "dutyType"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "1"
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },

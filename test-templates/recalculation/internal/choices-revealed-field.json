@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,19 +93,37 @@
                       },
                       "interpolations": [
                         {
-                          "ChoicesRevealedField": {
-                            "formComponentId": "idType"
+                          "expr": {
+                            "ChoicesRevealedField": {
+                              "formComponentId": "idType"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "partnerList"
+                              }
+                            }
                           }
                         },
                         {
-                          "StringOps": {
-                            "field1": {
-                              "ChoicesRevealedField": {
-                                "formComponentId": "idType"
+                          "expr": {
+                            "StringOps": {
+                              "field1": {
+                                "ChoicesRevealedField": {
+                                  "formComponentId": "idType"
+                                }
+                              },
+                              "stringFnc": {
+                                "LowerCase": {}
                               }
-                            },
-                            "stringFnc": {
-                              "LowerCase": {}
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "partnerList"
+                              }
                             }
                           }
                         }
@@ -121,7 +149,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "partnerList"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -236,7 +273,16 @@
                               {
                                 "mandatory": {
                                   "booleanExpr": {
-                                    "IsTrue": {}
+                                    "expr": {
+                                      "IsTrue": {}
+                                    },
+                                    "scope": {
+                                      "InAddToList": {
+                                        "id": {
+                                          "formComponentId": "partnerList"
+                                        }
+                                      }
+                                    }
                                   }
                                 },
                                 "notPII": false,
@@ -269,7 +315,16 @@
                                       "IsNotUpperCase": {}
                                     },
                                     "value": {
-                                      "Value": {}
+                                      "expr": {
+                                        "Value": {}
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "partnerList"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
@@ -301,15 +356,24 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Equals": {
-                      "left": {
-                        "ChoicesRevealedField": {
-                          "formComponentId": "idType"
+                    "expr": {
+                      "Equals": {
+                        "left": {
+                          "ChoicesRevealedField": {
+                            "formComponentId": "idType"
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "other"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "other"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "partnerList"
                         }
                       }
                     }
@@ -319,7 +383,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "partnerList"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -416,8 +489,17 @@
                   },
                   "interpolations": [
                     {
-                      "ChoicesRevealedField": {
-                        "formComponentId": "idType"
+                      "expr": {
+                        "ChoicesRevealedField": {
+                          "formComponentId": "idType"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "partnerList"
+                          }
+                        }
                       }
                     }
                   ]
@@ -497,7 +579,16 @@
               },
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "partnerList"
+                      }
+                    }
+                  }
                 }
               },
               "errorMessage": {

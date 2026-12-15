@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -139,7 +159,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -172,7 +197,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -182,7 +212,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -240,41 +275,51 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "vatNumber"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "vatNumber"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "In": {
-                                              "value": {
-                                                "FormCtx": {
-                                                  "formComponentId": "vatNumber"
-                                                }
-                                              },
-                                              "dataSource": {
-                                                "Enrolment": {
-                                                  "serviceName": {
-                                                    "value": "HMCE-VATDEC-ORG"
-                                                  },
-                                                  "identifierName": {
-                                                    "value": "VatRegNo"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "In": {
+                                                "value": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "vatNumber"
+                                                  }
+                                                },
+                                                "dataSource": {
+                                                  "Enrolment": {
+                                                    "serviceName": {
+                                                      "value": "HMCE-VATDEC-ORG"
+                                                    },
+                                                    "identifierName": {
+                                                      "value": "VatRegNo"
+                                                    }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -295,41 +340,51 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "vatNumber"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "vatNumber"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "In": {
-                                              "value": {
-                                                "FormCtx": {
-                                                  "formComponentId": "vatNumber"
-                                                }
-                                              },
-                                              "dataSource": {
-                                                "DelegatedEnrolment": {
-                                                  "serviceName": {
-                                                    "value": "HMCE-VATDEC-ORG"
-                                                  },
-                                                  "identifierName": {
-                                                    "value": "VatRegNo"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "In": {
+                                                "value": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "vatNumber"
+                                                  }
+                                                },
+                                                "dataSource": {
+                                                  "DelegatedEnrolment": {
+                                                    "serviceName": {
+                                                      "value": "HMCE-VATDEC-ORG"
+                                                    },
+                                                    "identifierName": {
+                                                      "value": "VatRegNo"
+                                                    }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -350,34 +405,44 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "vatNumber"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "vatNumber"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "In": {
-                                              "value": {
-                                                "FormCtx": {
-                                                  "formComponentId": "vatNumber"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "In": {
+                                                "value": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "vatNumber"
+                                                  }
+                                                },
+                                                "dataSource": {
+                                                  "SeissEligible": {}
                                                 }
-                                              },
-                                              "dataSource": {
-                                                "SeissEligible": {}
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
                                               }
                                             }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
-                                            }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -398,38 +463,48 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "vatNumber"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "vatNumber"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       },
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "In": {
-                                              "value": {
-                                                "FormCtx": {
-                                                  "formComponentId": "vatNumber"
-                                                }
-                                              },
-                                              "dataSource": {
-                                                "Mongo": {
-                                                  "collectionName": {
-                                                    "collectionName": "mtdVatNumber"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "In": {
+                                                "value": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "vatNumber"
+                                                  }
+                                                },
+                                                "dataSource": {
+                                                  "Mongo": {
+                                                    "collectionName": {
+                                                      "collectionName": "mtdVatNumber"
+                                                    }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -450,56 +525,58 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "DateCtx": {
-                                          "value": {
-                                            "DateConstructExpr": {
-                                              "dayMonth": {
-                                                "DateValueExpr": {
-                                                  "value": {
-                                                    "ExactDateExprValue": {
-                                                      "year": 1900,
-                                                      "month": 4,
-                                                      "day": 5
+                                        "expr": {
+                                          "DateCtx": {
+                                            "value": {
+                                              "DateConstructExpr": {
+                                                "dayMonth": {
+                                                  "DateValueExpr": {
+                                                    "value": {
+                                                      "ExactDateExprValue": {
+                                                        "year": 1900,
+                                                        "month": 4,
+                                                        "day": 5
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "year": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "In": {
-                                                      "value": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "vatNumber"
-                                                        }
-                                                      },
-                                                      "dataSource": {
-                                                        "Enrolment": {
-                                                          "serviceName": {
-                                                            "value": "HMCE-VATDEC-ORG"
-                                                          },
-                                                          "identifierName": {
-                                                            "value": "VatRegNo"
+                                                },
+                                                "year": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "In": {
+                                                        "value": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "vatNumber"
+                                                          }
+                                                        },
+                                                        "dataSource": {
+                                                          "Enrolment": {
+                                                            "serviceName": {
+                                                              "value": "HMCE-VATDEC-ORG"
+                                                            },
+                                                            "identifierName": {
+                                                              "value": "VatRegNo"
+                                                            }
                                                           }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "2012"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Subtraction": {
-                                                      "field1": {
-                                                        "Constant": {
-                                                          "value": "2026"
-                                                        }
-                                                      },
-                                                      "field2": {
-                                                        "Constant": {
-                                                          "value": "1"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "2012"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Subtraction": {
+                                                        "field1": {
+                                                          "Constant": {
+                                                            "value": "2026"
+                                                          }
+                                                        },
+                                                        "field2": {
+                                                          "Constant": {
+                                                            "value": "1"
+                                                          }
                                                         }
                                                       }
                                                     }
@@ -508,6 +585,9 @@
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -544,22 +624,27 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "In": {
-                    "value": {
-                      "FormCtx": {
-                        "formComponentId": "vatNumber"
-                      }
-                    },
-                    "dataSource": {
-                      "Enrolment": {
-                        "serviceName": {
-                          "value": "HMCE-VATDEC-ORG"
-                        },
-                        "identifierName": {
-                          "value": "VatRegNo"
+                  "expr": {
+                    "In": {
+                      "value": {
+                        "FormCtx": {
+                          "formComponentId": "vatNumber"
+                        }
+                      },
+                      "dataSource": {
+                        "Enrolment": {
+                          "serviceName": {
+                            "value": "HMCE-VATDEC-ORG"
+                          },
+                          "identifierName": {
+                            "value": "VatRegNo"
+                          }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -567,7 +652,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -600,7 +690,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -626,22 +721,27 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "In": {
-                    "value": {
-                      "FormCtx": {
-                        "formComponentId": "vatNumber"
-                      }
-                    },
-                    "dataSource": {
-                      "DelegatedEnrolment": {
-                        "serviceName": {
-                          "value": "HMCE-VATDEC-ORG"
-                        },
-                        "identifierName": {
-                          "value": "VatRegNo"
+                  "expr": {
+                    "In": {
+                      "value": {
+                        "FormCtx": {
+                          "formComponentId": "vatNumber"
+                        }
+                      },
+                      "dataSource": {
+                        "DelegatedEnrolment": {
+                          "serviceName": {
+                            "value": "HMCE-VATDEC-ORG"
+                          },
+                          "identifierName": {
+                            "value": "VatRegNo"
+                          }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -649,7 +749,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -682,7 +787,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -708,15 +818,20 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "In": {
-                    "value": {
-                      "FormCtx": {
-                        "formComponentId": "vatNumber"
+                  "expr": {
+                    "In": {
+                      "value": {
+                        "FormCtx": {
+                          "formComponentId": "vatNumber"
+                        }
+                      },
+                      "dataSource": {
+                        "SeissEligible": {}
                       }
-                    },
-                    "dataSource": {
-                      "SeissEligible": {}
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -724,7 +839,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -757,7 +877,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -783,19 +908,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "In": {
-                    "value": {
-                      "FormCtx": {
-                        "formComponentId": "vatNumber"
-                      }
-                    },
-                    "dataSource": {
-                      "Mongo": {
-                        "collectionName": {
-                          "collectionName": "mtdVatNumber"
+                  "expr": {
+                    "In": {
+                      "value": {
+                        "FormCtx": {
+                          "formComponentId": "vatNumber"
+                        }
+                      },
+                      "dataSource": {
+                        "Mongo": {
+                          "collectionName": {
+                            "collectionName": "mtdVatNumber"
+                          }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -803,7 +933,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -836,7 +971,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

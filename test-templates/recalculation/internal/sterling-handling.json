@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -103,7 +113,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": true,
@@ -136,7 +155,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -160,7 +188,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": true,
@@ -179,15 +216,24 @@
                       {
                         "validIf": {
                           "booleanExpr": {
-                            "LessThanOrEquals": {
-                              "left": {
-                                "FormCtx": {
-                                  "formComponentId": "deductionToDate"
+                            "expr": {
+                              "LessThanOrEquals": {
+                                "left": {
+                                  "FormCtx": {
+                                    "formComponentId": "deductionToDate"
+                                  }
+                                },
+                                "right": {
+                                  "FormCtx": {
+                                    "formComponentId": "coreExpenditure"
+                                  }
                                 }
-                              },
-                              "right": {
-                                "FormCtx": {
-                                  "formComponentId": "coreExpenditure"
+                              }
+                            },
+                            "scope": {
+                              "InAddToList": {
+                                "id": {
+                                  "formComponentId": "addAnother"
                                 }
                               }
                             }
@@ -201,8 +247,17 @@
                               },
                               "interpolations": [
                                 {
-                                  "FormCtx": {
-                                    "formComponentId": "deductionToDate"
+                                  "expr": {
+                                    "FormCtx": {
+                                      "formComponentId": "deductionToDate"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -228,7 +283,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -250,15 +314,24 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "LessThan": {
-                      "left": {
-                        "FormCtx": {
-                          "formComponentId": "deductionToDate"
+                    "expr": {
+                      "LessThan": {
+                        "left": {
+                          "FormCtx": {
+                            "formComponentId": "deductionToDate"
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "10000"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "10000"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -268,7 +341,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -300,8 +382,17 @@
                               },
                               "interpolations": [
                                 {
-                                  "FormCtx": {
-                                    "formComponentId": "deductionToDate"
+                                  "expr": {
+                                    "FormCtx": {
+                                      "formComponentId": "deductionToDate"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -330,7 +421,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -363,7 +463,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -373,7 +482,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -405,29 +523,38 @@
                               },
                               "interpolations": [
                                 {
-                                  "IfElse": {
-                                    "cond": {
-                                      "LessThanOrEquals": {
-                                        "left": {
-                                          "FormCtx": {
-                                            "formComponentId": "deductionToDate"
-                                          }
-                                        },
-                                        "right": {
-                                          "FormCtx": {
-                                            "formComponentId": "coreExpenditure"
+                                  "expr": {
+                                    "IfElse": {
+                                      "cond": {
+                                        "LessThanOrEquals": {
+                                          "left": {
+                                            "FormCtx": {
+                                              "formComponentId": "deductionToDate"
+                                            }
+                                          },
+                                          "right": {
+                                            "FormCtx": {
+                                              "formComponentId": "coreExpenditure"
+                                            }
                                           }
                                         }
+                                      },
+                                      "field1": {
+                                        "Constant": {
+                                          "value": "FOO"
+                                        }
+                                      },
+                                      "field2": {
+                                        "Constant": {
+                                          "value": "BAR"
+                                        }
                                       }
-                                    },
-                                    "field1": {
-                                      "Constant": {
-                                        "value": "FOO"
-                                      }
-                                    },
-                                    "field2": {
-                                      "Constant": {
-                                        "value": "BAR"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -457,7 +584,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

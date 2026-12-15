@@ -30,13 +30,13 @@ class FormComponentUpdaterSpec extends Spec {
 
   "FormComponentUpdater" should "update reference to group's field in ValidIf expression" in {
 
-    val validIf = ValidIf(Equals(FormCtx("choice"), FormCtx("notInGroup")))
+    val validIf = ValidIf(ScopedBooleanExpr.normal(Equals(FormCtx("choice"), FormCtx("notInGroup"))))
 
     val formComponent = mkFormComponent("abc", Constant("dummy")).copy(validIf = Some(validIf))
 
     val res = updateGroup(formComponent)
 
-    val expected = ValidIf(Equals(FormCtx("11_choice"), FormCtx("notInGroup")))
+    val expected = ValidIf(ScopedBooleanExpr.normal(Equals(FormCtx("11_choice"), FormCtx("notInGroup"))))
 
     res.validIf.value shouldBe expected
   }
@@ -56,13 +56,13 @@ class FormComponentUpdaterSpec extends Spec {
   }
 
   it should "update reference to section's field in ValidIf expression" in {
-    val validIf = ValidIf(Equals(FormCtx("choice"), FormCtx("notInSection")))
+    val validIf = ValidIf(ScopedBooleanExpr.normal(Equals(FormCtx("choice"), FormCtx("notInSection"))))
 
     val formComponent = mkFormComponent("abc", Constant("dummy")).copy(validIf = Some(validIf))
 
     val res = updateSection(formComponent)
 
-    val expected = ValidIf(Equals(FormCtx("11_choice"), FormCtx("notInSection")))
+    val expected = ValidIf(ScopedBooleanExpr.normal(Equals(FormCtx("11_choice"), FormCtx("notInSection"))))
 
     res.validIf.value shouldBe expected
   }
@@ -109,18 +109,20 @@ class FormComponentUpdaterSpec extends Spec {
 
     row.dynamic shouldBe Some(
       Dynamic.DataRetrieveBased(
-        IndexOfDataRetrieveCtx(
-          DataRetrieveCtx(DataRetrieveId(expectedDataRetrieveId), DataRetrieve.Attribute("employerName")),
-          Constant("0")
+        ScopedExpr.normal(
+          IndexOfDataRetrieveCtx(
+            DataRetrieveCtx(DataRetrieveId(expectedDataRetrieveId), DataRetrieve.Attribute("employerName")),
+            Constant("0")
+          )
         )
       )
     )
 
     row.values.head.value.allInterpolations shouldBe List(
-      DataRetrieveCtx(DataRetrieveId(expectedDataRetrieveId), DataRetrieve.Attribute("employerName"))
+      ScopedExpr.normal(DataRetrieveCtx(DataRetrieveId(expectedDataRetrieveId), DataRetrieve.Attribute("employerName")))
     )
     row.values(1).value.allInterpolations shouldBe List(
-      DataRetrieveCtx(DataRetrieveId(expectedDataRetrieveId), DataRetrieve.Attribute("payeNumber"))
+      ScopedExpr.normal(DataRetrieveCtx(DataRetrieveId(expectedDataRetrieveId), DataRetrieve.Attribute("payeNumber")))
     )
   }
 
@@ -174,9 +176,11 @@ class FormComponentUpdaterSpec extends Spec {
         value = OptionDataValue.StringBased("EMP"),
         dynamic = Option(
           Dynamic.DataRetrieveBased(
-            IndexOfDataRetrieveCtx(
-              DataRetrieveCtx(DataRetrieveId(dataRetrieveId), DataRetrieve.Attribute("employerName")),
-              Constant("0")
+            ScopedExpr.normal(
+              IndexOfDataRetrieveCtx(
+                DataRetrieveCtx(DataRetrieveId(dataRetrieveId), DataRetrieve.Attribute("employerName")),
+                Constant("0")
+              )
             )
           )
         ),
@@ -216,9 +220,11 @@ class FormComponentUpdaterSpec extends Spec {
           includeIf = None,
           dynamic = Some(
             Dynamic.DataRetrieveBased(
-              IndexOfDataRetrieveCtx(
-                DataRetrieveCtx(DataRetrieveId(dataRetrieveId), DataRetrieve.Attribute("employerName")),
-                Constant("0")
+              ScopedExpr.normal(
+                IndexOfDataRetrieveCtx(
+                  DataRetrieveCtx(DataRetrieveId(dataRetrieveId), DataRetrieve.Attribute("employerName")),
+                  Constant("0")
+                )
               )
             )
           )

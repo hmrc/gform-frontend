@@ -1,0 +1,94 @@
+{
+  "_id": "atl-sum-outside-in-other-atl",
+  "version": 1,
+  "formName": "gform",
+  "description": "",
+  "authConfig": {
+    "authModule": "anonymous"
+  },
+  "sections": [
+    {
+      "type": "addToList",
+      "title": "You have added $n companies amounts",
+      "summaryName": "Companies amounts",
+      "shortName": "Company amount $n",
+      "description": "${companyAmount}",
+      "summaryDescription": "${companyAmount}",
+      "addAnotherQuestion": {
+        "id": "addCompany",
+        "type": "choice",
+        "label": "Do you want to add another company amount?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Company amount",
+          "fields": [
+            {
+              "id": "companyAmount",
+              "type": "text",
+              "format": "positiveWholeSterling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "addToList",
+      "title": "You have added $n projects",
+      "summaryName": "Projects",
+      "shortName": "Project $n",
+      "description": "${projectName} - ${projectAmount}",
+      "summaryDescription": "${projectName}",
+      "addAnotherQuestion": {
+        "id": "addProject",
+        "type": "choice",
+        "label": "Do you want to add another project?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Project name",
+          "fields": [
+            {
+              "id": "projectName",
+              "type": "text",
+              "format": "text",
+              "label": "Project name",
+              "shortName": "Project name"
+            },
+            {
+              "id": "seenTotal",
+              "type": "info",
+              "label": "",
+              "infoType": "noformat",
+              "infoText": "Companies total seen on this project: ${companyAmount.sum}"
+            }
+          ]
+        },
+        {
+          "title": "Project amount",
+          "includeIf": "${companyAmount.sum >= 100}",
+          "fields": [
+            {
+              "id": "projectAmount",
+              "type": "text",
+              "format": "positiveWholeSterling"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "acknowledgementSection": {
+    "title": "Form submitted",
+    "fields": []
+  },
+  "destinations": [
+    {
+      "id": "transitionToSubmitted",
+      "type": "stateTransition",
+      "requiredState": "Submitted"
+    }
+  ]
+}

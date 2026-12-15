@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -163,10 +188,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "FormTemplateCtx": {
-                                        "value": {
-                                          "SubmissionReference": {}
+                                      "expr": {
+                                        "FormTemplateCtx": {
+                                          "value": {
+                                            "SubmissionReference": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -195,10 +225,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "FormTemplateCtx": {
-                                        "value": {
-                                          "Id": {}
+                                      "expr": {
+                                        "FormTemplateCtx": {
+                                          "value": {
+                                            "Id": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -227,10 +262,15 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "FormTemplateCtx": {
-                                        "value": {
-                                          "FileSizeLimit": {}
+                                      "expr": {
+                                        "FormTemplateCtx": {
+                                          "value": {
+                                            "FileSizeLimit": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -259,7 +299,12 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LangCtx": {}
+                                      "expr": {
+                                        "LangCtx": {}
+                                      },
+                                      "scope": {
+                                        "Normal": {}
+                                      }
                                     }
                                   ]
                                 }
@@ -270,7 +315,12 @@
                       ],
                       "displayInSummary": {
                         "booleanExpression": {
-                          "IsFalse": {}
+                          "expr": {
+                            "IsFalse": {}
+                          },
+                          "scope": {
+                            "Normal": {}
+                          }
                         }
                       }
                     }
@@ -297,19 +347,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "LessThanOrEquals": {
-                    "left": {
-                      "FormTemplateCtx": {
-                        "value": {
-                          "FileSizeLimit": {}
+                  "expr": {
+                    "LessThanOrEquals": {
+                      "left": {
+                        "FormTemplateCtx": {
+                          "value": {
+                            "FileSizeLimit": {}
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "100"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "100"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -317,7 +372,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -350,7 +410,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -376,19 +441,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "FormTemplateCtx": {
-                        "value": {
-                          "FileSizeLimit": {}
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "FormTemplateCtx": {
+                          "value": {
+                            "FileSizeLimit": {}
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "100"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "100"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -396,7 +466,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -429,7 +504,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

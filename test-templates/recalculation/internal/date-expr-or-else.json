@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -183,15 +198,20 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Contains": {
-                    "multiValueField": {
-                      "formComponentId": "fooChoice"
-                    },
-                    "value": {
-                      "Constant": {
-                        "value": "Foo"
+                  "expr": {
+                    "Contains": {
+                      "multiValueField": {
+                        "formComponentId": "fooChoice"
+                      },
+                      "value": {
+                        "Constant": {
+                          "value": "Foo"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -199,7 +219,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -250,40 +275,45 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "DateBefore": {
-                    "left": {
-                      "DateOrElse": {
-                        "field1": {
-                          "DateFormCtxVar": {
-                            "formCtx": {
-                              "formComponentId": "importerDate"
+                  "expr": {
+                    "DateBefore": {
+                      "left": {
+                        "DateOrElse": {
+                          "field1": {
+                            "DateFormCtxVar": {
+                              "formCtx": {
+                                "formComponentId": "importerDate"
+                              }
                             }
-                          }
-                        },
-                        "field2": {
-                          "DateValueExpr": {
-                            "value": {
-                              "ExactDateExprValue": {
-                                "year": 2023,
-                                "month": 1,
-                                "day": 1
+                          },
+                          "field2": {
+                            "DateValueExpr": {
+                              "value": {
+                                "ExactDateExprValue": {
+                                  "year": 2023,
+                                  "month": 1,
+                                  "day": 1
+                                }
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "DateValueExpr": {
-                        "value": {
-                          "ExactDateExprValue": {
-                            "year": 2024,
-                            "month": 1,
-                            "day": 1
+                      },
+                      "right": {
+                        "DateValueExpr": {
+                          "value": {
+                            "ExactDateExprValue": {
+                              "year": 2024,
+                              "month": 1,
+                              "day": 1
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -291,7 +321,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -324,7 +359,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

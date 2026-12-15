@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -229,13 +244,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Contains": {
-                    "multiValueField": {
-                      "formComponentId": "visibilityOptions"
-                    },
-                    "value": {
-                      "Constant": {
-                        "value": "showDefaultPage"
+                  "expr": {
+                    "Contains": {
+                      "multiValueField": {
+                        "formComponentId": "visibilityOptions"
+                      },
+                      "value": {
+                        "Constant": {
+                          "value": "showDefaultPage"
+                        }
+                      }
+                    }
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherName"
                       }
                     }
                   }
@@ -245,7 +269,16 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnotherName"
+                          }
+                        }
+                      }
                     }
                   },
                   "notPII": false,
@@ -277,8 +310,17 @@
                             },
                             "interpolations": [
                               {
-                                "Constant": {
-                                  "value": "Basic info."
+                                "expr": {
+                                  "Constant": {
+                                    "value": "Basic info."
+                                  }
+                                },
+                                "scope": {
+                                  "InAddToList": {
+                                    "id": {
+                                      "formComponentId": "addAnotherName"
+                                    }
+                                  }
                                 }
                               }
                             ]
@@ -293,7 +335,16 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnotherName"
+                          }
+                        }
+                      }
                     }
                   },
                   "notPII": false,
@@ -315,8 +366,17 @@
                             },
                             "interpolations": [
                               {
-                                "Constant": {
-                                  "value": "Additional info."
+                                "expr": {
+                                  "Constant": {
+                                    "value": "Additional info."
+                                  }
+                                },
+                                "scope": {
+                                  "InAddToList": {
+                                    "id": {
+                                      "formComponentId": "addAnotherName"
+                                    }
+                                  }
                                 }
                               }
                             ]
@@ -327,13 +387,22 @@
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Contains": {
-                        "multiValueField": {
-                          "formComponentId": "visibilityOptions"
-                        },
-                        "value": {
-                          "Constant": {
-                            "value": "showAdditionalInfo"
+                      "expr": {
+                        "Contains": {
+                          "multiValueField": {
+                            "formComponentId": "visibilityOptions"
+                          },
+                          "value": {
+                            "Constant": {
+                              "value": "showAdditionalInfo"
+                            }
+                          }
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnotherName"
                           }
                         }
                       }
@@ -361,8 +430,17 @@
                     },
                     "interpolations": [
                       {
-                        "Constant": {
-                          "value": "Add"
+                        "expr": {
+                          "Constant": {
+                            "value": "Add"
+                          }
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherName"
+                            }
+                          }
                         }
                       }
                     ]
@@ -390,8 +468,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "name"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "name"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherName"
+                              }
+                            }
                           }
                         }
                       ]
@@ -402,13 +489,22 @@
             },
             "includeIf": {
               "booleanExpr": {
-                "Contains": {
-                  "multiValueField": {
-                    "formComponentId": "visibilityOptions"
-                  },
-                  "value": {
-                    "Constant": {
-                      "value": "showATL"
+                "expr": {
+                  "Contains": {
+                    "multiValueField": {
+                      "formComponentId": "visibilityOptions"
+                    },
+                    "value": {
+                      "Constant": {
+                        "value": "showATL"
+                      }
+                    }
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addAnotherName"
                     }
                   }
                 }
@@ -430,7 +526,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherName"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -463,7 +568,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherName"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -481,8 +595,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "name"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "name"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnotherName"
+                          }
+                        }
                       }
                     }
                   ]
@@ -492,7 +615,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherName"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

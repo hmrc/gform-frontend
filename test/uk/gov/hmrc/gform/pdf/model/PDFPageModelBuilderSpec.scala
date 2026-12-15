@@ -16,6 +16,8 @@
 
 package uk.gov.hmrc.gform.pdf.model
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 import play.api.i18n.Messages
@@ -75,13 +77,13 @@ class PDFPageModelBuilderSpec extends AnyFlatSpec with Matchers with FormModelSu
         List(
           ValueRow(
             Option(toSmartString("Key")),
-            MiniSummaryListValue.AnyExpr(FormCtx(FormComponentId("name"))),
+            MiniSummaryListValue.AnyExpr(ScopedExpr.normal(FormCtx(FormComponentId("name")))),
             None,
             None,
             None
           )
         ),
-        DisplayInSummary(IsTrue),
+        DisplayInSummary(ScopedBooleanExpr.normal(IsTrue)),
         None
       ),
       None

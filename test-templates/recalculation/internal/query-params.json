@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -153,37 +178,42 @@
                             },
                             "interpolations": [
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "ParamCtx": {
-                                          "queryParam": {
-                                            "value": "requestType"
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "ParamCtx": {
+                                            "queryParam": {
+                                              "value": "requestType"
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": "2"
                                           }
                                         }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": "2"
+                                      }
+                                    },
+                                    "field1": {
+                                      "ParamCtx": {
+                                        "queryParam": {
+                                          "value": "pspName"
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "ParamCtx": {
-                                      "queryParam": {
-                                        "value": "pspName"
-                                      }
-                                    }
-                                  },
-                                  "field2": {
-                                    "ParamCtx": {
-                                      "queryParam": {
-                                        "value": "psaName"
+                                    },
+                                    "field2": {
+                                      "ParamCtx": {
+                                        "queryParam": {
+                                          "value": "psaName"
+                                        }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -198,7 +228,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -220,10 +255,15 @@
                             },
                             "interpolations": [
                               {
-                                "ParamCtx": {
-                                  "queryParam": {
-                                    "value": "utr"
+                                "expr": {
+                                  "ParamCtx": {
+                                    "queryParam": {
+                                      "value": "utr"
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -234,23 +274,28 @@
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Not": {
-                        "e": {
-                          "Equals": {
-                            "left": {
-                              "ParamCtx": {
-                                "queryParam": {
-                                  "value": "utr"
+                      "expr": {
+                        "Not": {
+                          "e": {
+                            "Equals": {
+                              "left": {
+                                "ParamCtx": {
+                                  "queryParam": {
+                                    "value": "utr"
+                                  }
                                 }
-                              }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": ""
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": ""
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -270,7 +315,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -292,10 +342,15 @@
                             },
                             "interpolations": [
                               {
-                                "ParamCtx": {
-                                  "queryParam": {
-                                    "value": "nino"
+                                "expr": {
+                                  "ParamCtx": {
+                                    "queryParam": {
+                                      "value": "nino"
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -306,23 +361,28 @@
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Not": {
-                        "e": {
-                          "Equals": {
-                            "left": {
-                              "ParamCtx": {
-                                "queryParam": {
-                                  "value": "nino"
+                      "expr": {
+                        "Not": {
+                          "e": {
+                            "Equals": {
+                              "left": {
+                                "ParamCtx": {
+                                  "queryParam": {
+                                    "value": "nino"
+                                  }
                                 }
-                              }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": ""
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": ""
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -358,19 +418,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "ParamCtx": {
-                        "queryParam": {
-                          "value": "requestType"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "ParamCtx": {
+                          "queryParam": {
+                            "value": "requestType"
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "3"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "3"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -378,7 +443,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

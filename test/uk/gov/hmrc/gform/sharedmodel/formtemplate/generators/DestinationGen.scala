@@ -15,6 +15,7 @@
  */
 
 package uk.gov.hmrc.gform.sharedmodel.formtemplate.generators
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import org.scalacheck.Gen
 import uk.gov.hmrc.gform.sharedmodel.EmailVerifierService
 import uk.gov.hmrc.gform.sharedmodel.form.FormStatus
@@ -56,7 +57,7 @@ trait DestinationGen {
         id,
         routing,
         dmsFormId,
-        customerId,
+        ScopedExpr.normal(customerId),
         classificationType,
         businessArea,
         includeIf,
@@ -81,7 +82,7 @@ trait DestinationGen {
       customerId  <- customerIdGen
       includeIf   <- includeIfGen()
       failOnError <- PrimitiveGen.booleanGen
-    } yield Destination.SubmissionConsolidator(id, projectId, customerId, includeIf, failOnError)
+    } yield Destination.SubmissionConsolidator(id, projectId, ScopedExpr.normal(customerId), includeIf, failOnError)
 
   def hmrcDmsGen(
     includeIf: Option[DestinationIncludeIf] = None,

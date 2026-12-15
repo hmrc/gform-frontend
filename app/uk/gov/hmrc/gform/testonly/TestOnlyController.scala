@@ -629,7 +629,7 @@ class TestOnlyController(
         def displayIncludeIf(ifExpr: IncludeIf): String = {
           val res = formModelOptics.formModelVisibilityOptics.evalIncludeIfExpr(ifExpr, None)
           val clazz = if (res) "param-filled" else "param-empty"
-          s"""<code>${ifExpr.booleanExpr.prettyPrint}</code> (evaluates to <span class="$clazz">$res</span>)"""
+          s"""<code>${ifExpr.booleanExpr.expr.prettyPrint}</code> (evaluates to <span class="$clazz">$res</span>)"""
         }
 
         val sections: List[Section] = cache.formTemplate.formKind.foldNested(_.flatMap(_.sections).toList)(identity)
@@ -643,7 +643,9 @@ class TestOnlyController(
             val urlParamValues = (dr.urlFrontend +: dr.urlBackend.toList).map { desc =>
               val params = dr.params.map { param =>
                 val value =
-                  formModelOptics.formModelVisibilityOptics.evalAndApplyTypeInfoFirst(param.expr).stringRepresentation
+                  formModelOptics.formModelVisibilityOptics
+                    .evalAndApplyTypeInfoFirst(param.expr)
+                    .stringRepresentation
 
                 param.parameter.name -> value
               }
@@ -708,7 +710,7 @@ class TestOnlyController(
                   .map { m =>
                     val paramName = m.group(1)
                     val value = formModelOptics.formModelVisibilityOptics
-                      .evalAndApplyTypeInfoFirst(FormCtx(FormComponentId(paramName)))
+                      .evalAndApplyTypeInfoFirst(FormCtx(FormComponentId(paramName)).addNormalScope())
                       .stringRepresentation
                     paramName -> value
                   }
@@ -784,7 +786,7 @@ class TestOnlyController(
   )(implicit request: Request[AnyContent], lang: LangADT, hc: HeaderCarrier, message: Messages): Future[Result] = {
 
     def extractExprMeta(expr: Expr): (String, String, String, String, String) =
-      Try(formModelOptics.formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr)) match {
+      Try(formModelOptics.formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr.addNormalScope())) match {
         case Failure(e) => ("???", "", "", "", "Invalid expression: " + e.getMessage)
         case Success(evaluated) =>
           val staticTypeData = evaluated.staticTypeData
@@ -865,7 +867,7 @@ class TestOnlyController(
       val resolved = maybeExpr
         .map(be =>
           formModelOptics.formModelVisibilityOptics.freeCalculator.calc
-            .evalBooleanExprList(be, Behaviour.LessThanCurrent)
+            .evalBooleanExprList(be.addNormalScope(), Behaviour.LessThanCurrent)
             .toString
         )
         .getOrElse("not found")
