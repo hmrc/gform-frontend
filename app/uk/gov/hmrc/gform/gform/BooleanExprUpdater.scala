@@ -32,6 +32,7 @@ class BooleanExprUpdater(
     ExprUpdater.formCtx(formCtx, index, baseIds, baseDataRetrieveIds, scope)
   private def expandDateExpr(dateExpr: DateExpr): DateExpr = dateExpr match {
     case de @ DateValueExpr(value: DateExprValue) => de
+    case SpreadsheetColumnDateCtx(fcId, column)   => SpreadsheetColumnDateCtx(fcId, column)
     case DateFormCtxVar(formCtx: FormCtx)         => DateFormCtxVar(expandFormCtx(formCtx))
     case DateExprWithOffset(dExpr: DateExpr, offset: OffsetYMD) =>
       DateExprWithOffset(expandDateExpr(dExpr), offset)

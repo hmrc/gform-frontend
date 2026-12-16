@@ -576,7 +576,7 @@ object EvaluationStatus {
     def +(nr: NumberResult): NumberResult = NumberResult(value + nr.value)
     def -(nr: NumberResult): NumberResult = NumberResult(value - nr.value)
     def *(nr: NumberResult): NumberResult = NumberResult(value * nr.value)
-    def /(nr: NumberResult): NumberResult = NumberResult(value / nr.value)
+    def /(nr: NumberResult): NumberResult = if (nr.value == 0) NumberResult(0) else NumberResult(value / nr.value)
   }
   final case class OptionResult(value: Seq[String]) extends EvaluationStatus {
     def contains(v: String): Boolean = value.contains(v)

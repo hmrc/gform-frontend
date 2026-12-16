@@ -48,6 +48,7 @@ sealed trait Expr extends Product with Serializable {
     case StringOps(expr, _)                       => expr.booleanExprs()
     case Concat(exprs)                            => exprs.flatMap(_.booleanExprs())
     case LookupOps(expr, _)                       => expr.booleanExprs()
+    case CountIf(_, cond)                         => cond :: Nil
   }.flatten
 
   def prettyPrint: String = ExprPrettyPrint.prettyPrintExpr(this)
@@ -81,6 +82,7 @@ sealed trait Expr extends Product with Serializable {
     case StringOps(expr, _)                  => expr.collect(pf)
     case Concat(exprs)                       => exprs.flatMap(_.collect(pf))
     case LookupOps(expr, _)                  => expr.collect(pf)
+    case CountIf(_, cond)                    => cond.allExpressions.flatMap(_.collect(pf))
     case DateCtx(value: DateExpr)            => value.collect(pf)
     case DateFunction(value: DateProjection) => value.dateExpr.collect(pf)
     case _                                   => Nil
@@ -111,6 +113,13 @@ sealed trait Expr extends Product with Serializable {
     case CountSelectedChoices(formComponentId)           => formComponentId
     case ChoicesCount(formComponentId)                   => formComponentId
     case DisplayAsEntered(formComponentId)               => formComponentId
+    case SpreadsheetColumnCtx(formComponentId, _)        => formComponentId
+  } ++ allCountIfIds()
+
+  // collect stops at the first match, so CountIf (which wraps further expressions) needs a dedicated traversal
+  private def allCountIfIds(): List[FormComponentId] = {
+    val countIfs = collect { case e: CountIf => e }
+    countIfs.flatMap(c => c.formComponentId :: c.cond.allExpressions.flatMap(_.allCountIfIds()))
   }
 
   def allFormCtxIds(): List[FormComponentId] = collect { case FormCtx(formComponentId) =>
@@ -168,6 +177,8 @@ final case class CountSelectedChoices(formComponentId: FormComponentId) extends 
 final case class ChoicesCount(formComponentId: FormComponentId) extends Expr
 final case class TaskStatus(taskId: TaskId) extends Expr
 final case class DisplayAsEntered(formComponentId: FormComponentId) extends Expr
+final case class SpreadsheetColumnCtx(formComponentId: FormComponentId, column: String) extends Expr
+final case class CountIf(formComponentId: FormComponentId, cond: BooleanExpr) extends Expr
 
 sealed trait DateProjection extends Product with Serializable {
   def dateExpr: DateExpr
