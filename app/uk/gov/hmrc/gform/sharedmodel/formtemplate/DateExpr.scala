@@ -27,6 +27,7 @@ sealed trait DateExpr {
   def booleanExprs(): List[BooleanExpr] = this match {
     case DateValueExpr(_)                   => Nil
     case DateFormCtxVar(_)                  => Nil
+    case SpreadsheetColumnDateCtx(_, _)     => Nil
     case DateExprWithOffset(dExpr, _)       => dExpr.booleanExprs()
     case HmrcTaxPeriodCtx(_, _)             => Nil
     case DataRetrieveDateCtx(_, _)          => Nil
@@ -38,8 +39,10 @@ sealed trait DateExpr {
   }
 
   def collect[T](pf: PartialFunction[Expr, T]): List[T] = this match {
-    case DateValueExpr(_)             => Nil
-    case DateFormCtxVar(formCtx)      => formCtx.collect(pf)
+    case DateValueExpr(_)        => Nil
+    case DateFormCtxVar(formCtx) => formCtx.collect(pf)
+    case SpreadsheetColumnDateCtx(formComponentId, column) =>
+      SpreadsheetColumnCtx(formComponentId, column).collect(pf)
     case DateExprWithOffset(dExpr, _) => dExpr.collect(pf)
     case HmrcTaxPeriodCtx(formCtx, _) => formCtx.collect(pf)
     case DataRetrieveDateCtx(_, _)    => Nil
@@ -92,6 +95,7 @@ object DateExprValue {
 }
 
 case class DateValueExpr(value: DateExprValue) extends DateExpr
+case class SpreadsheetColumnDateCtx(formComponentId: FormComponentId, column: String) extends DateExpr
 case class DateFormCtxVar(formCtx: FormCtx) extends DateExpr
 case class DateExprWithOffset(dExpr: DateExpr, offset: OffsetYMD) extends DateExpr
 case class HmrcTaxPeriodCtx(formCtx: FormCtx, hmrcTaxPeriodInfo: HmrcTaxPeriodInfo) extends DateExpr
