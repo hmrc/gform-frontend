@@ -145,7 +145,8 @@ trait FormTemplateSample {
         instructionPdf = None,
         displayFeedbackLink = true,
         noPIITitle = None,
-        showBanner = true
+        showBanner = true,
+        htmlReceiptHeader = None
       ),
       declarationSection = Some(
         DeclarationSection(

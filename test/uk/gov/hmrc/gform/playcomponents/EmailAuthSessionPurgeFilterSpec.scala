@@ -190,7 +190,8 @@ class EmailAuthSessionPurgeFilterSpec extends Spec {
         instructionPdf = None,
         displayFeedbackLink = true,
         noPIITitle = None,
-        showBanner = true
+        showBanner = true,
+        htmlReceiptHeader = None
       ),
       declarationSection = Some(
         DeclarationSection(

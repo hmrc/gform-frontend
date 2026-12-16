@@ -325,6 +325,11 @@ object SummaryRenderingService {
       case _                                                      => summarySection.pdf
     }
 
+    val htmlReceiptHeader: Option[SmartString] = formTemplate.destinations match {
+      case d: DestinationList => d.acknowledgementSection.htmlReceiptHeader
+      case _                  => Option.empty[SmartString]
+    }
+
     val summaryInfo = ExtraInfoSummary(
       formTemplate,
       sfr,
@@ -354,7 +359,7 @@ object SummaryRenderingService {
     )
 
     if (maybeSubmissionDetails.isDefined) {
-      submissionReceipt(summaryInfo, maybeSubmissionDetails)
+      submissionReceipt(summaryInfo, maybeSubmissionDetails, htmlReceiptHeader)
     } else {
       summary(summaryInfo)
     }
