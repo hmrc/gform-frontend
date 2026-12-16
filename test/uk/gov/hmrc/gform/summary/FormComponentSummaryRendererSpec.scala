@@ -33,7 +33,7 @@ import uk.gov.hmrc.gform.lookup.LookupRegistry
 import uk.gov.hmrc.gform.models.{ FastForward, FormModelSupport, SectionSelectorType }
 import uk.gov.hmrc.gform.sharedmodel.ExampleData.{ buildForm, buildFormComponent, buildFormTemplate, destinationList, envelopeWithMapping, nonRepeatingPageSection }
 import uk.gov.hmrc.gform.sharedmodel.form.{ Form, FormData, FormField, FormModelOptics }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Choice, Constant, DisplayInSummary, Equals, FormComponent, FormComponentId, FormCtx, FormTemplate, FormTemplateContext, IncludeIf, InformationMessage, IsFalse, IsTrue, KeyDisplayWidth, Mandatory, MiniSummaryList, MiniSummaryListValue, NoFormat, OptionData, RevealingChoice, RevealingChoiceElement, SectionNumber, SectionOrSummary, SectionTitle4Ga, TemplateSectionIndex, Value }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Choice, Constant, DisplayInSummary, Equals, FormComponent, FormComponentId, FormCtx, FormTemplate, FormTemplateContext, IncludeIf, InformationMessage, IsFalse, IsTrue, KeyDisplayWidth, Mandatory, MiniSummaryList, MiniSummaryListValue, NoFormat, OptionData, PageValidator, RevealingChoice, RevealingChoiceElement, SectionNumber, SectionOrSummary, SectionTitle4Ga, TemplateSectionIndex, ValidIf, Value }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.MiniSummaryRow.ValueRow
 import uk.gov.hmrc.gform.sharedmodel.{ AccessCode, ExampleData, LangADT, LocalisedString, NotChecked, SmartString }
 import uk.gov.hmrc.gform.validation.{ ComponentField, FieldError, FieldOk, HtmlFieldId, PageError, ValidationResult }
@@ -94,10 +94,25 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
     }
     import fixture._
     val lookup = fields.map(field => field.id -> FieldOk(field, field.id.value + " value")).toMap
-    val sharedError = PageError("The values must match", NonEmptyList.of(fields.head, fields(1)))
+    val sharedError = PageError(
+      PageValidator(
+        ValidIf(IsTrue),
+        NonEmptyList.of(fields.head.id, fields(1).id),
+        toSmartString("Aria label"),
+        toSmartString("The values must match")
+      ),
+      NonEmptyList.of(fields.head, fields(1))
+    )
     val sharedResult = ValidationResult(lookup, None, List(sharedError))
     val previousPresentation = ValidationResult(
-      lookup.updated(fields.head.id, FieldError(fields.head, "first value", LinkedHashSet(sharedError.error))),
+      lookup.updated(
+        fields.head.id,
+        FieldError(
+          fields.head,
+          "first value",
+          LinkedHashSet(sharedError.pageValidator.errorMessage.rawDefaultValue(LangADT.En))
+        )
+      ),
       None,
       Nil
     )
@@ -167,7 +182,21 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
         case _ => FieldOk(field, "0")
       }
       val validationResult =
-        ValidationResult(Map(field.id -> result), None, List(PageError("Check the answer", NonEmptyList.one(field))))
+        ValidationResult(
+          Map(field.id -> result),
+          None,
+          List(
+            PageError(
+              PageValidator(
+                ValidIf(IsTrue),
+                NonEmptyList.one(field.id),
+                toSmartString("Aria label"),
+                toSmartString("Check the answer")
+              ),
+              NonEmptyList.one(field)
+            )
+          )
+        )
       val errorSummary = Jsoup.parse(
         PageLevelErrorHtml
           .generateSummaryLevelErrorHtml(validationResult.formFieldValidationResults, Nil, validationResult.pageErrors)

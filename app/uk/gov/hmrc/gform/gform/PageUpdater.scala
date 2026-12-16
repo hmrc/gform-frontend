@@ -74,6 +74,7 @@ class PageUpdater(
         validator.copy(
           validIf = ValidIf(expandBooleanExpr(validator.validIf.booleanExpr)),
           fieldIds = validator.fieldIds.map(_.withIndex(index)),
+          ariaLabel = expandSmartString(validator.ariaLabel),
           errorMessage = expandSmartString(validator.errorMessage)
         )
       })

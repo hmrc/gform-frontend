@@ -397,6 +397,7 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
                   PageValidator(
                     ValidIf(Equals(FormCtx(FormComponentId(firstId)), FormCtx(FormComponentId(secondId)))),
                     NonEmptyList.of(FormComponentId(secondId), FormComponentId(firstId)),
+                    toSmartString("Bank Details", "Manylion banc"),
                     toSmartString("The values must match", "Rhaid cyfateb")
                   ),
                   extraValidators
@@ -473,7 +474,9 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
   it should "run shared validation even when component validIfs are disabled" in new SharedValidatorFixture {
     override def disableValidIfs: Boolean = true
     checked.isFormValid shouldBe false
-    checked.pageErrors.map(_.error) shouldBe List("The values must match")
+    checked.pageErrors.map(_.pageValidator.errorMessage.rawDefaultValue(LangADT.En)) shouldBe List(
+      "The values must match"
+    )
     render(checked).select(".gform-error-group").size shouldBe 1
   }
 
@@ -506,6 +509,7 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
       PageValidator(
         ValidIf(Equals(FormCtx(FormComponentId("unrelated")), FormCtx(FormComponentId("fourth")))),
         NonEmptyList.of(FormComponentId("unrelated"), FormComponentId("fourth")),
+        toSmartString("Aria label"),
         toSmartString("The other values must match")
       )
     )
@@ -533,6 +537,9 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
     document.select(".gform-error-group input").size shouldBe 2
     document.select(".gform-error-group .govuk-error-message").size shouldBe 1
     document.select(".gform-error-group").attr("aria-describedby") shouldBe "first-group-error"
+    document
+      .select("fieldset.govuk-fieldset.gform-error-group > legend.govuk-visually-hidden")
+      .text shouldBe "Bank Details"
     document.select("#first-group-error").text should include("The values must match")
     document.select(".gform-error-group #unrelated").size shouldBe 0
     checked.forgetErrors.isFormValid shouldBe true
@@ -630,7 +637,17 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
     val result = ValidationResult(
       Map(address.id -> ComponentField(address, data)),
       None,
-      List(PageError("Check both answers", NonEmptyList.of(address, second)))
+      List(
+        PageError(
+          PageValidator(
+            ValidIf(IsTrue),
+            NonEmptyList.of(FormComponentId("address"), FormComponentId("reference")),
+            toSmartString("Aria label"),
+            toSmartString("Check both answers")
+          ),
+          NonEmptyList.of(address, second)
+        )
+      )
     )
     result.forSummary(address) match {
       case ComponentField(_, fields) =>

@@ -18,12 +18,15 @@
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.errormessage.ErrorMessage
 
-@(error: PageError, fields: List[Html])(implicit messages: Messages)
+@(error: PageError, fields: List[Html])(implicit messages: Messages, sse: SmartStringEvaluator)
 
-<div class="govuk-form-group govuk-form-group--error gform-error-group" role="group" aria-describedby="@error.errorId">
+<fieldset class="govuk-fieldset gform-error-group" aria-describedby="@error.errorId">
+  <legend class="govuk-label govuk-visually-hidden">@error.pageValidator.ariaLabel.value()</legend>
+  <div class="govuk-form-group--error">
   @{new GovukErrorMessage()(ErrorMessage.errorMessageWithDefaultStringsTranslated(
-    content = Text(error.error),
+    content = Text(error.pageValidator.errorMessage.value()),
     id = Some(error.errorId)
   ))}
   @HtmlFormat.fill(fields)
-</div>
+  </div>
+</fieldset>

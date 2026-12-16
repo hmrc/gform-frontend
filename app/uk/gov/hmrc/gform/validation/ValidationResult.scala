@@ -17,6 +17,7 @@
 package uk.gov.hmrc.gform.validation
 
 import cats.Monoid
+import uk.gov.hmrc.gform.eval.smartstring._
 import uk.gov.hmrc.gform.models.EnteredVariadicFormData
 import uk.gov.hmrc.gform.models.Singleton
 import uk.gov.hmrc.gform.models.gform.FormValidationOutcome
@@ -64,9 +65,10 @@ case class ValidationResult(
   def pageLevelValidationResults(singleton: Singleton): List[PageError] =
     pageErrors.filter(error => singleton.allFormComponentIds.contains(error.fields.head.id))
 
-  def forSummary(formComponent: FormComponent): FormFieldValidationResult =
-    pageErrors.find(_.fields.head.id == formComponent.id).fold(apply(formComponent)) { error =>
+  def forSummary(formComponent: FormComponent)(implicit sse: SmartStringEvaluator): FormFieldValidationResult =
+    pageErrors.find(_.fields.head.id == formComponent.id).fold(apply(formComponent)) { pageError =>
       val result = apply(formComponent)
+      val error = pageError.pageValidator.errorMessage.value()
       result match {
         case ComponentField(component, data) =>
           val firstFieldId = component.multiValueId.fold(_ => HtmlFieldId.indexed(component.id, "0"))(multiple =>
@@ -75,9 +77,9 @@ case class ValidationResult(
           val value = data.get(firstFieldId).flatMap(_.getCurrentValue).getOrElse("")
           ComponentField(
             component,
-            data.updated(firstFieldId, FieldError(component, value, LinkedHashSet(error.error)))
+            data.updated(firstFieldId, FieldError(component, value, LinkedHashSet(error)))
           )
-        case _ => FieldError(formComponent, result.getCurrentValue.getOrElse(""), LinkedHashSet(error.error))
+        case _ => FieldError(formComponent, result.getCurrentValue.getOrElse(""), LinkedHashSet(error))
       }
     }
 

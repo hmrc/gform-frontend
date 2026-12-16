@@ -21,7 +21,7 @@ import cats.implicits._
 import uk.gov.hmrc.gform.models.Atom
 import uk.gov.hmrc.gform.models.ids.ModelComponentId
 import uk.gov.hmrc.gform.sharedmodel.form.FormField
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, FormComponent, FormComponentId, IsAddress, IsOverseasAddress, OverseasAddress }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, FormComponent, FormComponentId, IsAddress, IsOverseasAddress, OverseasAddress, PageValidator }
 
 import scala.collection.mutable.LinkedHashSet
 
@@ -37,7 +37,7 @@ case class ComponentField(
 ) // Used by multivalue fields ie. date, address but also choice and revealingChoice
     extends FormFieldValidationResult
 
-case class PageError(error: String, fields: NonEmptyList[FormComponent]) {
+case class PageError(pageValidator: PageValidator, fields: NonEmptyList[FormComponent]) {
   val errorId: String = fields.head.id.value + "-group-error"
 }
 

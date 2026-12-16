@@ -157,6 +157,7 @@ class ValidationServiceSpec extends Spec with FormModelSupport with VariadicForm
             PageValidator(
               ValidIf(IsFalse),
               NonEmptyList.one(emailField.id),
+              toSmartString("Aria label"),
               toSmartString("Check the email")
             )
           )
@@ -170,7 +171,17 @@ class ValidationServiceSpec extends Spec with FormModelSupport with VariadicForm
       VariadicFormData.create((emailField.modelComponentId, VariadicValue.One(emailStr)))
     ).formModelVisibilityOptics
     val page = optics.formModel(Classic.NormalPage(TemplateSectionIndex(0)))
-    val pageErrors = List(PageError("Check the email", NonEmptyList.one(emailField)))
+    val pageErrors = List(
+      PageError(
+        PageValidator(
+          ValidIf(IsFalse),
+          NonEmptyList.one(emailField.id),
+          toSmartString("Aria label"),
+          toSmartString("Check the email")
+        ),
+        NonEmptyList.one(emailField)
+      )
+    )
     val service = new ValidationService(connector, lookupRegistry, ComponentChecker.NonShortCircuitInterpreter)
     when(
       connector.sendEmail(any[ConfirmationCodeWithEmailService]())(any[HeaderCarrier](), any[ExecutionContext]())

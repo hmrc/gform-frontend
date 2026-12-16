@@ -19,6 +19,7 @@ package uk.gov.hmrc.gform.gform
 import cats.data.NonEmptyList
 import play.api.i18n.Messages
 import play.twirl.api.Html
+import uk.gov.hmrc.gform.eval.smartstring._
 import uk.gov.hmrc.gform.models.ids.ModelComponentId
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, IsAddress, IsChoice, IsOverseasAddress, IsRevealingChoice, OverseasAddress }
 import uk.gov.hmrc.gform.validation.{ ComponentField, FormFieldValidationResult, HtmlFieldId, PageError }
@@ -85,9 +86,11 @@ object PageLevelErrorHtml {
       NoErrors
   }
 
-  def pageValidatorErrors(pageErrors: List[PageError])(implicit messages: Messages): HasErrors = {
-    val errorsHtml = pageErrors.map { error =>
-      val firstField = error.fields.head
+  def pageValidatorErrors(
+    pageErrors: List[PageError]
+  )(implicit messages: Messages, sse: SmartStringEvaluator): HasErrors = {
+    val errorsHtml = pageErrors.map { pageError =>
+      val firstField = pageError.fields.head
       val target = firstField match {
         case IsChoice(_) | IsRevealingChoice(_) => HtmlFieldId.indexed(firstField.id, "0").toHtmlId
         case _ =>
@@ -95,7 +98,7 @@ object PageLevelErrorHtml {
             HtmlFieldId.pure(multiple.atoms.head).toHtmlId
           )
       }
-      ErrorLink(href = Some("#" + target), content = content.Text(error.error))
+      ErrorLink(href = Some("#" + target), content = content.Text(pageError.pageValidator.errorMessage.value()))
     }
     val errorSummary = ErrorSummary(
       errorList = errorsHtml,
@@ -117,18 +120,18 @@ object PageLevelErrorHtml {
     listValidation: List[FormFieldValidationResult],
     globalErrors: List[ErrorLink],
     pageErrors: List[PageError] = Nil
-  )(implicit messages: Messages): HasErrors =
+  )(implicit messages: Messages, sse: SmartStringEvaluator): HasErrors =
     generateErrorHtml(
       listValidation,
-      globalErrors ++ pageErrors.map { error =>
-        val firstField = error.fields.head
+      globalErrors ++ pageErrors.map { pageError =>
+        val firstField = pageError.fields.head
         val htmlFieldId = firstField match {
           case IsChoice(_) | IsRevealingChoice(_) => HtmlFieldId.indexed(firstField.id, "0")
           case _                                  => HtmlFieldId.pure(firstField.modelComponentId)
         }
         ErrorLink(
           href = Some(s"#${htmlFieldId.toHtmlId}-error-message"),
-          content = content.Text(error.error)
+          content = content.Text(pageError.pageValidator.errorMessage.value())
         )
       },
       summaryLevel = true
