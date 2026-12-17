@@ -16,7 +16,6 @@
 
 package uk.gov.hmrc.gform.commons
 
-import cats.implicits._
 import org.intellij.markdown.IElementType
 import org.intellij.markdown.flavours.gfm.GFMFlavourDescriptor
 import org.intellij.markdown.html.HtmlGenerator
@@ -35,8 +34,6 @@ object MarkDownUtil {
 
   private val markdownControlCharacters =
     List("\\", "/", "`", "*", "_", "{", "}", "[", "]", "(", ")", "#", "+", "-", ".", "!")
-
-  private val acknowledgementHeaderPattern = "(@####|@###|@##|@#)".r
 
   private def addTargetToLinks(doc: Document) = {
     val links = doc.getElementsByAttribute("href")
@@ -72,12 +69,8 @@ object MarkDownUtil {
     doc
   }
 
-  private def addDefaultClassesToHeaders(doc: Document, renderLargerHeaders: Boolean) = {
-    val headings =
-      if (renderLargerHeaders)
-        Seq("h1" -> "govuk-heading-xl", "h2" -> "govuk-heading-l", "h3" -> "govuk-heading-m", "h4" -> "govuk-heading-s")
-      else
-        Seq("h1" -> "govuk-heading-l", "h2" -> "govuk-heading-m", "h3" -> "govuk-heading-s")
+  private def addDefaultClassesToHeaders(doc: Document) = {
+    val headings = Seq("h1" -> "govuk-heading-l", "h2" -> "govuk-heading-m", "h3" -> "govuk-heading-s")
 
     headings.foreach { case (tag, className) =>
       val element = doc.select(tag)
@@ -88,40 +81,13 @@ object MarkDownUtil {
     doc
   }
 
-  private def enhanceHtml(html: String, renderLargerHeaders: Boolean): String = {
+  private def enhanceHtml(html: String): String = {
     val doc: Document = Jsoup.parse(html)
     addTargetToLinks(doc)
     addDefaultClassesToLists(doc)
-    addDefaultClassesToHeaders(doc, renderLargerHeaders)
+    addDefaultClassesToHeaders(doc)
     doc.body().html()
   }
-
-  private def replaceHashesForAcknowledgementSection(input: String): (Boolean, CharSequence) =
-    (
-      acknowledgementHeaderPattern.findFirstIn(input).isDefined,
-      input
-        .split("\n")
-        .map { line =>
-          val index = acknowledgementHeaderPattern.findFirstIn(line).map(line.indexOf).getOrElse(-1)
-
-          if (index =!= -1) {
-            val matchedLength = acknowledgementHeaderPattern.findFirstIn(line).getOrElse("").length
-            val text = line.substring(index + matchedLength).replaceAll("#*$", "")
-
-            val classIndex = matchedLength - 1
-            classIndex match {
-              case 1 => s"""# $text"""
-              case 2 => s"""## $text"""
-              case 3 => s"""### $text"""
-              case 4 => s"""#### $text"""
-              case _ => s"""$text"""
-            }
-          } else {
-            line
-          }
-        }
-        .mkString("\n")
-    )
 
   def markDownParser(ls: LocalisedString)(implicit l: LangADT): Html = {
     val markDownText = removeSpacesForStrong(ls.value)
@@ -134,17 +100,17 @@ object MarkDownUtil {
   }
 
   def markDownParser(markDownText0: String): Html = {
-    val normalizedMarkdownText = markDownText0.trim.replaceAll(" +", " ")
-    val (renderLargerHeaders, markDownText) = replaceHashesForAcknowledgementSection(normalizedMarkdownText)
+    val markDownText = markDownText0.trim.replaceAll(" +", " ")
     val flavour = new GFMFlavourDescriptor
     val parsedTree =
-      new MarkdownParser(flavour, true, NonCancellable).parse(new IElementType("ROOT"), markDownText, true)
+      new MarkdownParser(flavour, true, NonCancellable)
+        .parse(new IElementType("ROOT"), markDownText: CharSequence, true)
     val tagRenderer = new HtmlGenerator.DefaultTagRenderer(
       (_, _, attributes: java.lang.Iterable[_ <: CharSequence]) => attributes,
       false
     )
-    val html = new HtmlGenerator(markDownText.toString, parsedTree, flavour, false).generateHtml(tagRenderer)
-    Html(unescapeMarkdownHtml(enhanceHtml(html, renderLargerHeaders)))
+    val html = new HtmlGenerator(markDownText, parsedTree, flavour, false).generateHtml(tagRenderer)
+    Html(unescapeMarkdownHtml(enhanceHtml(html)))
   }
 
   def escapeMarkdown(s: String): String = {
@@ -168,7 +134,7 @@ object MarkDownUtil {
       .map { line =>
         // Add space after line start #(s) for headings if missing (this appears to now
         // mandated by the markdown HTML generator)
-        line.replaceFirst("^(@?#+)(\\w)", "$1 $2")
+        line.replaceFirst("^(#+)(\\w)", "$1 $2")
       }
       .mkString("\n")
 }
