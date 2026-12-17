@@ -41,7 +41,9 @@ object AllPageModelExpressions extends ExprExtractorHelpers {
       }
 
       val validatorExpressions = page.pageValidators.flatMap { validator =>
-        validator.validIf.booleanExpr.allExpressions ++ validator.errorMessage.allInterpolations
+        validator.validIf.booleanExpr.allExpressions ++
+          validator.ariaLabel.allInterpolations ++
+          validator.errorMessage.allInterpolations
       }
       pageExprs ++ dataRetrieveExpressions ++ validatorExpressions
     }

@@ -34,6 +34,7 @@ class FormComponentValidatorSpec extends Spec {
     val validator = PageValidator(
       ValidIf(Equals(FormCtx(FormComponentId("first")), FormCtx(FormComponentId("second")))),
       NonEmptyList.of(FormComponentId("first"), FormComponentId("second")),
+      toSmartString("Aria label"),
       toSmartString("The values must match")
     )
 
@@ -43,7 +44,12 @@ class FormComponentValidatorSpec extends Spec {
 
   it should "reject invalid field IDs when reading JSON" in {
     val validator =
-      PageValidator(ValidIf(IsTrue), NonEmptyList.one(FormComponentId("first")), toSmartString("The values must match"))
+      PageValidator(
+        ValidIf(IsTrue),
+        NonEmptyList.one(FormComponentId("first")),
+        toSmartString("Aria label"),
+        toSmartString("The values must match")
+      )
     val json = Json.toJsObject(validator) ++ Json.obj("fieldIds" -> List("invalid-id"))
 
     json.validate[PageValidator].isError shouldBe true
@@ -54,6 +60,7 @@ class FormComponentValidatorSpec extends Spec {
     val validator = PageValidator(
       ValidIf(IsTrue),
       NonEmptyList.one(FormComponentId("first")),
+      toSmartString("Aria label"),
       toSmartString("The values must match")
     )
     val page = buildPage(Nil).copy(

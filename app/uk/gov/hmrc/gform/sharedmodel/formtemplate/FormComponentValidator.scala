@@ -30,7 +30,12 @@ object FormComponentValidator {
 
 }
 
-case class PageValidator(validIf: ValidIf, fieldIds: NonEmptyList[FormComponentId], errorMessage: SmartString)
+case class PageValidator(
+  validIf: ValidIf,
+  fieldIds: NonEmptyList[FormComponentId],
+  ariaLabel: SmartString,
+  errorMessage: SmartString
+)
 
 object PageValidator {
   import JsonUtils.nelFormat

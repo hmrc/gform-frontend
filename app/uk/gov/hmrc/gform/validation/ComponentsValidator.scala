@@ -345,8 +345,6 @@ object PageValidatorHelper {
   def validate(
     formModelVisibilityOptics: FormModelVisibilityOptics,
     page: Page
-  )(implicit
-    sse: SmartStringEvaluator
   ): List[PageError] =
     page.pageValidators.flatMap { validator =>
       val fieldIds = validator.fieldIds.toList.toSet
@@ -357,6 +355,6 @@ object PageValidatorHelper {
       else
         NonEmptyList
           .fromList(membersInPageOrder)
-          .map(fields => PageError(validator.errorMessage.value(), fields))
+          .map(fields => PageError(validator, fields))
     }
 }
