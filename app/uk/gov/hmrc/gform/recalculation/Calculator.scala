@@ -799,7 +799,7 @@ final class RealCalculator(
     EvaluationStatus.NumberResult(choicesAvailable)
   }
 
-  private def evalCountIf(formComponentId: FormComponentId, cond: BooleanExpr): EvaluationStatus = {
+  private def evalCountIf(formComponentId: FormComponentId, cond: BooleanExpr, scope: ExprScope): EvaluationStatus = {
     val rows: List[Map[String, String]] =
       evaluationContext.thirdPartyData.bulkUploadLookup
         .flatMap(_.get(formComponentId))
@@ -808,7 +808,7 @@ final class RealCalculator(
           case BulkUploadResult.Error(_) => Nil
         }
 
-    val count = rows.count(row => evalBooleanExpr(SpreadsheetRowSubstituter(formComponentId, row, cond)))
+    val count = rows.count(row => evalBooleanExpr(SpreadsheetRowSubstituter(formComponentId, row, cond), scope))
     EvaluationStatus.NumberResult(count)
   }
 
@@ -1052,7 +1052,7 @@ final class RealCalculator(
         evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case ChoicesRevealedField(formComponentId) => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case DisplayAsEntered(formComponentId)     => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
-      case CountIf(formComponentId, cond)        => evalCountIf(formComponentId, cond)
+      case CountIf(formComponentId, cond)        => evalCountIf(formComponentId, cond, scope)
       case SpreadsheetColumnCtx(_, _)            => EvaluationStatus.Empty // Has meaning only inside CountIf
       case Else(field1, field2) =>
         val l = evalExpr(field1, scope, staticTypeData, behaviour)
