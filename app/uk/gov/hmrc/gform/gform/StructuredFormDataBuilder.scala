@@ -180,10 +180,11 @@ class StructuredFormDataBuilder(
                 val default = (0, optionData)
                 optionData.dynamic.fold(default) {
                   case Dynamic.DataRetrieveBased(scoped) =>
-                    val index = scoped.expr match {
-                      case IndexOfDataRetrieveCtx(_, expr) => exprToIndexNumber(scoped)
+                    val expr = scoped.map {
+                      case IndexOfDataRetrieveCtx(_, expr) => expr
                       case other                           => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
                     }
+                    val index = exprToIndexNumber(expr)
                     index -> optionData
                   case Dynamic.ATLBased(formComponentId) =>
                     formComponentId.modelComponentId.maybeIndex.fold(default)(_ -> optionData)
@@ -201,10 +202,11 @@ class StructuredFormDataBuilder(
               val default = (0, optionData)
               optionData.dynamic.fold(default) {
                 case Dynamic.DataRetrieveBased(scoped) =>
-                  val index = scoped.expr match {
-                    case IndexOfDataRetrieveCtx(_, expr) => exprToIndexNumber(scoped)
+                  val expr = scoped.map {
+                    case IndexOfDataRetrieveCtx(_, expr) => expr
                     case other                           => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
                   }
+                  val index = exprToIndexNumber(expr)
                   index -> optionData
                 case Dynamic.ATLBased(formComponentId) =>
                   formComponentId.modelComponentId.maybeIndex.fold(default)(_ -> optionData)
