@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.gform
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import uk.gov.hmrc.gform.Helpers.toSmartString
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Dynamic, IncludeIf, IsFalse, IsTrue, TableComp, TableHeadCell, TableValue, TableValueRow }
 import munit.FunSuite
@@ -70,10 +71,10 @@ class SectionRenderingServiceSuite extends FunSuite {
 
   private def isVisibleValueRow(
     row: TableValueRow
-  ): Boolean = row.includeIf.fold(true)(includeIf => includeIf === IncludeIf(IsTrue))
+  ): Boolean = row.includeIf.fold(true)(includeIf => includeIf === IncludeIf(ScopedBooleanExpr.normal(IsTrue)))
 
   private val visible = Option.empty[IncludeIf]
-  private val invisible = Some(IncludeIf(IsFalse))
+  private val invisible = Some(IncludeIf(ScopedBooleanExpr.normal(IsFalse)))
 
   test("TableComp normalisation - do nothing if includeIf are not present") {
 

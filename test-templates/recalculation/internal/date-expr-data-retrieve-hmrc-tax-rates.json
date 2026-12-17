@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -126,8 +141,13 @@
                         }
                       },
                       "expr": {
-                        "Constant": {
-                          "value": "APD"
+                        "expr": {
+                          "Constant": {
+                            "value": "APD"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -140,8 +160,13 @@
                         }
                       },
                       "expr": {
-                        "Constant": {
-                          "value": "DOM-RDCD"
+                        "expr": {
+                          "Constant": {
+                            "value": "DOM-RDCD"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -154,8 +179,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "enterDate"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "enterDate"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -324,26 +354,31 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "DateBefore": {
-                    "left": {
-                      "DataRetrieveDateCtx": {
-                        "id": "apdRate",
-                        "attribute": {
-                          "name": "startDate"
+                  "expr": {
+                    "DateBefore": {
+                      "left": {
+                        "DataRetrieveDateCtx": {
+                          "id": "apdRate",
+                          "attribute": {
+                            "name": "startDate"
+                          }
                         }
-                      }
-                    },
-                    "right": {
-                      "DateValueExpr": {
-                        "value": {
-                          "ExactDateExprValue": {
-                            "year": 2024,
-                            "month": 3,
-                            "day": 31
+                      },
+                      "right": {
+                        "DateValueExpr": {
+                          "value": {
+                            "ExactDateExprValue": {
+                              "year": 2024,
+                              "month": 3,
+                              "day": 31
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -351,7 +386,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -384,7 +424,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

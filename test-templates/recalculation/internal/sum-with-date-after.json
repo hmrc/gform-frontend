@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,141 +93,186 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "pageA"
-                          }
-                        },
-                        {
-                          "FormCtx": {
-                            "formComponentId": "startDate"
-                          }
-                        },
-                        {
-                          "IfElse": {
-                            "cond": {
-                              "DateAfter": {
-                                "left": {
-                                  "DateFormCtxVar": {
-                                    "formCtx": {
-                                      "formComponentId": "startDate"
-                                    }
-                                  }
-                                },
-                                "right": {
-                                  "DateValueExpr": {
-                                    "value": {
-                                      "ExactDateExprValue": {
-                                        "year": 2024,
-                                        "month": 1,
-                                        "day": 1
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "field1": {
-                              "Constant": {
-                                "value": "10"
-                              }
-                            },
-                            "field2": {
-                              "Constant": {
-                                "value": "20"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "pageA"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
                         },
                         {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "pageA"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "startDate"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "DateAfter": {
-                                    "left": {
-                                      "DateFormCtxVar": {
-                                        "formCtx": {
-                                          "formComponentId": "startDate"
+                            }
+                          }
+                        },
+                        {
+                          "expr": {
+                            "IfElse": {
+                              "cond": {
+                                "DateAfter": {
+                                  "left": {
+                                    "DateFormCtxVar": {
+                                      "formCtx": {
+                                        "formComponentId": "startDate"
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "DateValueExpr": {
+                                      "value": {
+                                        "ExactDateExprValue": {
+                                          "year": 2024,
+                                          "month": 1,
+                                          "day": 1
                                         }
                                       }
-                                    },
-                                    "right": {
-                                      "DateValueExpr": {
-                                        "value": {
-                                          "ExactDateExprValue": {
-                                            "year": 2024,
-                                            "month": 1,
-                                            "day": 1
+                                    }
+                                  }
+                                }
+                              },
+                              "field1": {
+                                "Constant": {
+                                  "value": "10"
+                                }
+                              },
+                              "field2": {
+                                "Constant": {
+                                  "value": "20"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "expr": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "pageA"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "DateAfter": {
+                                      "left": {
+                                        "DateFormCtxVar": {
+                                          "formCtx": {
+                                            "formComponentId": "startDate"
                                           }
                                         }
-                                      }
-                                    }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "Sum": {
-                            "field1": {
-                              "Add": {
-                                "field1": {
-                                  "FormCtx": {
-                                    "formComponentId": "pageA"
-                                  }
-                                },
-                                "field2": {
-                                  "IfElse": {
-                                    "cond": {
-                                      "DateAfter": {
-                                        "left": {
-                                          "DateFormCtxVar": {
-                                            "formCtx": {
-                                              "formComponentId": "startDate"
+                                      },
+                                      "right": {
+                                        "DateValueExpr": {
+                                          "value": {
+                                            "ExactDateExprValue": {
+                                              "year": 2024,
+                                              "month": 1,
+                                              "day": 1
                                             }
                                           }
-                                        },
-                                        "right": {
-                                          "DateValueExpr": {
-                                            "value": {
-                                              "ExactDateExprValue": {
-                                                "year": 2024,
-                                                "month": 1,
-                                                "day": 1
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "expr": {
+                            "Sum": {
+                              "field1": {
+                                "Add": {
+                                  "field1": {
+                                    "FormCtx": {
+                                      "formComponentId": "pageA"
+                                    }
+                                  },
+                                  "field2": {
+                                    "IfElse": {
+                                      "cond": {
+                                        "DateAfter": {
+                                          "left": {
+                                            "DateFormCtxVar": {
+                                              "formCtx": {
+                                                "formComponentId": "startDate"
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "DateValueExpr": {
+                                              "value": {
+                                                "ExactDateExprValue": {
+                                                  "year": 2024,
+                                                  "month": 1,
+                                                  "day": 1
+                                                }
                                               }
                                             }
                                           }
                                         }
-                                      }
-                                    },
-                                    "field1": {
-                                      "Constant": {
-                                        "value": "10"
-                                      }
-                                    },
-                                    "field2": {
-                                      "Constant": {
-                                        "value": "20"
+                                      },
+                                      "field1": {
+                                        "Constant": {
+                                          "value": "10"
+                                        }
+                                      },
+                                      "field2": {
+                                        "Constant": {
+                                          "value": "20"
+                                        }
                                       }
                                     }
                                   }
                                 }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -254,7 +309,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -288,7 +352,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -310,15 +383,24 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "GreaterThanOrEquals": {
-                      "left": {
-                        "FormCtx": {
-                          "formComponentId": "pageA"
+                    "expr": {
+                      "GreaterThanOrEquals": {
+                        "left": {
+                          "FormCtx": {
+                            "formComponentId": "pageA"
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "100"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "100"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -328,7 +410,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -371,50 +462,59 @@
                   },
                   "interpolations": [
                     {
-                      "Sum": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "pageA"
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "DateAfter": {
-                                    "left": {
-                                      "DateFormCtxVar": {
-                                        "formCtx": {
-                                          "formComponentId": "startDate"
+                      "expr": {
+                        "Sum": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "pageA"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "DateAfter": {
+                                      "left": {
+                                        "DateFormCtxVar": {
+                                          "formCtx": {
+                                            "formComponentId": "startDate"
+                                          }
                                         }
-                                      }
-                                    },
-                                    "right": {
-                                      "DateValueExpr": {
-                                        "value": {
-                                          "ExactDateExprValue": {
-                                            "year": 2024,
-                                            "month": 1,
-                                            "day": 1
+                                      },
+                                      "right": {
+                                        "DateValueExpr": {
+                                          "value": {
+                                            "ExactDateExprValue": {
+                                              "year": 2024,
+                                              "month": 1,
+                                              "day": 1
+                                            }
                                           }
                                         }
                                       }
                                     }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
                                   }
                                 }
                               }
                             }
+                          }
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
                           }
                         }
                       }
@@ -426,7 +526,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -512,50 +621,59 @@
                   },
                   "interpolations": [
                     {
-                      "Sum": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "pageA"
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "DateAfter": {
-                                    "left": {
-                                      "DateFormCtxVar": {
-                                        "formCtx": {
-                                          "formComponentId": "startDate"
+                      "expr": {
+                        "Sum": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "pageA"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "DateAfter": {
+                                      "left": {
+                                        "DateFormCtxVar": {
+                                          "formCtx": {
+                                            "formComponentId": "startDate"
+                                          }
                                         }
-                                      }
-                                    },
-                                    "right": {
-                                      "DateValueExpr": {
-                                        "value": {
-                                          "ExactDateExprValue": {
-                                            "year": 2024,
-                                            "month": 1,
-                                            "day": 1
+                                      },
+                                      "right": {
+                                        "DateValueExpr": {
+                                          "value": {
+                                            "ExactDateExprValue": {
+                                              "year": 2024,
+                                              "month": 1,
+                                              "day": 1
+                                            }
                                           }
                                         }
                                       }
                                     }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
                                   }
                                 }
                               }
                             }
+                          }
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
                           }
                         }
                       }
@@ -591,61 +709,66 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "pageA"
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "DateAfter": {
-                                    "left": {
-                                      "DateFormCtxVar": {
-                                        "formCtx": {
-                                          "formComponentId": "startDate"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "pageA"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "DateAfter": {
+                                      "left": {
+                                        "DateFormCtxVar": {
+                                          "formCtx": {
+                                            "formComponentId": "startDate"
+                                          }
                                         }
-                                      }
-                                    },
-                                    "right": {
-                                      "DateValueExpr": {
-                                        "value": {
-                                          "ExactDateExprValue": {
-                                            "year": 2024,
-                                            "month": 1,
-                                            "day": 1
+                                      },
+                                      "right": {
+                                        "DateValueExpr": {
+                                          "value": {
+                                            "ExactDateExprValue": {
+                                              "year": 2024,
+                                              "month": 1,
+                                              "day": 1
+                                            }
                                           }
                                         }
                                       }
                                     }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "153"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "153"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -653,7 +776,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -741,7 +869,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -774,7 +907,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -784,7 +922,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -842,52 +985,57 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "pageA"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "DateAfter": {
-                                                      "left": {
-                                                        "DateFormCtxVar": {
-                                                          "formCtx": {
-                                                            "formComponentId": "startDate"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "pageA"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "DateAfter": {
+                                                        "left": {
+                                                          "DateFormCtxVar": {
+                                                            "formCtx": {
+                                                              "formComponentId": "startDate"
+                                                            }
                                                           }
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "DateValueExpr": {
-                                                          "value": {
-                                                            "ExactDateExprValue": {
-                                                              "year": 2024,
-                                                              "month": 1,
-                                                              "day": 1
+                                                        },
+                                                        "right": {
+                                                          "DateValueExpr": {
+                                                            "value": {
+                                                              "ExactDateExprValue": {
+                                                                "year": 2024,
+                                                                "month": 1,
+                                                                "day": 1
+                                                              }
                                                             }
                                                           }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -908,48 +1056,53 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "pageA"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "DateAfter": {
-                                                  "left": {
-                                                    "DateFormCtxVar": {
-                                                      "formCtx": {
-                                                        "formComponentId": "startDate"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "pageA"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "DateAfter": {
+                                                    "left": {
+                                                      "DateFormCtxVar": {
+                                                        "formCtx": {
+                                                          "formComponentId": "startDate"
+                                                        }
                                                       }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "DateValueExpr": {
-                                                      "value": {
-                                                        "ExactDateExprValue": {
-                                                          "year": 2024,
-                                                          "month": 1,
-                                                          "day": 1
+                                                    },
+                                                    "right": {
+                                                      "DateValueExpr": {
+                                                        "value": {
+                                                          "ExactDateExprValue": {
+                                                            "year": 2024,
+                                                            "month": 1,
+                                                            "day": 1
+                                                          }
                                                         }
                                                       }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -970,8 +1123,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "pageA"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "pageA"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

@@ -19,7 +19,7 @@ package uk.gov.hmrc.gform.gform
 import play.api.i18n.Messages
 import uk.gov.hmrc.gform.models.optics.FormModelVisibilityOptics
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.Destination.{ AsyncHandlebarsHttpApi, HandlebarsHttpApi }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Expr, FormTemplate }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormTemplate, ScopedExpr }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.DestinationIncludeIf.IncludeIfValue
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.{ DestinationIncludeIf, DestinationWithCustomerCaseflow, DestinationWithCustomerId, DestinationWithNiRefundClaimBankDetails, DestinationWithNrsOrchestrator, DestinationWithPaymentReference, DestinationWithPegaCaseId, DestinationWithTaxpayerId }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.Destinations.DestinationList
@@ -45,7 +45,8 @@ object DestinationEvaluator {
             val customerId =
               formModelVisibilityOptics.evalAndApplyTypeInfoFirst(d.customerId()).stringRepresentation.take(32)
 
-            val caseId = d.caseId().map(formModelVisibilityOptics.evalAndApplyTypeInfoFirst(_).stringRepresentation)
+            val caseId =
+              d.caseId().map(e => formModelVisibilityOptics.evalAndApplyTypeInfoFirst(e).stringRepresentation)
 
             DestinationResult(
               d.id,
@@ -113,11 +114,11 @@ object DestinationEvaluator {
             val paymentReference =
               formModelVisibilityOptics.evalAndApplyTypeInfoFirst(d.paymentReference).stringRepresentation
             val nino =
-              d.nino.map(formModelVisibilityOptics.evalAndApplyTypeInfoFirst(_).stringRepresentation)
+              d.nino.map(e => formModelVisibilityOptics.evalAndApplyTypeInfoFirst(e).stringRepresentation)
             val utr =
-              d.utr.map(formModelVisibilityOptics.evalAndApplyTypeInfoFirst(_).stringRepresentation)
+              d.utr.map(e => formModelVisibilityOptics.evalAndApplyTypeInfoFirst(e).stringRepresentation)
             val postalCode =
-              d.postalCode.map(formModelVisibilityOptics.evalAndApplyTypeInfoFirst(_).stringRepresentation)
+              d.postalCode.map(e => formModelVisibilityOptics.evalAndApplyTypeInfoFirst(e).stringRepresentation)
 
             DestinationResult(
               d.id,
@@ -164,7 +165,7 @@ object DestinationEvaluator {
             val accountNumber =
               formModelVisibilityOptics.evalAndApplyTypeInfoFirst(d.accountNumber).stringRepresentation
             val rollNumber =
-              d.rollNumber.map(formModelVisibilityOptics.evalAndApplyTypeInfoFirst(_).stringRepresentation)
+              d.rollNumber.map(e => formModelVisibilityOptics.evalAndApplyTypeInfoFirst(e).stringRepresentation)
             val refundClaimReference =
               formModelVisibilityOptics.evalAndApplyTypeInfoFirst(d.refundClaimReference).stringRepresentation
             val nino = formModelVisibilityOptics.evalAndApplyTypeInfoFirst(d.nino).stringRepresentation
@@ -186,7 +187,8 @@ object DestinationEvaluator {
               None
             )
           case d: DestinationWithNrsOrchestrator =>
-            def evalString(expr: Expr) = formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr).stringRepresentation
+            def evalString(expr: ScopedExpr) =
+              formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr).stringRepresentation
 
             NRSOrchestratorDestinationResult(
               d.id,

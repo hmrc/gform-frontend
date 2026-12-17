@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.models
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import org.scalatest.freespec.AnyFreeSpecLike
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.prop.TableDrivenPropertyChecks.{ Table, forAll }
@@ -57,7 +58,7 @@ class FastForwardSpec extends AnyFreeSpecLike with FormModelSupport with Variadi
               page(List(mkFormComponent("fc1", Value))),
               page(
                 List(mkFormComponent("fc2", Value)),
-                Some(IncludeIf(Equals(FormCtx(FormComponentId("fc1")), Constant("a"))))
+                Some(IncludeIf(ScopedBooleanExpr.normal(Equals(FormCtx(FormComponentId("fc1")), Constant("a")))))
               )
             )
           ),
@@ -72,7 +73,7 @@ class FastForwardSpec extends AnyFreeSpecLike with FormModelSupport with Variadi
               page(List(mkFormComponent("fc1", Value))),
               page(
                 List(mkFormComponent("fc2", Value)),
-                Some(IncludeIf(Equals(FormCtx(FormComponentId("fc1")), Constant("b"))))
+                Some(IncludeIf(ScopedBooleanExpr.normal(Equals(FormCtx(FormComponentId("fc1")), Constant("b")))))
               )
             )
           ),

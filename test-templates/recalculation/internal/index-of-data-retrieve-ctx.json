@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -151,7 +176,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -174,8 +204,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "nino"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "nino"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -188,8 +223,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "taxYear"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "taxYear"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -375,7 +415,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -408,11 +453,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "employments",
-                                        "attribute": {
-                                          "name": "employerName"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "employments",
+                                          "attribute": {
+                                            "name": "employerName"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -422,16 +472,23 @@
                             "dynamic": {
                               "DataRetrieveBased": {
                                 "indexOfDataRetrieveCtx": {
-                                  "ctx": {
-                                    "id": "employments",
-                                    "attribute": {
-                                      "name": "employerName"
+                                  "expr": {
+                                    "IndexOfDataRetrieveCtx": {
+                                      "ctx": {
+                                        "id": "employments",
+                                        "attribute": {
+                                          "name": "employerName"
+                                        }
+                                      },
+                                      "expr": {
+                                        "Constant": {
+                                          "value": "0"
+                                        }
+                                      }
                                     }
                                   },
-                                  "expr": {
-                                    "Constant": {
-                                      "value": "0"
-                                    }
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -507,6 +564,39 @@
                     },
                     "interpolations": [
                       {
+                        "expr": {
+                          "IndexOfDataRetrieveCtx": {
+                            "ctx": {
+                              "id": "employments",
+                              "attribute": {
+                                "name": "sequenceNumber"
+                              }
+                            },
+                            "expr": {
+                              "IndexOfInChoice": {
+                                "value": {
+                                  "StringBased": {
+                                    "value": "EMP"
+                                  }
+                                },
+                                "formComponentId": "employer"
+                              }
+                            }
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "includeIf": {
+                "booleanExpr": {
+                  "expr": {
+                    "Equals": {
+                      "left": {
                         "IndexOfDataRetrieveCtx": {
                           "ctx": {
                             "id": "employments",
@@ -525,39 +615,16 @@
                             }
                           }
                         }
-                      }
-                    ]
-                  }
-                }
-              },
-              "includeIf": {
-                "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "IndexOfDataRetrieveCtx": {
-                        "ctx": {
-                          "id": "employments",
-                          "attribute": {
-                            "name": "sequenceNumber"
-                          }
-                        },
-                        "expr": {
-                          "IndexOfInChoice": {
-                            "value": {
-                              "StringBased": {
-                                "value": "EMP"
-                              }
-                            },
-                            "formComponentId": "employer"
-                          }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "2345678"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "2345678"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -565,7 +632,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

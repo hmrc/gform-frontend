@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -108,7 +123,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -118,7 +138,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -148,7 +173,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -173,8 +203,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "sortCode"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "sortCode"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -189,8 +224,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "accountNumber"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "accountNumber"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -401,7 +441,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -434,7 +479,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -444,7 +494,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -486,11 +541,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "isValid"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "isValid"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -519,11 +579,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "sortCodeIsPresentOnEISCD"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "sortCodeIsPresentOnEISCD"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -552,11 +617,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "sortCodeBankName"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "sortCodeBankName"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -585,11 +655,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "nonStandardAccountDetailsRequiredForBacs"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "nonStandardAccountDetailsRequiredForBacs"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -618,11 +693,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "sortCodeSupportsDirectDebit"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "sortCodeSupportsDirectDebit"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -651,11 +731,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "sortCodeSupportsDirectCredit"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "sortCodeSupportsDirectCredit"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -684,11 +769,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "bankDetails",
-                                        "attribute": {
-                                          "name": "iban"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "bankDetails",
+                                          "attribute": {
+                                            "name": "iban"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -700,14 +790,24 @@
                       ],
                       "displayInSummary": {
                         "booleanExpression": {
-                          "IsTrue": {}
+                          "expr": {
+                            "IsTrue": {}
+                          },
+                          "scope": {
+                            "Normal": {}
+                          }
                         }
                       }
                     }
                   },
                   "displayInSummary": {
                     "booleanExpression": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "onlyShowOnSummary": false,

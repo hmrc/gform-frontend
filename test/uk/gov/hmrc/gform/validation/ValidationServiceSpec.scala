@@ -16,6 +16,8 @@
 
 package uk.gov.hmrc.gform.validation
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import cats.data.NonEmptyList
 import org.junit.Assert.assertTrue
 import org.mockito.ArgumentMatchers.any
@@ -64,7 +66,7 @@ class ValidationServiceSpec extends Spec with FormModelSupport with VariadicForm
         FormComponentId("code"),
         EmailVerifierService.digitalContact(EmailTemplateId("code_template"), None)
       ),
-      Value
+      ScopedExpr.normal(Value)
     ),
     toSmartString("Email"),
     false,
@@ -82,7 +84,7 @@ class ValidationServiceSpec extends Spec with FormModelSupport with VariadicForm
   )
   private val verifyField: FormComponent = FormComponent(
     FormComponentId("code"),
-    Text(ShortText.default, Value),
+    Text(ShortText.default, ScopedExpr.normal(Value)),
     toSmartString("Verify code"),
     false,
     None,
@@ -155,7 +157,7 @@ class ValidationServiceSpec extends Spec with FormModelSupport with VariadicForm
         validators = Some(
           NonEmptyList.one(
             PageValidator(
-              ValidIf(IsFalse),
+              ValidIf(ScopedBooleanExpr.normal(IsFalse)),
               NonEmptyList.one(emailField.id),
               toSmartString("Aria label"),
               toSmartString("Check the email")
@@ -174,7 +176,7 @@ class ValidationServiceSpec extends Spec with FormModelSupport with VariadicForm
     val pageErrors = List(
       PageError(
         PageValidator(
-          ValidIf(IsFalse),
+          ValidIf(ScopedBooleanExpr.normal(IsFalse)),
           NonEmptyList.one(emailField.id),
           toSmartString("Aria label"),
           toSmartString("Check the email")

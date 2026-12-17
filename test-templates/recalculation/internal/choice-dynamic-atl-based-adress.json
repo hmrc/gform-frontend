@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -134,7 +149,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -248,8 +268,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "ukAddressProperty"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "ukAddressProperty"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAddressChoice"
+                              }
+                            }
                           }
                         }
                       ]
@@ -260,13 +289,22 @@
             },
             "includeIf": {
               "booleanExpr": {
-                "Contains": {
-                  "multiValueField": {
-                    "formComponentId": "otherAddresses"
-                  },
-                  "value": {
-                    "Constant": {
-                      "value": "0"
+                "expr": {
+                  "Contains": {
+                    "multiValueField": {
+                      "formComponentId": "otherAddresses"
+                    },
+                    "value": {
+                      "Constant": {
+                        "value": "0"
+                      }
+                    }
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addAddressChoice"
                     }
                   }
                 }
@@ -298,7 +336,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAddressChoice"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -339,7 +386,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAddressChoice"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -428,34 +484,52 @@
                   },
                   "interpolations": [
                     {
-                      "Count": {
-                        "formComponentId": "addAddressChoice"
+                      "expr": {
+                        "Count": {
+                          "formComponentId": "addAddressChoice"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAddressChoice"
+                          }
+                        }
                       }
                     },
                     {
-                      "IfElse": {
-                        "cond": {
-                          "Equals": {
-                            "left": {
-                              "Count": {
-                                "formComponentId": "addAddressChoice"
-                              }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": "1"
+                      "expr": {
+                        "IfElse": {
+                          "cond": {
+                            "Equals": {
+                              "left": {
+                                "Count": {
+                                  "formComponentId": "addAddressChoice"
+                                }
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": "1"
+                                }
                               }
                             }
+                          },
+                          "field1": {
+                            "Constant": {
+                              "value": "address"
+                            }
+                          },
+                          "field2": {
+                            "Constant": {
+                              "value": "addresses"
+                            }
                           }
-                        },
-                        "field1": {
-                          "Constant": {
-                            "value": "address"
-                          }
-                        },
-                        "field2": {
-                          "Constant": {
-                            "value": "addresses"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAddressChoice"
                           }
                         }
                       }
@@ -508,70 +582,79 @@
                       },
                       "interpolations": [
                         {
-                          "IfElse": {
-                            "cond": {
-                              "GreaterThan": {
-                                "left": {
-                                  "Count": {
-                                    "formComponentId": "addAddressChoice"
+                          "expr": {
+                            "IfElse": {
+                              "cond": {
+                                "GreaterThan": {
+                                  "left": {
+                                    "Count": {
+                                      "formComponentId": "addAddressChoice"
+                                    }
+                                  },
+                                  "right": {
+                                    "Constant": {
+                                      "value": "1"
+                                    }
                                   }
-                                },
-                                "right": {
-                                  "Constant": {
-                                    "value": "1"
+                                }
+                              },
+                              "field1": {
+                                "Concat": {
+                                  "exprs": [
+                                    {
+                                      "FormCtx": {
+                                        "formComponentId": "whichAddressChoice"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "Equals": {
+                                      "left": {
+                                        "Count": {
+                                          "formComponentId": "addAddressChoice"
+                                        }
+                                      },
+                                      "right": {
+                                        "Constant": {
+                                          "value": "1"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "field1": {
+                                    "Concat": {
+                                      "exprs": [
+                                        {
+                                          "FormCtx": {
+                                            "formComponentId": "ukAddressProperty"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "field2": {
+                                    "Concat": {
+                                      "exprs": [
+                                        {
+                                          "FormCtx": {
+                                            "formComponentId": "ukAddress"
+                                          }
+                                        }
+                                      ]
+                                    }
                                   }
                                 }
                               }
-                            },
-                            "field1": {
-                              "Concat": {
-                                "exprs": [
-                                  {
-                                    "FormCtx": {
-                                      "formComponentId": "whichAddressChoice"
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "Equals": {
-                                    "left": {
-                                      "Count": {
-                                        "formComponentId": "addAddressChoice"
-                                      }
-                                    },
-                                    "right": {
-                                      "Constant": {
-                                        "value": "1"
-                                      }
-                                    }
-                                  }
-                                },
-                                "field1": {
-                                  "Concat": {
-                                    "exprs": [
-                                      {
-                                        "FormCtx": {
-                                          "formComponentId": "ukAddressProperty"
-                                        }
-                                      }
-                                    ]
-                                  }
-                                },
-                                "field2": {
-                                  "Concat": {
-                                    "exprs": [
-                                      {
-                                        "FormCtx": {
-                                          "formComponentId": "ukAddress"
-                                        }
-                                      }
-                                    ]
-                                  }
-                                }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addRoomChoice"
                               }
                             }
                           }
@@ -606,15 +689,24 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "GreaterThan": {
-                      "left": {
-                        "Count": {
-                          "formComponentId": "addAddressChoice"
+                    "expr": {
+                      "GreaterThan": {
+                        "left": {
+                          "Count": {
+                            "formComponentId": "addAddressChoice"
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "1"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "1"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addRoomChoice"
                         }
                       }
                     }
@@ -624,7 +716,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addRoomChoice"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -657,8 +758,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "ukAddressProperty"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "ukAddressProperty"
+                                          }
+                                        },
+                                        "scope": {
+                                          "InAddToList": {
+                                            "id": {
+                                              "formComponentId": "addRoomChoice"
+                                            }
+                                          }
                                         }
                                       }
                                     ]
@@ -729,7 +839,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addRoomChoice"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -816,8 +935,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "whichAddressChoice"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "whichAddressChoice"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addRoomChoice"
+                          }
+                        }
                       }
                     }
                   ]
@@ -827,7 +955,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addRoomChoice"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -913,41 +1050,68 @@
                   },
                   "interpolations": [
                     {
-                      "Count": {
-                        "formComponentId": "addRoomChoice"
-                      }
-                    },
-                    {
-                      "IfElse": {
-                        "cond": {
-                          "Equals": {
-                            "left": {
-                              "Count": {
-                                "formComponentId": "addRoomChoice"
-                              }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": "1"
-                              }
-                            }
-                          }
-                        },
-                        "field1": {
-                          "Constant": {
-                            "value": "room"
-                          }
-                        },
-                        "field2": {
-                          "Constant": {
-                            "value": "rooms"
+                      "expr": {
+                        "Count": {
+                          "formComponentId": "addRoomChoice"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addRoomChoice"
                           }
                         }
                       }
                     },
                     {
-                      "Count": {
-                        "formComponentId": "addAddressChoice"
+                      "expr": {
+                        "IfElse": {
+                          "cond": {
+                            "Equals": {
+                              "left": {
+                                "Count": {
+                                  "formComponentId": "addRoomChoice"
+                                }
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": "1"
+                                }
+                              }
+                            }
+                          },
+                          "field1": {
+                            "Constant": {
+                              "value": "room"
+                            }
+                          },
+                          "field2": {
+                            "Constant": {
+                              "value": "rooms"
+                            }
+                          }
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addRoomChoice"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "expr": {
+                        "Count": {
+                          "formComponentId": "addAddressChoice"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addRoomChoice"
+                          }
+                        }
                       }
                     }
                   ]

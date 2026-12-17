@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -110,10 +125,15 @@
                             },
                             "interpolations": [
                               {
-                                "ParamCtx": {
-                                  "queryParam": {
-                                    "value": "availAmt"
+                                "expr": {
+                                  "ParamCtx": {
+                                    "queryParam": {
+                                      "value": "availAmt"
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -128,7 +148,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -161,10 +186,15 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "ParamCtx": {
-                          "queryParam": {
-                            "value": "availAmt"
+                        "expr": {
+                          "ParamCtx": {
+                            "queryParam": {
+                              "value": "availAmt"
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -180,7 +210,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -199,17 +234,22 @@
                     {
                       "validIf": {
                         "booleanExpr": {
-                          "LessThanOrEquals": {
-                            "left": {
-                              "FormCtx": {
-                                "formComponentId": "amount"
-                              }
-                            },
-                            "right": {
-                              "FormCtx": {
-                                "formComponentId": "availableAmount"
+                          "expr": {
+                            "LessThanOrEquals": {
+                              "left": {
+                                "FormCtx": {
+                                  "formComponentId": "amount"
+                                }
+                              },
+                              "right": {
+                                "FormCtx": {
+                                  "formComponentId": "availableAmount"
+                                }
                               }
                             }
+                          },
+                          "scope": {
+                            "Normal": {}
                           }
                         }
                       },
@@ -221,10 +261,15 @@
                             },
                             "interpolations": [
                               {
-                                "ParamCtx": {
-                                  "queryParam": {
-                                    "value": "availAmt"
+                                "expr": {
+                                  "ParamCtx": {
+                                    "queryParam": {
+                                      "value": "availAmt"
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -250,7 +295,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

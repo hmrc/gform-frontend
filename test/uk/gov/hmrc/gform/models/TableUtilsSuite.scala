@@ -70,7 +70,7 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
           includeIf = None,
           dynamic = Some(
             Dynamic.DataRetrieveBased(
-              IndexOfDataRetrieveCtx(employerCtx, Constant("0"))
+              ScopedExpr.normal(IndexOfDataRetrieveCtx(employerCtx, Constant("0")))
             )
           )
         )
@@ -130,44 +130,44 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
 
     val row0 = resultTable.rows(0)
     assertEquals(
-      row0.values.head.value.allInterpolations,
+      row0.values.head.value.allInterpolations.map(_.expr),
       List(IndexOfDataRetrieveCtx(employerNameCtx, Constant("0")))
     )
     assertEquals(
-      row0.values(1).value.allInterpolations,
+      row0.values(1).value.allInterpolations.map(_.expr),
       List(IndexOfDataRetrieveCtx(payeNumberCtx, Constant("0")))
     )
     assertEquals(
       row0.dynamic,
-      Some(Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(employerNameCtx, Constant("0"))))
+      Some(Dynamic.DataRetrieveBased(ScopedExpr.normal(IndexOfDataRetrieveCtx(employerNameCtx, Constant("0")))))
     )
 
     val row1 = resultTable.rows(1)
     assertEquals(
-      row1.values.head.value.allInterpolations,
+      row1.values.head.value.allInterpolations.map(_.expr),
       List(IndexOfDataRetrieveCtx(employerNameCtx, Constant("1")))
     )
     assertEquals(
-      row1.values(1).value.allInterpolations,
+      row1.values(1).value.allInterpolations.map(_.expr),
       List(IndexOfDataRetrieveCtx(payeNumberCtx, Constant("1")))
     )
     assertEquals(
       row1.dynamic,
-      Some(Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(employerNameCtx, Constant("1"))))
+      Some(Dynamic.DataRetrieveBased(ScopedExpr.normal(IndexOfDataRetrieveCtx(employerNameCtx, Constant("1")))))
     )
 
     val row2 = resultTable.rows(2)
     assertEquals(
-      row2.values.head.value.allInterpolations,
+      row2.values.head.value.allInterpolations.map(_.expr),
       List(IndexOfDataRetrieveCtx(employerNameCtx, Constant("2")))
     )
     assertEquals(
-      row2.values(1).value.allInterpolations,
+      row2.values(1).value.allInterpolations.map(_.expr),
       List(IndexOfDataRetrieveCtx(payeNumberCtx, Constant("2")))
     )
     assertEquals(
       row2.dynamic,
-      Some(Dynamic.DataRetrieveBased(IndexOfDataRetrieveCtx(employerNameCtx, Constant("2"))))
+      Some(Dynamic.DataRetrieveBased(ScopedExpr.normal(IndexOfDataRetrieveCtx(employerNameCtx, Constant("2")))))
     )
   }
 
@@ -183,7 +183,7 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
 
     assertEquals(resultTable.rows.size, 1)
     assertEquals(
-      resultTable.rows.head.values.head.value.allInterpolations,
+      resultTable.rows.head.values.head.value.allInterpolations.map(_.expr),
       List(employerNameCtx)
     )
   }
@@ -281,11 +281,11 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
 
     val row0 = resultTable.rows(0)
     assertEquals(
-      row0.values.head.value.allInterpolations,
+      row0.values.head.value.allInterpolations.map(_.expr),
       List(FormCtx(FormComponentId("1_personName")))
     )
     assertEquals(
-      row0.values(1).value.allInterpolations,
+      row0.values(1).value.allInterpolations.map(_.expr),
       List(FormCtx(FormComponentId("1_personAge")))
     )
     assertEquals(
@@ -295,11 +295,11 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
 
     val row1 = resultTable.rows(1)
     assertEquals(
-      row1.values.head.value.allInterpolations,
+      row1.values.head.value.allInterpolations.map(_.expr),
       List(FormCtx(FormComponentId("2_personName")))
     )
     assertEquals(
-      row1.values(1).value.allInterpolations,
+      row1.values(1).value.allInterpolations.map(_.expr),
       List(FormCtx(FormComponentId("2_personAge")))
     )
     assertEquals(
@@ -328,11 +328,11 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
 
     val row0 = resultTable.rows(0)
     assertEquals(
-      row0.values.head.value.allInterpolations,
+      row0.values.head.value.allInterpolations.map(_.expr),
       List(FormCtx(FormComponentId("1_personName")))
     )
     assertEquals(
-      row0.values(1).value.allInterpolations,
+      row0.values(1).value.allInterpolations.map(_.expr),
       List(FormCtx(FormComponentId("1_personAge")))
     )
     assertEquals(
@@ -369,11 +369,11 @@ class TableUtilsSuite extends FunSuite with FormModelSupport with VariadicFormDa
       val row = resultTable.rows(i)
       val idx = i + 1
       assertEquals(
-        row.values.head.value.allInterpolations,
+        row.values.head.value.allInterpolations.map(_.expr),
         List(FormCtx(FormComponentId(s"${idx}_personName")))
       )
       assertEquals(
-        row.values(1).value.allInterpolations,
+        row.values(1).value.allInterpolations.map(_.expr),
         List(FormCtx(FormComponentId(s"${idx}_personAge")))
       )
       assertEquals(

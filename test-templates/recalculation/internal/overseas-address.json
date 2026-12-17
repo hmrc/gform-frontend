@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": true,
@@ -123,8 +138,13 @@
                     },
                     "interpolations": [
                       {
-                        "FormCtx": {
-                          "formComponentId": "overseasAddress"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "overseasAddress"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -135,7 +155,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -148,8 +173,13 @@
                         },
                         "interpolations": [
                           {
-                            "FormCtx": {
-                              "formComponentId": "overseasAddress"
+                            "expr": {
+                              "FormCtx": {
+                                "formComponentId": "overseasAddress"
+                              }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           }
                         ]
@@ -174,7 +204,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -184,7 +219,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -216,8 +256,13 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "overseasAddress"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "overseasAddress"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

@@ -40,9 +40,9 @@ sealed trait RelationKind
 
 object RelationKind {
   case class Condition(includeIf: IncludeIf) extends RelationKind
-  case class IncludeOptionIf(includeIf: IncludeIf, expr: Expr) extends RelationKind
-  case class Value(expr: Expr, section: Section) extends RelationKind
-  case class Repeats(expr: Expr) extends RelationKind
+  case class IncludeOptionIf(includeIf: IncludeIf, expr: ScopedExpr) extends RelationKind
+  case class Value(expr: ScopedExpr, section: Section) extends RelationKind
+  case class Repeats(expr: ScopedExpr) extends RelationKind
   case class LinkOnly() extends RelationKind
 }
 
@@ -390,7 +390,7 @@ class Recalculator(
 
           if (isVisible && isVisibleByRepeatExpr) {
 
-            val computedValueExpr: Option[Expr] = labels
+            val computedValueExpr: Option[ScopedExpr] = labels
               .collectFirst { case RelationKind.Value(expr, section) =>
                 modelComponentId.maybeIndex.fold(expr) { index =>
                   val baseIds = section.maybeAddToList.fold(List.empty[FormComponentId])(_.allIds)
@@ -641,7 +641,7 @@ object DependencyGraph {
 
     val repeatingSectionEdges: List[Relation] = formTemplate.formKind.allSections.sections.flatMap { section =>
       section.section.fold[Option[Relation]](_ => Option.empty[Relation]) { repeatingPage =>
-        val repeatsRefs: List[FormComponentId] = exprReferences(repeatingPage.repeats)
+        val repeatsRefs: List[FormComponentId] = exprReferences(repeatingPage.repeats.expr)
 
         val fieldIds: List[FormComponentId] = repeatingPage.page.fields.filter(_.isEnterableFormComponent).map(_.id)
 
@@ -687,10 +687,10 @@ object DependencyGraph {
   private def toValueRefs(formComponent: FormComponent, section: Section, metadata: Metadata): Option[Relation] =
     formComponent match {
       case IsText(text) =>
-        text.value match {
+        text.value.expr match {
           case Value => None
           case expr =>
-            val parents = OneOrMore.from(exprReferences(text.value)).getOrElse(OneOrMore.one(FormComponentId.root))
+            val parents = OneOrMore.from(exprReferences(expr)).getOrElse(OneOrMore.one(FormComponentId.root))
 
             val maybeExplicitExprType: Option[ExplicitExprType] =
               metadata.staticTypeInfo.get(formComponent.baseComponentId).map { staticTypData =>
@@ -706,7 +706,11 @@ object DependencyGraph {
             val expr2 = maybeExplicitExprType.fold(expr)(explicitExprType => Typed(expr, explicitExprType))
 
             Some(
-              Relation(parents, OneOrMore.one(formComponent.id), RelationKind.Value(expr2, section))
+              Relation(
+                parents,
+                OneOrMore.one(formComponent.id),
+                RelationKind.Value(ScopedExpr(expr2, text.value.scope), section)
+              )
             )
         }
       // Prepopulation of address and overseas address is handled on page rendering not here
@@ -731,7 +735,7 @@ object DependencyGraph {
       Relation(
         OneOrMore.one(fieldId),
         revealingFieldsIds,
-        RelationKind.Condition(IncludeIf(Contains(FormCtx(fieldId), expr)))
+        RelationKind.Condition(IncludeIf(ScopedBooleanExpr.normal(Contains(FormCtx(fieldId), expr))))
       )
     }
 
@@ -755,7 +759,7 @@ object DependencyGraph {
   private def revealingFieldOptionRelation(
     fieldId: FormComponentId,
     choice: OptionData,
-    expr: Expr
+    expr: ScopedExpr
   ): Option[Relation] =
     choice.includeIf.flatMap { includeIf =>
       val includeIfRefs: List[FormComponentId] = includeIfReferences(includeIf)
@@ -770,7 +774,7 @@ object DependencyGraph {
         }
     }
 
-  private def toRevealingChoiceRelations(field: FormComponent): List[Relation] = field match {
+  private def toRevealingChoiceRelations(field: FormComponent, scope: ExprScope): List[Relation] = field match {
     case IsChoice(choice) =>
       choice.options.flatMap { optionData =>
         optionData.dynamic.toList.flatMap { dynamic =>
@@ -796,7 +800,7 @@ object DependencyGraph {
         val contains: List[Relation] = revealingChoiceElement.choice match {
           case ib: OptionData.IndexBased =>
             val expr = Constant(index.toString)
-            revealingFieldOptionRelation(field.id, revealingChoiceElement.choice, expr).toList ++
+            revealingFieldOptionRelation(field.id, revealingChoiceElement.choice, expr.withScope(scope)).toList ++
               revealingFieldRelation(field.id, expr, fcIds).toList
           case vb: OptionData.ValueBased =>
             vb.value match {
@@ -805,15 +809,16 @@ object DependencyGraph {
                 revealingFieldOptionRelation(
                   field.id,
                   revealingChoiceElement.choice,
-                  expr
+                  expr.withScope(scope)
                 ).toList ++ revealingFieldRelation(field.id, expr, fcIds).toList
 
-              case OptionDataValue.ExprBased(expr) =>
+              case OptionDataValue.ExprBased(scopedExpr) =>
+                val expr = scopedExpr.expr
                 val valueRefs = exprReferences(expr)
                 revealingFieldOptionRelation(
                   field.id,
                   revealingChoiceElement.choice,
-                  expr
+                  expr.withScope(scope)
                 ).toList ++
                   revealingFieldRelation(field.id, expr, fcIds).toList ++
                   OneOrMore
@@ -841,11 +846,12 @@ object DependencyGraph {
     metadata: Metadata
   ): Graph[FormComponentId, Relation] = {
     val edges: List[Relation] = sections.flatMap { section =>
+      val exprScope = section.exprScope()
       section.allPages.flatMap { page =>
         val fieldsRelations: List[Relation] = page.allEnterableFormComponents.flatMap { field =>
           val fieldRelation: Option[Relation] = toFieldRelations(field)
           val valueRelation: Option[Relation] = toValueRefs(field, section, metadata)
-          val revealingChoiceRelation: List[Relation] = toRevealingChoiceRelations(field)
+          val revealingChoiceRelation: List[Relation] = toRevealingChoiceRelations(field, exprScope)
           fieldRelation ++ valueRelation ++ revealingChoiceRelation
         }
         val pageRelations: Option[Relation] = toPageRelations(page)
@@ -858,7 +864,9 @@ object DependencyGraph {
 
   }
 
-  def includeIfReferences(includeIf: IncludeIf): List[FormComponentId] = booleanExprReferences(includeIf.booleanExpr)
+  def includeIfReferences(includeIf: IncludeIf): List[FormComponentId] = booleanExprReferences(
+    includeIf.booleanExpr.expr
+  )
 
   def booleanExprReferences(booleanExpr: BooleanExpr): List[FormComponentId] =
     booleanExpr.allExpressions.flatMap(exprReferences)

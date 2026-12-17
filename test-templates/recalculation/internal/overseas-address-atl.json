@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "processingOverseasAddress"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "processingOverseasAddress"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherOverseasAddress"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherOverseasAddress"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -210,13 +238,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "addressControl"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "showAddress"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "addressControl"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "showAddress"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnotherOverseasAddress"
                         }
                       }
                     }
@@ -226,7 +263,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherOverseasAddress"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -267,8 +313,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "processingOverseasAddress"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "processingOverseasAddress"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnotherOverseasAddress"
+                          }
+                        }
                       }
                     }
                   ]
@@ -278,7 +333,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherOverseasAddress"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -395,7 +459,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -428,7 +497,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -438,7 +512,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -470,8 +549,13 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "processingOverseasAddress"
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "processingOverseasAddress"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -502,17 +586,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "FormCtx": {
-                        "formComponentId": "processingOverseasAddress"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "FormCtx": {
+                          "formComponentId": "processingOverseasAddress"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -520,7 +609,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -553,7 +647,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

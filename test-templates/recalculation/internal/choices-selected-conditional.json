@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -143,7 +163,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -166,8 +191,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "nino"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "nino"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -180,18 +210,23 @@
                         }
                       },
                       "expr": {
-                        "DateFunction": {
-                          "value": {
-                            "TaxYear": {
-                              "dateExpr": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "date"
+                        "expr": {
+                          "DateFunction": {
+                            "value": {
+                              "TaxYear": {
+                                "dateExpr": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "date"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -382,8 +417,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "employer"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "employer"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -408,7 +452,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -441,7 +494,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -464,7 +526,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -581,7 +652,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -734,7 +810,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -767,8 +848,13 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "FormCtx": {
-                                        "formComponentId": "employer"
+                                      "expr": {
+                                        "FormCtx": {
+                                          "formComponentId": "employer"
+                                        }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -777,19 +863,24 @@
                             },
                             "includeIf": {
                               "booleanExpr": {
-                                "Not": {
-                                  "e": {
-                                    "Contains": {
-                                      "multiValueField": {
-                                        "formComponentId": "visibilityOptions"
-                                      },
-                                      "value": {
-                                        "Constant": {
-                                          "value": "hideAtlBased"
+                                "expr": {
+                                  "Not": {
+                                    "e": {
+                                      "Contains": {
+                                        "multiValueField": {
+                                          "formComponentId": "visibilityOptions"
+                                        },
+                                        "value": {
+                                          "Constant": {
+                                            "value": "hideAtlBased"
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             },
@@ -815,11 +906,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "employments",
-                                        "attribute": {
-                                          "name": "employerName"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "employments",
+                                          "attribute": {
+                                            "name": "employerName"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -828,35 +924,47 @@
                             },
                             "includeIf": {
                               "booleanExpr": {
-                                "Not": {
-                                  "e": {
-                                    "Contains": {
-                                      "multiValueField": {
-                                        "formComponentId": "visibilityOptions"
-                                      },
-                                      "value": {
-                                        "Constant": {
-                                          "value": "hideDataRetrieveBased"
+                                "expr": {
+                                  "Not": {
+                                    "e": {
+                                      "Contains": {
+                                        "multiValueField": {
+                                          "formComponentId": "visibilityOptions"
+                                        },
+                                        "value": {
+                                          "Constant": {
+                                            "value": "hideDataRetrieveBased"
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             },
                             "dynamic": {
                               "DataRetrieveBased": {
                                 "indexOfDataRetrieveCtx": {
-                                  "ctx": {
-                                    "id": "employments",
-                                    "attribute": {
-                                      "name": "employerName"
+                                  "expr": {
+                                    "IndexOfDataRetrieveCtx": {
+                                      "ctx": {
+                                        "id": "employments",
+                                        "attribute": {
+                                          "name": "employerName"
+                                        }
+                                      },
+                                      "expr": {
+                                        "Constant": {
+                                          "value": "0"
+                                        }
+                                      }
                                     }
                                   },
-                                  "expr": {
-                                    "Constant": {
-                                      "value": "0"
-                                    }
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -882,19 +990,24 @@
                             },
                             "includeIf": {
                               "booleanExpr": {
-                                "Not": {
-                                  "e": {
-                                    "Contains": {
-                                      "multiValueField": {
-                                        "formComponentId": "visibilityOptions"
-                                      },
-                                      "value": {
-                                        "Constant": {
-                                          "value": "hideOther"
+                                "expr": {
+                                  "Not": {
+                                    "e": {
+                                      "Contains": {
+                                        "multiValueField": {
+                                          "formComponentId": "visibilityOptions"
+                                        },
+                                        "value": {
+                                          "Constant": {
+                                            "value": "hideOther"
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             },
@@ -951,7 +1064,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -984,7 +1102,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -994,7 +1117,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -1026,8 +1154,13 @@
                             },
                             "interpolations": [
                               {
-                                "ChoicesSelected": {
-                                  "formComponentId": "selectedEmployer"
+                                "expr": {
+                                  "ChoicesSelected": {
+                                    "formComponentId": "selectedEmployer"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -1058,17 +1191,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "ChoicesSelected": {
-                        "formComponentId": "selectedEmployer"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "5"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "ChoicesSelected": {
+                          "formComponentId": "selectedEmployer"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "5"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -1076,7 +1214,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

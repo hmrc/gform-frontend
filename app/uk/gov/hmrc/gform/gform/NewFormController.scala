@@ -996,7 +996,8 @@ class NewFormController(
       val allBracketExprs = formModel.brackets.toBrackets.toList.flatMap(_.allExprs())
       val allCustomExprs = cache.formTemplateContext.formTemplate.formKind.allCustomExprs
       val expressionsOutExprs =
-        cache.formTemplateContext.formTemplate.expressionsOutput.fold(List.empty[Expr])(_.lookup.values.toList)
+        cache.formTemplateContext.formTemplate.expressionsOutput
+          .fold(List.empty[Expr])(_.lookup.values.toList.map(_.expr))
       val allExprs = allBracketExprs ++ allCustomExprs ++ expressionsOutExprs
 
       hasItmpExpr(allExprs.flatMap(_.allAuthCtx()))

@@ -27,12 +27,14 @@ class PageUpdater(
   baseIds: List[FormComponentId],
   dataRetrieveIds: List[DataRetrieveId]
 ) {
-  private def expandBooleanExpr(booleanExpr: BooleanExpr): BooleanExpr =
+  private def expandBooleanExpr(booleanExpr: ScopedBooleanExpr): ScopedBooleanExpr =
     BooleanExprUpdater(booleanExpr, index, baseIds, dataRetrieveIds)
 
   private def expandIncludeIf(includeIf: IncludeIf) = IncludeIf(expandBooleanExpr(includeIf.booleanExpr))
 
-  private def expandRemoveItemIf(removeItemIf: RemoveItemIf) = RemoveItemIf(expandBooleanExpr(removeItemIf.booleanExpr))
+  private def expandRemoveItemIf(removeItemIf: RemoveItemIf) = RemoveItemIf(
+    expandBooleanExpr(removeItemIf.booleanExpr)
+  )
 
   private def expandDataRetrieve(dataRetrieve: DataRetrieve) =
     DataRetrieveUpdater(dataRetrieve, index, baseIds, dataRetrieveIds)
@@ -49,7 +51,7 @@ class PageUpdater(
       formComponentId.withIndex(index)
     }),
     expressionsConfirmed = confirmation.expressionsConfirmed.map(_.map { expr =>
-      new ExprUpdater(index, baseIds, dataRetrieveIds).expandExpr(expr)
+      expr.map(e => new ExprUpdater(index, baseIds, dataRetrieveIds, expr.scope).expandExpr(e))
     })
   )
 

@@ -146,12 +146,12 @@ class ChoiceChecker() extends ComponentChecker[Unit] {
         options.zipWithIndex.collect {
           case (OptionData.IndexBased(_, _, _, _, _), i)                                        => i.toString
           case (OptionData.ValueBased(_, _, _, _, OptionDataValue.StringBased(value), _, _), _) => value
-          case (OptionData.ValueBased(_, _, _, _, OptionDataValue.ExprBased(expr), _, _), _) =>
-            val prefix = expr match {
+          case (OptionData.ValueBased(_, _, _, _, OptionDataValue.ExprBased(scopedExpr), _, _), _) =>
+            val prefix = scopedExpr.expr match {
               case FormCtx(fcId) => fcId.value + "_"
               case _             => ""
             }
-            prefix + formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr).stringRepresentation
+            prefix + formModelVisibilityOptics.evalAndApplyTypeInfoFirst(scopedExpr).stringRepresentation
         }.toSet
       case _ => Set.empty[String]
     }

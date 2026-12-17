@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "overseasAddress"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "overseasAddress"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherAddress"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherAddress"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -143,7 +171,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherAddress"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -161,8 +198,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "overseasAddress"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "overseasAddress"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnotherAddress"
+                          }
+                        }
                       }
                     }
                   ]
@@ -172,7 +218,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherAddress"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -289,7 +344,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -321,10 +381,15 @@
                             },
                             "interpolations": [
                               {
-                                "CsvCountryCountCheck": {
-                                  "formComponentId": "overseasAddress",
-                                  "column": "InEEA",
-                                  "value": "1"
+                                "expr": {
+                                  "CsvCountryCountCheck": {
+                                    "formComponentId": "overseasAddress",
+                                    "column": "InEEA",
+                                    "value": "1"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -355,19 +420,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "CsvCountryCountCheck": {
-                        "formComponentId": "overseasAddress",
-                        "column": "InEEA",
-                        "value": "1"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "1"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "CsvCountryCountCheck": {
+                          "formComponentId": "overseasAddress",
+                          "column": "InEEA",
+                          "value": "1"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "1"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -375,7 +445,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

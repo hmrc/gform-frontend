@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -143,7 +163,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -166,8 +191,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "nino"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "nino"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -180,18 +210,23 @@
                         }
                       },
                       "expr": {
-                        "DateFunction": {
-                          "value": {
-                            "TaxYear": {
-                              "dateExpr": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "date"
+                        "expr": {
+                          "DateFunction": {
+                            "value": {
+                              "TaxYear": {
+                                "dateExpr": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "date"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -371,18 +406,23 @@
                     },
                     "interpolations": [
                       {
-                        "DateFunction": {
-                          "value": {
-                            "TaxYear": {
-                              "dateExpr": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "date"
+                        "expr": {
+                          "DateFunction": {
+                            "value": {
+                              "TaxYear": {
+                                "dateExpr": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "date"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -393,7 +433,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -406,18 +451,23 @@
                         },
                         "interpolations": [
                           {
-                            "DateFunction": {
-                              "value": {
-                                "TaxYear": {
-                                  "dateExpr": {
-                                    "DateFormCtxVar": {
-                                      "formCtx": {
-                                        "formComponentId": "date"
+                            "expr": {
+                              "DateFunction": {
+                                "value": {
+                                  "TaxYear": {
+                                    "dateExpr": {
+                                      "DateFormCtxVar": {
+                                        "formCtx": {
+                                          "formComponentId": "date"
+                                        }
                                       }
                                     }
                                   }
                                 }
                               }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           }
                         ]
@@ -442,11 +492,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "employments",
-                                        "attribute": {
-                                          "name": "employerName"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "employments",
+                                          "attribute": {
+                                            "name": "employerName"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -456,16 +511,23 @@
                             "dynamic": {
                               "DataRetrieveBased": {
                                 "indexOfDataRetrieveCtx": {
-                                  "ctx": {
-                                    "id": "employments",
-                                    "attribute": {
-                                      "name": "employerName"
+                                  "expr": {
+                                    "IndexOfDataRetrieveCtx": {
+                                      "ctx": {
+                                        "id": "employments",
+                                        "attribute": {
+                                          "name": "employerName"
+                                        }
+                                      },
+                                      "expr": {
+                                        "Constant": {
+                                          "value": "0"
+                                        }
+                                      }
                                     }
                                   },
-                                  "expr": {
-                                    "Constant": {
-                                      "value": "0"
-                                    }
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }

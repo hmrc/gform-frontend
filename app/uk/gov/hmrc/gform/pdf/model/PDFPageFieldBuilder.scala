@@ -187,7 +187,7 @@ object PDFPageFieldBuilder {
                   case MiniSummaryListValue.AnyExpr(e) =>
                     label -> getFormattedExprStr(formModelVisibilityOptics, e)
                   case MiniSummaryListValue.Reference(e) =>
-                    label -> getFormattedExprStr(formModelVisibilityOptics, e)
+                    label -> getFormattedExprStr(formModelVisibilityOptics, FormCtx(e).addNormalScope())
                 }
               case MiniSummaryRow.SmartStringRow(label, value, includeIf, _, _)
                   if evaluateIncludeIf(includeIf, formModelVisibilityOptics) =>

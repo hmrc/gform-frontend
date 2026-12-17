@@ -19,12 +19,12 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 import julienrf.json.derived
 import play.api.libs.json.{ Format, OFormat }
 
-final case class ExpressionOutput(lookup: Map[ExpressionId, Expr])
+final case class ExpressionOutput(lookup: Map[ExpressionId, ScopedExpr])
 
 object ExpressionOutput extends JsonUtils {
 
-  implicit val mapReads: Format[Map[ExpressionId, Expr]] =
-    JsonUtils.formatMap[ExpressionId, Expr](ExpressionId.apply, _.id)
+  implicit val mapReads: Format[Map[ExpressionId, ScopedExpr]] =
+    JsonUtils.formatMap[ExpressionId, ScopedExpr](ExpressionId.apply, _.id)
 
   implicit val format: OFormat[ExpressionOutput] = derived.oformat()
 }

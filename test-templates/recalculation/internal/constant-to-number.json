@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": true,
@@ -175,7 +190,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -208,7 +228,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -234,33 +259,38 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "And": {
-                    "left": {
-                      "Contains": {
-                        "multiValueField": {
-                          "formComponentId": "declarationChoice"
-                        },
-                        "value": {
-                          "Constant": {
-                            "value": "0"
+                  "expr": {
+                    "And": {
+                      "left": {
+                        "Contains": {
+                          "multiValueField": {
+                            "formComponentId": "declarationChoice"
+                          },
+                          "value": {
+                            "Constant": {
+                              "value": "0"
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "GreaterThanOrEquals": {
-                        "left": {
-                          "FormCtx": {
-                            "formComponentId": "declaration"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": "0"
+                      },
+                      "right": {
+                        "GreaterThanOrEquals": {
+                          "left": {
+                            "FormCtx": {
+                              "formComponentId": "declaration"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": "0"
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -268,7 +298,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -301,8 +336,13 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "FormCtx": {
-                          "formComponentId": "declaration"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "declaration"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -336,7 +376,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -349,8 +394,13 @@
                         },
                         "interpolations": [
                           {
-                            "FormCtx": {
-                              "formComponentId": "taxPayable"
+                            "expr": {
+                              "FormCtx": {
+                                "formComponentId": "taxPayable"
+                              }
+                            },
+                            "scope": {
+                              "Normal": {}
                             }
                           }
                         ]
@@ -375,7 +425,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

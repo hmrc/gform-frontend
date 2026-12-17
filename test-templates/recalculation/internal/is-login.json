@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -179,24 +204,29 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "IsLogin": {
-                                              "value": {
-                                                "GGLogin": {}
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "IsLogin": {
+                                                "value": {
+                                                  "GGLogin": {}
+                                                }
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
                                               }
                                             }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
-                                            }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -217,24 +247,29 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "IsLogin": {
-                                              "value": {
-                                                "EmailLogin": {}
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "IsLogin": {
+                                                "value": {
+                                                  "EmailLogin": {}
+                                                }
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
                                               }
                                             }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
-                                            }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -255,35 +290,40 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Or": {
-                                              "left": {
-                                                "IsLogin": {
-                                                  "value": {
-                                                    "GGLogin": {}
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Or": {
+                                                "left": {
+                                                  "IsLogin": {
+                                                    "value": {
+                                                      "GGLogin": {}
+                                                    }
                                                   }
-                                                }
-                                              },
-                                              "right": {
-                                                "IsLogin": {
-                                                  "value": {
-                                                    "EmailLogin": {}
+                                                },
+                                                "right": {
+                                                  "IsLogin": {
+                                                    "value": {
+                                                      "EmailLogin": {}
+                                                    }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "No"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "Yes"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -304,7 +344,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -327,16 +372,26 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "IsLogin": {
-                        "value": {
-                          "EmailLogin": {}
+                      "expr": {
+                        "IsLogin": {
+                          "value": {
+                            "EmailLogin": {}
+                          }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -356,7 +411,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -379,16 +439,26 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "IsLogin": {
-                        "value": {
-                          "GGLogin": {}
+                      "expr": {
+                        "IsLogin": {
+                          "value": {
+                            "GGLogin": {}
+                          }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },

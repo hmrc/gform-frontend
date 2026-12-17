@@ -58,7 +58,7 @@ class FormFieldValidationResultSpec extends AnyFlatSpecLike with Matchers {
         mkHtmlFieldId("day") -> FieldOk(
           FormComponent(
             FormComponentId("day"),
-            Text(TextConstraint.default, Value),
+            Text(TextConstraint.default, ScopedExpr.normal(Value)),
             toSmartString("label"),
             false,
             None,
@@ -77,7 +77,7 @@ class FormFieldValidationResultSpec extends AnyFlatSpecLike with Matchers {
         mkHtmlFieldId("month") -> FieldOk(
           FormComponent(
             FormComponentId("month"),
-            Text(TextConstraint.default, Value),
+            Text(TextConstraint.default, ScopedExpr.normal(Value)),
             toSmartString("label"),
             false,
             None,
@@ -96,7 +96,7 @@ class FormFieldValidationResultSpec extends AnyFlatSpecLike with Matchers {
         mkHtmlFieldId("year") -> FieldError(
           FormComponent(
             FormComponentId("year"),
-            Text(TextConstraint.default, Value),
+            Text(TextConstraint.default, ScopedExpr.normal(Value)),
             toSmartString("label"),
             false,
             None,
@@ -127,7 +127,7 @@ class FormFieldValidationResultSpec extends AnyFlatSpecLike with Matchers {
         mkHtmlFieldId("day") -> FieldOk(
           FormComponent(
             FormComponentId("day"),
-            Text(TextConstraint.default, Value),
+            Text(TextConstraint.default, ScopedExpr.normal(Value)),
             toSmartString("day"),
             false,
             None,
@@ -146,7 +146,7 @@ class FormFieldValidationResultSpec extends AnyFlatSpecLike with Matchers {
         mkHtmlFieldId("month") -> FieldOk(
           FormComponent(
             FormComponentId("month"),
-            Text(TextConstraint.default, Value),
+            Text(TextConstraint.default, ScopedExpr.normal(Value)),
             toSmartString("month"),
             false,
             None,
@@ -165,7 +165,7 @@ class FormFieldValidationResultSpec extends AnyFlatSpecLike with Matchers {
         mkHtmlFieldId("year") -> FieldOk(
           FormComponent(
             FormComponentId("year"),
-            Text(TextConstraint.default, Value),
+            Text(TextConstraint.default, ScopedExpr.normal(Value)),
             toSmartString("year"),
             false,
             None,

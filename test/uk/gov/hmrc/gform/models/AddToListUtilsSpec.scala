@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.models
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import org.scalatest.flatspec.AnyFlatSpecLike
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.prop.TableDrivenPropertyChecks.{ Table, forAll }
@@ -158,30 +159,30 @@ class AddToListUtilsSpec extends AnyFlatSpecLike with Matchers with FormModelSup
 
     val sections: List[Section] =
       mkSection(
-        mkFormComponent("regular", Text(ShortText.default, Value)) ::
+        mkFormComponent("regular", Text(ShortText.default, ScopedExpr.normal(Value))) ::
           mkFormComponent("regularFile", FileUpload(None, None)) :: Nil
       ) ::
         mkAddToListSection(
           "owner",
           None,
           List(
-            mkFormComponent("a", Text(ShortText.default, Value)),
-            mkFormComponent("b", Text(ShortText.default, Value)),
-            mkFormComponent("c", Text(ShortText.default, Value))
+            mkFormComponent("a", Text(ShortText.default, ScopedExpr.normal(Value))),
+            mkFormComponent("b", Text(ShortText.default, ScopedExpr.normal(Value))),
+            mkFormComponent("c", Text(ShortText.default, ScopedExpr.normal(Value)))
           ),
           List(
-            mkFormComponent("d", Text(ShortText.default, Value)),
-            mkFormComponent("e", Text(ShortText.default, Value)),
+            mkFormComponent("d", Text(ShortText.default, ScopedExpr.normal(Value))),
+            mkFormComponent("e", Text(ShortText.default, ScopedExpr.normal(Value))),
             mkFormComponent("f", FileUpload(None, None))
           )
         ) :: mkAddToListSection(
           "fruit",
           None,
           List(
-            mkFormComponent("fruitA", Text(ShortText.default, Value))
+            mkFormComponent("fruitA", Text(ShortText.default, ScopedExpr.normal(Value)))
           ),
           List(
-            mkFormComponent("fruitB", Text(ShortText.default, Value))
+            mkFormComponent("fruitB", Text(ShortText.default, ScopedExpr.normal(Value)))
           )
         ) :: Nil
 

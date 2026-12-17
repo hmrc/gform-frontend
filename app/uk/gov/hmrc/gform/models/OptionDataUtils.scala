@@ -22,9 +22,15 @@ import uk.gov.hmrc.gform.gform.ExprUpdater
 import uk.gov.hmrc.gform.models.ids.ModelComponentId
 import uk.gov.hmrc.gform.recalculation.{ Calculator, EvaluationStatus }
 import uk.gov.hmrc.gform.sharedmodel.{ DataRetrieveId, SmartString }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Choice, Dynamic, FormComponent, FormComponentId, FormCtx, OptionData, OptionDataValue }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Choice, Dynamic, FormComponent, FormComponentId, FormCtx, IndexOfDataRetrieveCtx, OptionData, OptionDataValue, ScopedExpr }
 
 object OptionDataUtils {
+
+  private def indexOfDataRetrieveCtx(scopedExpr: ScopedExpr): ScopedExpr =
+    scopedExpr.map {
+      case ctx: IndexOfDataRetrieveCtx => ctx.ctx
+      case other                       => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
+    }
 
   def remainingOptions(
     formComponent: FormComponent,
@@ -82,7 +88,7 @@ object OptionDataUtils {
     (optionData.label :: optionData.hint.toList)
       .flatMap(
         _.interpolations(calculator.evalBooleanExpr(_))
-          .collect { case FormCtx(fcId) =>
+          .collect { case ScopedExpr(FormCtx(fcId), _) =>
             fcId
           }
       )
@@ -92,7 +98,8 @@ object OptionDataUtils {
   ): List[OptionData] =
     dynamic match {
       case Dynamic.DataRetrieveBased(dataRetrieveCtx) =>
-        val expressionResult: ExpressionResultWithTypeInfo = calculator.evalExpr(dataRetrieveCtx.ctx)
+        val expressionResult: ExpressionResultWithTypeInfo =
+          calculator.evalExpr(indexOfDataRetrieveCtx(dataRetrieveCtx))
         expressionResult.listRepresentation.zipWithIndex.map { case (_, index) =>
           updateDataRetrieveValueBased(index, valueBased)
         }
@@ -106,7 +113,8 @@ object OptionDataUtils {
   ): List[OptionData] =
     dynamic match {
       case Dynamic.DataRetrieveBased(dataRetrieveCtx) =>
-        val expressionResult: ExpressionResultWithTypeInfo = calculator.evalExpr(dataRetrieveCtx.ctx)
+        val expressionResult: ExpressionResultWithTypeInfo =
+          calculator.evalExpr(indexOfDataRetrieveCtx(dataRetrieveCtx))
         expressionResult.listRepresentation.zipWithIndex.map { case (answer, index) =>
           updateDataRetrieveIndexBased(index, indexBased)
         }
@@ -157,7 +165,7 @@ object OptionDataUtils {
       value = od.value match {
         case OptionDataValue.StringBased(value) => OptionDataValue.StringBased(value + "_" + index)
         case OptionDataValue.ExprBased(expr) =>
-          OptionDataValue.ExprBased(new ExprUpdater(index, baseIds, baseDataRetrieveIds).expandExpr(expr))
+          OptionDataValue.ExprBased(ExprUpdater(expr, index, baseIds, baseDataRetrieveIds))
       },
       summaryValue = od.summaryValue.map(_.expand(index, baseIds, baseDataRetrieveIds))
     )

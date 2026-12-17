@@ -135,7 +135,7 @@ object FormTemplateBuilder {
     mkRepeatingPageSection(formComponents, Constant("1"))
 
   def mkRepeatingPageSection(formComponents: List[FormComponent], expr: Expr): Section.RepeatingPage =
-    Section.RepeatingPage(page(formComponents), expr)
+    Section.RepeatingPage(page(formComponents), ScopedExpr.normal(expr))
 
   def mkSection(formComponents: FormComponent*): Section.NonRepeatingPage = mkSection(formComponents.toList)
   def mkSection(
@@ -234,7 +234,7 @@ object FormTemplateBuilder {
     )
 
   def mkFormComponentValidIf(fcId: String, expr: Expr, validIf: ValidIf): FormComponent =
-    mkFormComponentValidIf(fcId, Text(TextConstraint.default, expr), validIf)
+    mkFormComponentValidIf(fcId, Text(TextConstraint.default, ScopedExpr.normal(expr)), validIf)
   def mkFormComponentValidIf(fcId: String, ct: ComponentType, validIf: ValidIf) =
     FormComponent(
       FormComponentId(fcId),
@@ -274,14 +274,14 @@ object FormTemplateBuilder {
     )
 
   def mkFormComponent(fcId: String, expr: Expr, constraint: TextConstraint = TextConstraint.default): FormComponent =
-    mkFormComponent(fcId, Text(constraint, expr))
+    mkFormComponent(fcId, Text(constraint, ScopedExpr.normal(expr)))
 
   def mkFormComponentEditable(
     fcId: String,
     expr: Expr,
     constraint: TextConstraint = TextConstraint.default
   ): FormComponent =
-    mkFormComponentEditable(fcId, Text(constraint, expr))
+    mkFormComponentEditable(fcId, Text(constraint, ScopedExpr.normal(expr)))
 
   def mkFormTemplate(sections: Section*): FormTemplate = mkFormTemplate(sections.toList)
   def mkFormTemplate(sections: List[Section], declarationSection: Option[DeclarationSection] = None) = FormTemplate(

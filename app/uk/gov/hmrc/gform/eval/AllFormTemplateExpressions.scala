@@ -27,7 +27,7 @@ import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.Destinations.{ De
  */
 object AllFormTemplateExpressions extends ExprExtractorHelpers {
   def apply(formTemplate: FormTemplate): Set[ExprMetadata] = {
-    val emailExprs: List[Expr] = fromOptionF(formTemplate.emailParameters)(_.toList.map(_.value))
+    val emailExprs: List[Expr] = fromOptionF(formTemplate.emailParameters)(_.toList.map(_.value.expr))
     val summarySectionExprs: List[Expr] = {
       val SummarySection(title, _, header, footer, continueLabel, _, _, _, _, _, _, _, _) = formTemplate.summarySection
 
@@ -65,8 +65,8 @@ object AllFormTemplateExpressions extends ExprExtractorHelpers {
       case HasEnrolmentSection(_, enrolmentSection, _, _, enrolmentOutcomes) =>
         fromPage(enrolmentSection.toPage) ++
           toPlainExprs(
-            enrolmentSection.identifiers.map(_.value).toList,
-            enrolmentSection.verifiers.map(_.value)
+            enrolmentSection.identifiers.map(_.value.expr).toList,
+            enrolmentSection.verifiers.map(_.value.expr)
           ) ++ fromEnrolmentOutcomes(enrolmentOutcomes)
       case _ => Nil
     }
@@ -74,16 +74,17 @@ object AllFormTemplateExpressions extends ExprExtractorHelpers {
     def fromDestinationList(destinationList: DestinationList): List[ExprMetadata] = {
 
       def fromDestination(destination: Destination): List[Expr] = destination match {
-        case d: Destination.HmrcDms                => d.customerId :: Nil
-        case d: Destination.SubmissionConsolidator => d.customerId :: Nil
+        case d: Destination.HmrcDms                => d.customerId.expr :: Nil
+        case d: Destination.SubmissionConsolidator => d.customerId.expr :: Nil
         case d: Destination.HandlebarsHttpApi      => Nil
         case d: Destination.AsyncHandlebarsHttpApi => Nil
         case d: Destination.StateTransition        => Nil
         case d: Destination.Log                    => Nil
         case d: Destination.Email                  => Nil
         case d: Destination.DataStore              => Nil
-        case d: Destination.InfoArchive            => List(d.utr, d.nino, d.postalCode, Some(d.paymentReference)).flatten
-        case d: Destination.PegaApi                => d.caseId :: Nil
+        case d: Destination.InfoArchive =>
+          List(d.utr, d.nino, d.postalCode, Some(d.paymentReference)).flatten.map(_.expr)
+        case d: Destination.PegaApi => d.caseId.expr :: Nil
         case d: Destination.NiRefundClaimApi =>
           List(
             Some(d.bankAccountName),
@@ -92,9 +93,9 @@ object AllFormTemplateExpressions extends ExprExtractorHelpers {
             d.rollNumber,
             Some(d.refundClaimReference),
             Some(d.nino)
-          ).flatten
+          ).flatten.map(_.expr)
         case d: Destination.NRSOrchestrator =>
-          d.searchKeys.values.toList
+          d.searchKeys.values.toList.map(_.expr)
       }
 
       def fromDestinations(destinations: NonEmptyList[Destination]): List[ExprMetadata] =

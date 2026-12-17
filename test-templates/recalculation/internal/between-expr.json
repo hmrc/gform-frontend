@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -166,7 +186,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -199,7 +224,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -209,7 +239,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -241,71 +276,91 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "startDate"
-                                }
-                              },
-                              {
-                                "FormCtx": {
-                                  "formComponentId": "endDate"
-                                }
-                              },
-                              {
-                                "Between": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "startDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "endDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "measurementType": {
-                                    "Days": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "startDate"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Between": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "startDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "endDate"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "measurementType": {
-                                    "Weeks": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "endDate"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Between": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "startDate"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "endDate"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "measurementType": {
+                                      "Days": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Between": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "startDate"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "endDate"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "measurementType": {
+                                      "Weeks": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -336,41 +391,46 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "Between": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "Between": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "measurementType": {
+                            "Days": {}
                           }
-                        },
-                        "measurementType": {
-                          "Days": {}
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "100"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "100"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -378,7 +438,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -483,41 +548,46 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "Between": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "Between": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "measurementType": {
+                            "Weeks": {}
                           }
-                        },
-                        "measurementType": {
-                          "Weeks": {}
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "100"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "100"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -525,7 +595,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

@@ -16,6 +16,8 @@
 
 package uk.gov.hmrc.gform.summary
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedBooleanExpr
 import cats.data.NonEmptyList
 import org.jsoup.Jsoup
 import org.scalatest.prop.TableDrivenPropertyChecks.{ Table, forAll }
@@ -96,7 +98,7 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
     val lookup = fields.map(field => field.id -> FieldOk(field, field.id.value + " value")).toMap
     val sharedError = PageError(
       PageValidator(
-        ValidIf(IsTrue),
+        ValidIf(ScopedBooleanExpr.normal(IsTrue)),
         NonEmptyList.of(fields.head.id, fields(1).id),
         toSmartString("Aria label"),
         toSmartString("The values must match")
@@ -188,7 +190,7 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
           List(
             PageError(
               PageValidator(
-                ValidIf(IsTrue),
+                ValidIf(ScopedBooleanExpr.normal(IsTrue)),
                 NonEmptyList.one(field.id),
                 toSmartString("Aria label"),
                 toSmartString("Check the answer")
@@ -241,13 +243,13 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
             List(
               ValueRow(
                 Option(toSmartString("Name")),
-                MiniSummaryListValue.AnyExpr(FormCtx(FormComponentId("nameField"))),
+                MiniSummaryListValue.AnyExpr(ScopedExpr.normal(FormCtx(FormComponentId("nameField")))),
                 None,
                 None,
                 None
               )
             ),
-            DisplayInSummary(IsTrue),
+            DisplayInSummary(ScopedBooleanExpr.normal(IsTrue)),
             None
           ),
           None
@@ -263,13 +265,13 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
             List(
               ValueRow(
                 Option(toSmartString("Name")),
-                MiniSummaryListValue.AnyExpr(FormCtx(FormComponentId("nameField"))),
+                MiniSummaryListValue.AnyExpr(ScopedExpr.normal(FormCtx(FormComponentId("nameField")))),
                 None,
                 None,
                 None
               )
             ),
-            DisplayInSummary(IsFalse),
+            DisplayInSummary(ScopedBooleanExpr.normal(IsFalse)),
             None
           ),
           None
@@ -285,13 +287,17 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
             List(
               ValueRow(
                 Option(toSmartString("Name")),
-                MiniSummaryListValue.AnyExpr(FormCtx(FormComponentId("nameField"))),
-                Option(IncludeIf(Equals(FormCtx(FormComponentId("nameField")), Constant("nameValue")))),
+                MiniSummaryListValue.AnyExpr(ScopedExpr.normal(FormCtx(FormComponentId("nameField")))),
+                Option(
+                  IncludeIf(
+                    ScopedBooleanExpr.normal(Equals(FormCtx(FormComponentId("nameField")), Constant("nameValue")))
+                  )
+                ),
                 None,
                 None
               )
             ),
-            DisplayInSummary(IsTrue),
+            DisplayInSummary(ScopedBooleanExpr.normal(IsTrue)),
             None
           ),
           None
@@ -307,13 +313,17 @@ class FormComponentSummaryRendererSpec extends FunSuite with FormModelSupport {
             List(
               ValueRow(
                 Option(toSmartString("Name")),
-                MiniSummaryListValue.AnyExpr(FormCtx(FormComponentId("nameField"))),
-                Option(IncludeIf(Equals(FormCtx(FormComponentId("nameField")), Constant("notTheValue")))),
+                MiniSummaryListValue.AnyExpr(ScopedExpr.normal(FormCtx(FormComponentId("nameField")))),
+                Option(
+                  IncludeIf(
+                    ScopedBooleanExpr.normal(Equals(FormCtx(FormComponentId("nameField")), Constant("notTheValue")))
+                  )
+                ),
                 None,
                 None
               )
             ),
-            DisplayInSummary(IsTrue),
+            DisplayInSummary(ScopedBooleanExpr.normal(IsTrue)),
             None
           ),
           None

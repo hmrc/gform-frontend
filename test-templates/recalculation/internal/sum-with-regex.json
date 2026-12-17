@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "amount"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "amount"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "brand"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "brand"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -148,7 +185,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -158,7 +204,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -259,13 +314,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "adjust"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "yes"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "adjust"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "yes"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -275,7 +339,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -308,7 +381,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -331,7 +413,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -446,49 +537,54 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "amount"
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "MatchRegex": {
-                                    "expr": {
-                                      "FormCtx": {
-                                        "formComponentId": "brand"
-                                      }
-                                    },
-                                    "regex": "FOO|BAR"
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "amount"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "MatchRegex": {
+                                      "expr": {
+                                        "FormCtx": {
+                                          "formComponentId": "brand"
+                                        }
+                                      },
+                                      "regex": "FOO|BAR"
+                                    }
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "70"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "70"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -496,7 +592,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -584,7 +685,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -617,7 +723,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -627,7 +738,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -685,40 +801,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "amount"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "MatchRegex": {
-                                                      "expr": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "brand"
-                                                        }
-                                                      },
-                                                      "regex": "FOO|BAR"
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "amount"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "MatchRegex": {
+                                                        "expr": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "brand"
+                                                          }
+                                                        },
+                                                        "regex": "FOO|BAR"
+                                                      }
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -739,36 +860,41 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amount"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "MatchRegex": {
-                                                  "expr": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "brand"
-                                                    }
-                                                  },
-                                                  "regex": "FOO|BAR"
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amount"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "MatchRegex": {
+                                                    "expr": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "brand"
+                                                      }
+                                                    },
+                                                    "regex": "FOO|BAR"
+                                                  }
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -789,8 +915,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "amount"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "amount"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -811,8 +942,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "brand"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "brand"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -833,27 +969,32 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "MatchRegex": {
-                                              "expr": {
-                                                "FormCtx": {
-                                                  "formComponentId": "brand"
-                                                }
-                                              },
-                                              "regex": "FOO|BAR"
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "MatchRegex": {
+                                                "expr": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "brand"
+                                                  }
+                                                },
+                                                "regex": "FOO|BAR"
+                                              }
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

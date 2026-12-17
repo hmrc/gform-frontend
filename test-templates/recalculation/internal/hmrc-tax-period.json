@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -146,10 +166,15 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "UserCtx": {
-                          "value": {
-                            "EnrolledIdentifier": {}
+                        "expr": {
+                          "UserCtx": {
+                            "value": {
+                              "EnrolledIdentifier": {}
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -183,7 +208,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -208,8 +238,13 @@
                         "idType": "eeits"
                       },
                       "idNumber": {
-                        "FormCtx": {
-                          "formComponentId": "GDreg"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "GDreg"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       "regimeType": {
@@ -241,7 +276,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -274,7 +314,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -297,8 +342,13 @@
                         }
                       },
                       "expr": {
-                        "Constant": {
-                          "value": "GD"
+                        "expr": {
+                          "Constant": {
+                            "value": "GD"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -311,8 +361,13 @@
                         }
                       },
                       "expr": {
-                        "Constant": {
-                          "value": "BAND-15"
+                        "expr": {
+                          "Constant": {
+                            "value": "BAND-15"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -325,42 +380,47 @@
                         }
                       },
                       "expr": {
-                        "IfElse": {
-                          "cond": {
-                            "Equals": {
-                              "left": {
-                                "UserCtx": {
-                                  "value": {
-                                    "AffinityGroup": {}
+                        "expr": {
+                          "IfElse": {
+                            "cond": {
+                              "Equals": {
+                                "left": {
+                                  "UserCtx": {
+                                    "value": {
+                                      "AffinityGroup": {}
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "Constant": {
+                                    "value": "agent"
                                   }
                                 }
-                              },
-                              "right": {
-                                "Constant": {
-                                  "value": "agent"
-                                }
                               }
-                            }
-                          },
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "endDate"
-                            }
-                          },
-                          "field2": {
-                            "DateCtx": {
-                              "value": {
-                                "HmrcTaxPeriodCtx": {
-                                  "formCtx": {
-                                    "formComponentId": "returnPeriod"
-                                  },
-                                  "hmrcTaxPeriodInfo": {
-                                    "PeriodTo": {}
+                            },
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "endDate"
+                              }
+                            },
+                            "field2": {
+                              "DateCtx": {
+                                "value": {
+                                  "HmrcTaxPeriodCtx": {
+                                    "formCtx": {
+                                      "formComponentId": "returnPeriod"
+                                    },
+                                    "hmrcTaxPeriodInfo": {
+                                      "PeriodTo": {}
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -524,8 +584,13 @@
                         }
                       },
                       "expr": {
-                        "Constant": {
-                          "value": "GD"
+                        "expr": {
+                          "Constant": {
+                            "value": "GD"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -538,8 +603,13 @@
                         }
                       },
                       "expr": {
-                        "Constant": {
-                          "value": "BAND-20"
+                        "expr": {
+                          "Constant": {
+                            "value": "BAND-20"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -552,42 +622,47 @@
                         }
                       },
                       "expr": {
-                        "IfElse": {
-                          "cond": {
-                            "Equals": {
-                              "left": {
-                                "UserCtx": {
-                                  "value": {
-                                    "AffinityGroup": {}
+                        "expr": {
+                          "IfElse": {
+                            "cond": {
+                              "Equals": {
+                                "left": {
+                                  "UserCtx": {
+                                    "value": {
+                                      "AffinityGroup": {}
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "Constant": {
+                                    "value": "agent"
                                   }
                                 }
-                              },
-                              "right": {
-                                "Constant": {
-                                  "value": "agent"
-                                }
                               }
-                            }
-                          },
-                          "field1": {
-                            "FormCtx": {
-                              "formComponentId": "endDate"
-                            }
-                          },
-                          "field2": {
-                            "DateCtx": {
-                              "value": {
-                                "HmrcTaxPeriodCtx": {
-                                  "formCtx": {
-                                    "formComponentId": "returnPeriod"
-                                  },
-                                  "hmrcTaxPeriodInfo": {
-                                    "PeriodTo": {}
+                            },
+                            "field1": {
+                              "FormCtx": {
+                                "formComponentId": "endDate"
+                              }
+                            },
+                            "field2": {
+                              "DateCtx": {
+                                "value": {
+                                  "HmrcTaxPeriodCtx": {
+                                    "formCtx": {
+                                      "formComponentId": "returnPeriod"
+                                    },
+                                    "hmrcTaxPeriodInfo": {
+                                      "PeriodTo": {}
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -756,20 +831,25 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "DataRetrieveCtx": {
-                        "id": "band15",
-                        "attribute": {
-                          "name": "rate"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "DataRetrieveCtx": {
+                          "id": "band15",
+                          "attribute": {
+                            "name": "rate"
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "10"
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "10"
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -777,7 +857,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -810,11 +895,16 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "DataRetrieveCtx": {
-                          "id": "band20",
-                          "attribute": {
-                            "name": "rate"
+                        "expr": {
+                          "DataRetrieveCtx": {
+                            "id": "band20",
+                            "attribute": {
+                              "name": "rate"
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }

@@ -26,10 +26,9 @@ import uk.gov.hmrc.gform.models.{ ConfirmationAction, ConfirmationPage, EnteredV
 import uk.gov.hmrc.gform.models.ids.ModelPageId
 import uk.gov.hmrc.gform.sharedmodel.VariadicValue
 import uk.gov.hmrc.gform.sharedmodel.form.Form
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Confirmation, Expr, FormComponentId, FormCtx, HasExpr }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Confirmation, FormComponentId, FormCtx, FormTemplateId, HasExpr, ScopedExpr, SectionNumber, SuppressErrors }
 import uk.gov.hmrc.gform.sharedmodel.AccessCode
 import uk.gov.hmrc.gform.sharedmodel.form.FormModelOptics
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormTemplateId, SectionNumber, SuppressErrors }
 
 object ConfirmationService {
 
@@ -101,7 +100,7 @@ object ConfirmationService {
           val staticTypeInfo = mongoFormModelOptics.formModelVisibilityOptics.freeCalculator.metadata
             .staticTypeInfo(formComponentId.baseComponentId)
 
-          val typeInfo = TypeInfo(FormCtx(formComponentId), staticTypeInfo)
+          val typeInfo = TypeInfo(FormCtx(formComponentId).addNormalScope(), staticTypeInfo)
           val browserData = browserFormModelOptics.formModelVisibilityOptics.freeCalculator.evalTypeInfo(typeInfo)
           val mongoData = mongoFormModelOptics.formModelVisibilityOptics.freeCalculator.evalTypeInfo(typeInfo)
 
@@ -133,7 +132,7 @@ object ConfirmationService {
     formModelOptics: FormModelOptics
   )(implicit messages: Messages): Map[FormComponentId, List[String]] =
     allConfirmations.flatMap { confirmation =>
-      val expressionsConfirmed: Option[NonEmptyList[Expr]] = confirmation.expressionsConfirmed
+      val expressionsConfirmed: Option[NonEmptyList[ScopedExpr]] = confirmation.expressionsConfirmed
 
       val results: Option[NonEmptyList[String]] = expressionsConfirmed.map { exprs =>
         exprs.map { expr =>

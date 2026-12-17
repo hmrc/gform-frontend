@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": true,
@@ -112,7 +127,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -138,17 +158,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "LessThan": {
-                    "left": {
-                      "FormCtx": {
-                        "formComponentId": "pageA"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "50"
+                  "expr": {
+                    "LessThan": {
+                      "left": {
+                        "FormCtx": {
+                          "formComponentId": "pageA"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "50"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -156,7 +181,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -190,8 +220,13 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Constant": {
-                          "value": "111"
+                        "expr": {
+                          "Constant": {
+                            "value": "111"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -218,17 +253,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "FormCtx": {
-                        "formComponentId": "pageA"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "50"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "FormCtx": {
+                          "formComponentId": "pageA"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "50"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -236,7 +276,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -270,8 +315,13 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Constant": {
-                          "value": "222"
+                        "expr": {
+                          "Constant": {
+                            "value": "222"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -305,15 +355,33 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "offset"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "offset"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "animal"
+                              }
+                            }
                           }
                         },
                         {
-                          "Sum": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "offset"
+                          "expr": {
+                            "Sum": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "offset"
+                                }
+                              }
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "animal"
                               }
                             }
                           }
@@ -350,7 +418,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "animal"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -383,7 +460,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "animal"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -401,15 +487,33 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "offset"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "offset"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "animal"
+                          }
+                        }
                       }
                     },
                     {
-                      "Sum": {
-                        "field1": {
-                          "FormCtx": {
-                            "formComponentId": "offset"
+                      "expr": {
+                        "Sum": {
+                          "field1": {
+                            "FormCtx": {
+                              "formComponentId": "offset"
+                            }
+                          }
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "animal"
                           }
                         }
                       }
@@ -421,7 +525,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "animal"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -536,21 +649,26 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "FormCtx": {
-                            "formComponentId": "offset"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "FormCtx": {
+                              "formComponentId": "offset"
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "10"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "10"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -558,7 +676,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -592,7 +715,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -618,17 +746,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "LessThan": {
-                    "left": {
-                      "FormCtx": {
-                        "formComponentId": "voitureA"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "50"
+                  "expr": {
+                    "LessThan": {
+                      "left": {
+                        "FormCtx": {
+                          "formComponentId": "voitureA"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "50"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -636,7 +769,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -670,7 +808,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -696,17 +839,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "FormCtx": {
-                        "formComponentId": "voitureA"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "50"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "FormCtx": {
+                          "formComponentId": "voitureA"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "50"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -714,7 +862,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -748,7 +901,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -774,35 +932,40 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Or": {
-                    "left": {
-                      "GreaterThan": {
-                        "left": {
-                          "FormCtx": {
-                            "formComponentId": "voitureC"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": "50"
+                  "expr": {
+                    "Or": {
+                      "left": {
+                        "GreaterThan": {
+                          "left": {
+                            "FormCtx": {
+                              "formComponentId": "voitureC"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": "50"
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "GreaterThan": {
-                        "left": {
-                          "FormCtx": {
-                            "formComponentId": "voitureB"
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": "10"
+                      },
+                      "right": {
+                        "GreaterThan": {
+                          "left": {
+                            "FormCtx": {
+                              "formComponentId": "voitureB"
+                            }
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": "10"
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -810,7 +973,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -844,7 +1012,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -854,7 +1027,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -888,7 +1066,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

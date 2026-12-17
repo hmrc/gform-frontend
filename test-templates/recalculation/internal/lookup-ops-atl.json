@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -190,8 +205,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "nationality"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "nationality"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -202,13 +226,22 @@
             },
             "includeIf": {
               "booleanExpr": {
-                "Contains": {
-                  "multiValueField": {
-                    "formComponentId": "controlAddToList"
-                  },
-                  "value": {
-                    "Constant": {
-                      "value": "show"
+                "expr": {
+                  "Contains": {
+                    "multiValueField": {
+                      "formComponentId": "controlAddToList"
+                    },
+                    "value": {
+                      "Constant": {
+                        "value": "show"
+                      }
+                    }
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addAnother"
                     }
                   }
                 }
@@ -230,7 +263,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -264,7 +306,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -274,7 +325,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -314,7 +374,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -337,8 +406,17 @@
                           }
                         },
                         "expr": {
-                          "FormCtx": {
-                            "formComponentId": "crn"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "crn"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       }
@@ -812,7 +890,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -845,7 +932,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -855,7 +951,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -884,97 +989,106 @@
                             "ifConditions": [
                               [
                                 {
-                                  "And": {
-                                    "left": {
-                                      "And": {
-                                        "left": {
-                                          "And": {
-                                            "left": {
-                                              "Not": {
-                                                "e": {
-                                                  "Equals": {
-                                                    "left": {
-                                                      "DataRetrieveCtx": {
-                                                        "id": "companyRepresentative",
-                                                        "attribute": {
-                                                          "name": "sicCode1"
+                                  "expr": {
+                                    "And": {
+                                      "left": {
+                                        "And": {
+                                          "left": {
+                                            "And": {
+                                              "left": {
+                                                "Not": {
+                                                  "e": {
+                                                    "Equals": {
+                                                      "left": {
+                                                        "DataRetrieveCtx": {
+                                                          "id": "companyRepresentative",
+                                                          "attribute": {
+                                                            "name": "sicCode1"
+                                                          }
                                                         }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "Constant": {
-                                                        "value": ""
+                                                      },
+                                                      "right": {
+                                                        "Constant": {
+                                                          "value": ""
+                                                        }
                                                       }
                                                     }
                                                   }
                                                 }
-                                              }
-                                            },
-                                            "right": {
-                                              "Not": {
-                                                "e": {
-                                                  "Equals": {
-                                                    "left": {
-                                                      "DataRetrieveCtx": {
-                                                        "id": "companyRepresentative",
-                                                        "attribute": {
-                                                          "name": "sicCode2"
+                                              },
+                                              "right": {
+                                                "Not": {
+                                                  "e": {
+                                                    "Equals": {
+                                                      "left": {
+                                                        "DataRetrieveCtx": {
+                                                          "id": "companyRepresentative",
+                                                          "attribute": {
+                                                            "name": "sicCode2"
+                                                          }
                                                         }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "Constant": {
-                                                        "value": ""
+                                                      },
+                                                      "right": {
+                                                        "Constant": {
+                                                          "value": ""
+                                                        }
                                                       }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
-                                          }
-                                        },
-                                        "right": {
-                                          "Not": {
-                                            "e": {
-                                              "Equals": {
-                                                "left": {
-                                                  "DataRetrieveCtx": {
-                                                    "id": "companyRepresentative",
-                                                    "attribute": {
-                                                      "name": "sicCode3"
+                                          },
+                                          "right": {
+                                            "Not": {
+                                              "e": {
+                                                "Equals": {
+                                                  "left": {
+                                                    "DataRetrieveCtx": {
+                                                      "id": "companyRepresentative",
+                                                      "attribute": {
+                                                        "name": "sicCode3"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "Constant": {
+                                                      "value": ""
                                                     }
                                                   }
-                                                },
-                                                "right": {
-                                                  "Constant": {
-                                                    "value": ""
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "Not": {
+                                          "e": {
+                                            "Equals": {
+                                              "left": {
+                                                "DataRetrieveCtx": {
+                                                  "id": "companyRepresentative",
+                                                  "attribute": {
+                                                    "name": "sicCode4"
                                                   }
+                                                }
+                                              },
+                                              "right": {
+                                                "Constant": {
+                                                  "value": ""
                                                 }
                                               }
                                             }
                                           }
                                         }
                                       }
-                                    },
-                                    "right": {
-                                      "Not": {
-                                        "e": {
-                                          "Equals": {
-                                            "left": {
-                                              "DataRetrieveCtx": {
-                                                "id": "companyRepresentative",
-                                                "attribute": {
-                                                  "name": "sicCode4"
-                                                }
-                                              }
-                                            },
-                                            "right": {
-                                              "Constant": {
-                                                "value": ""
-                                              }
-                                            }
-                                          }
-                                        }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -985,62 +1099,98 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode1"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode1"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     },
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode2"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode2"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     },
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode3"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode3"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     },
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode4"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode4"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     }
@@ -1049,72 +1199,81 @@
                               ],
                               [
                                 {
-                                  "And": {
-                                    "left": {
-                                      "And": {
-                                        "left": {
-                                          "Not": {
-                                            "e": {
-                                              "Equals": {
-                                                "left": {
-                                                  "DataRetrieveCtx": {
-                                                    "id": "companyRepresentative",
-                                                    "attribute": {
-                                                      "name": "sicCode1"
+                                  "expr": {
+                                    "And": {
+                                      "left": {
+                                        "And": {
+                                          "left": {
+                                            "Not": {
+                                              "e": {
+                                                "Equals": {
+                                                  "left": {
+                                                    "DataRetrieveCtx": {
+                                                      "id": "companyRepresentative",
+                                                      "attribute": {
+                                                        "name": "sicCode1"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "Constant": {
+                                                      "value": ""
                                                     }
                                                   }
-                                                },
-                                                "right": {
-                                                  "Constant": {
-                                                    "value": ""
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "Not": {
+                                              "e": {
+                                                "Equals": {
+                                                  "left": {
+                                                    "DataRetrieveCtx": {
+                                                      "id": "companyRepresentative",
+                                                      "attribute": {
+                                                        "name": "sicCode2"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "Constant": {
+                                                      "value": ""
+                                                    }
                                                   }
                                                 }
                                               }
                                             }
                                           }
-                                        },
-                                        "right": {
-                                          "Not": {
-                                            "e": {
-                                              "Equals": {
-                                                "left": {
-                                                  "DataRetrieveCtx": {
-                                                    "id": "companyRepresentative",
-                                                    "attribute": {
-                                                      "name": "sicCode2"
-                                                    }
+                                        }
+                                      },
+                                      "right": {
+                                        "Not": {
+                                          "e": {
+                                            "Equals": {
+                                              "left": {
+                                                "DataRetrieveCtx": {
+                                                  "id": "companyRepresentative",
+                                                  "attribute": {
+                                                    "name": "sicCode3"
                                                   }
-                                                },
-                                                "right": {
-                                                  "Constant": {
-                                                    "value": ""
-                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "Constant": {
+                                                  "value": ""
                                                 }
                                               }
                                             }
                                           }
                                         }
                                       }
-                                    },
-                                    "right": {
-                                      "Not": {
-                                        "e": {
-                                          "Equals": {
-                                            "left": {
-                                              "DataRetrieveCtx": {
-                                                "id": "companyRepresentative",
-                                                "attribute": {
-                                                  "name": "sicCode3"
-                                                }
-                                              }
-                                            },
-                                            "right": {
-                                              "Constant": {
-                                                "value": ""
-                                              }
-                                            }
-                                          }
-                                        }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -1125,47 +1284,74 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode1"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode1"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     },
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode2"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode2"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     },
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode3"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode3"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     }
@@ -1174,47 +1360,56 @@
                               ],
                               [
                                 {
-                                  "And": {
-                                    "left": {
-                                      "Not": {
-                                        "e": {
-                                          "Equals": {
-                                            "left": {
-                                              "DataRetrieveCtx": {
-                                                "id": "companyRepresentative",
-                                                "attribute": {
-                                                  "name": "sicCode1"
+                                  "expr": {
+                                    "And": {
+                                      "left": {
+                                        "Not": {
+                                          "e": {
+                                            "Equals": {
+                                              "left": {
+                                                "DataRetrieveCtx": {
+                                                  "id": "companyRepresentative",
+                                                  "attribute": {
+                                                    "name": "sicCode1"
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "Constant": {
+                                                  "value": ""
                                                 }
                                               }
-                                            },
-                                            "right": {
-                                              "Constant": {
-                                                "value": ""
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "Not": {
+                                          "e": {
+                                            "Equals": {
+                                              "left": {
+                                                "DataRetrieveCtx": {
+                                                  "id": "companyRepresentative",
+                                                  "attribute": {
+                                                    "name": "sicCode2"
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "Constant": {
+                                                  "value": ""
+                                                }
                                               }
                                             }
                                           }
                                         }
                                       }
-                                    },
-                                    "right": {
-                                      "Not": {
-                                        "e": {
-                                          "Equals": {
-                                            "left": {
-                                              "DataRetrieveCtx": {
-                                                "id": "companyRepresentative",
-                                                "attribute": {
-                                                  "name": "sicCode2"
-                                                }
-                                              }
-                                            },
-                                            "right": {
-                                              "Constant": {
-                                                "value": ""
-                                              }
-                                            }
-                                          }
-                                        }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -1225,32 +1420,50 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode1"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode1"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     },
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode2"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode2"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     }
@@ -1259,22 +1472,31 @@
                               ],
                               [
                                 {
-                                  "Not": {
-                                    "e": {
-                                      "Equals": {
-                                        "left": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode1"
+                                  "expr": {
+                                    "Not": {
+                                      "e": {
+                                        "Equals": {
+                                          "left": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode1"
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "Constant": {
+                                              "value": ""
                                             }
                                           }
-                                        },
-                                        "right": {
-                                          "Constant": {
-                                            "value": ""
-                                          }
                                         }
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -1285,17 +1507,26 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "LookupOps": {
-                                        "expr": {
-                                          "DataRetrieveCtx": {
-                                            "id": "companyRepresentative",
-                                            "attribute": {
-                                              "name": "sicCode1"
+                                      "expr": {
+                                        "LookupOps": {
+                                          "expr": {
+                                            "DataRetrieveCtx": {
+                                              "id": "companyRepresentative",
+                                              "attribute": {
+                                                "name": "sicCode1"
+                                              }
                                             }
+                                          },
+                                          "lookupFnc": {
+                                            "SicDescription": {}
                                           }
-                                        },
-                                        "lookupFnc": {
-                                          "SicDescription": {}
+                                        }
+                                      },
+                                      "scope": {
+                                        "InAddToList": {
+                                          "id": {
+                                            "formComponentId": "addAnother"
+                                          }
                                         }
                                       }
                                     }
@@ -1309,10 +1540,19 @@
                               },
                               "interpolations": [
                                 {
-                                  "DataRetrieveCtx": {
-                                    "id": "companyRepresentative",
-                                    "attribute": {
-                                      "name": "companyName"
+                                  "expr": {
+                                    "DataRetrieveCtx": {
+                                      "id": "companyRepresentative",
+                                      "attribute": {
+                                        "name": "companyName"
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
                                     }
                                   }
                                 }
@@ -1328,7 +1568,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -1360,21 +1609,39 @@
                               },
                               "interpolations": [
                                 {
-                                  "LookupColumn": {
-                                    "formComponentId": "nationality",
-                                    "column": "CountryCode"
+                                  "expr": {
+                                    "LookupColumn": {
+                                      "formComponentId": "nationality",
+                                      "column": "CountryCode"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 },
                                 {
-                                  "LookupOps": {
-                                    "expr": {
-                                      "LookupColumn": {
-                                        "formComponentId": "nationality",
-                                        "column": "CountryCode"
+                                  "expr": {
+                                    "LookupOps": {
+                                      "expr": {
+                                        "LookupColumn": {
+                                          "formComponentId": "nationality",
+                                          "column": "CountryCode"
+                                        }
+                                      },
+                                      "lookupFnc": {
+                                        "CountryName": {}
                                       }
-                                    },
-                                    "lookupFnc": {
-                                      "CountryName": {}
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
                                     }
                                   }
                                 }
@@ -1402,35 +1669,44 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Equals": {
-                      "left": {
-                        "StringOps": {
-                          "field1": {
-                            "LookupOps": {
-                              "expr": {
-                                "DataRetrieveCtx": {
-                                  "id": "companyRepresentative",
-                                  "attribute": {
-                                    "name": "sicCode1"
+                    "expr": {
+                      "Equals": {
+                        "left": {
+                          "StringOps": {
+                            "field1": {
+                              "LookupOps": {
+                                "expr": {
+                                  "DataRetrieveCtx": {
+                                    "id": "companyRepresentative",
+                                    "attribute": {
+                                      "name": "sicCode1"
+                                    }
                                   }
+                                },
+                                "lookupFnc": {
+                                  "SicDescription": {}
                                 }
-                              },
-                              "lookupFnc": {
-                                "SicDescription": {}
+                              }
+                            },
+                            "stringFnc": {
+                              "SubString": {
+                                "beginIndex": 0,
+                                "endIndex": 5
                               }
                             }
-                          },
-                          "stringFnc": {
-                            "SubString": {
-                              "beginIndex": 0,
-                              "endIndex": 5
-                            }
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "01220"
                           }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "01220"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -1440,7 +1716,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -1541,23 +1826,32 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Equals": {
-                      "left": {
-                        "LookupOps": {
-                          "expr": {
-                            "LookupColumn": {
-                              "formComponentId": "nationality",
-                              "column": "CountryCode"
+                    "expr": {
+                      "Equals": {
+                        "left": {
+                          "LookupOps": {
+                            "expr": {
+                              "LookupColumn": {
+                                "formComponentId": "nationality",
+                                "column": "CountryCode"
+                              }
+                            },
+                            "lookupFnc": {
+                              "CountryName": {}
                             }
-                          },
-                          "lookupFnc": {
-                            "CountryName": {}
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "Czech Republic"
                           }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "Czech Republic"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -1567,7 +1861,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -1669,7 +1972,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -1786,7 +2098,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -1819,7 +2136,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -1829,7 +2151,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -1861,26 +2188,36 @@
                             },
                             "interpolations": [
                               {
-                                "DataRetrieveCtx": {
-                                  "id": "companyRepresentative",
-                                  "attribute": {
-                                    "name": "sicCode1"
+                                "expr": {
+                                  "DataRetrieveCtx": {
+                                    "id": "companyRepresentative",
+                                    "attribute": {
+                                      "name": "sicCode1"
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "LookupOps": {
-                                  "expr": {
-                                    "DataRetrieveCtx": {
-                                      "id": "companyRepresentative",
-                                      "attribute": {
-                                        "name": "sicCode1"
+                                "expr": {
+                                  "LookupOps": {
+                                    "expr": {
+                                      "DataRetrieveCtx": {
+                                        "id": "companyRepresentative",
+                                        "attribute": {
+                                          "name": "sicCode1"
+                                        }
                                       }
+                                    },
+                                    "lookupFnc": {
+                                      "SicDescription": {}
                                     }
-                                  },
-                                  "lookupFnc": {
-                                    "SicDescription": {}
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -1895,7 +2232,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -1927,22 +2269,32 @@
                             },
                             "interpolations": [
                               {
-                                "LookupColumn": {
-                                  "formComponentId": "nationality",
-                                  "column": "CountryCode"
+                                "expr": {
+                                  "LookupColumn": {
+                                    "formComponentId": "nationality",
+                                    "column": "CountryCode"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "LookupOps": {
-                                  "expr": {
-                                    "LookupColumn": {
-                                      "formComponentId": "nationality",
-                                      "column": "CountryCode"
+                                "expr": {
+                                  "LookupOps": {
+                                    "expr": {
+                                      "LookupColumn": {
+                                        "formComponentId": "nationality",
+                                        "column": "CountryCode"
+                                      }
+                                    },
+                                    "lookupFnc": {
+                                      "CountryName": {}
                                     }
-                                  },
-                                  "lookupFnc": {
-                                    "CountryName": {}
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -1973,27 +2325,32 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "LookupOps": {
-                        "expr": {
-                          "DataRetrieveCtx": {
-                            "id": "companyRepresentative",
-                            "attribute": {
-                              "name": "sicCode1"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "LookupOps": {
+                          "expr": {
+                            "DataRetrieveCtx": {
+                              "id": "companyRepresentative",
+                              "attribute": {
+                                "name": "sicCode1"
+                              }
                             }
+                          },
+                          "lookupFnc": {
+                            "SicDescription": {}
                           }
-                        },
-                        "lookupFnc": {
-                          "SicDescription": {}
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -2001,7 +2358,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -2034,7 +2396,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

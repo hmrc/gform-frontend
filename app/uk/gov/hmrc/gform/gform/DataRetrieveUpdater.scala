@@ -27,12 +27,13 @@ class DataRetrieveUpdater(
 ) {
   def update: DataRetrieve = {
     val idUpdated = dataRetrieve.id.withIndex(index)
-    val exprUpdater = new ExprUpdater(index, baseIds, dataRetrieveIds)
-    val booleanExprUpdater = new BooleanExprUpdater(index, baseIds, dataRetrieveIds)
+
     val paramsUpdated = dataRetrieve.params.map { paramExpr =>
-      paramExpr.copy(expr = exprUpdater.expandExpr(paramExpr.expr))
+      paramExpr.copy(expr = ExprUpdater(paramExpr.expr, index, baseIds, dataRetrieveIds))
     }
-    val ifUpdated = dataRetrieve.`if`.map(includeIf => IncludeIf(booleanExprUpdater(includeIf.booleanExpr)))
+    val ifUpdated = dataRetrieve.`if`.map(includeIf =>
+      IncludeIf(BooleanExprUpdater(includeIf.booleanExpr, index, baseIds, dataRetrieveIds))
+    )
     dataRetrieve.copy(
       id = idUpdated,
       params = paramsUpdated,

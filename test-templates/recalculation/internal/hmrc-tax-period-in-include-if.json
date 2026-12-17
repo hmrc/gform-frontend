@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,10 +126,15 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "UserCtx": {
-                          "value": {
-                            "EnrolledIdentifier": {}
+                        "expr": {
+                          "UserCtx": {
+                            "value": {
+                              "EnrolledIdentifier": {}
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -148,7 +168,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -173,8 +198,13 @@
                         "idType": "eeits"
                       },
                       "idNumber": {
-                        "FormCtx": {
-                          "formComponentId": "GDreg"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "GDreg"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       "regimeType": {
@@ -204,28 +234,33 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "DateAfter": {
-                    "left": {
-                      "HmrcTaxPeriodCtx": {
-                        "formCtx": {
-                          "formComponentId": "returnPeriod"
-                        },
-                        "hmrcTaxPeriodInfo": {
-                          "PeriodTo": {}
+                  "expr": {
+                    "DateAfter": {
+                      "left": {
+                        "HmrcTaxPeriodCtx": {
+                          "formCtx": {
+                            "formComponentId": "returnPeriod"
+                          },
+                          "hmrcTaxPeriodInfo": {
+                            "PeriodTo": {}
+                          }
                         }
-                      }
-                    },
-                    "right": {
-                      "DateValueExpr": {
-                        "value": {
-                          "ExactDateExprValue": {
-                            "year": 2022,
-                            "month": 4,
-                            "day": 1
+                      },
+                      "right": {
+                        "DateValueExpr": {
+                          "value": {
+                            "ExactDateExprValue": {
+                              "year": 2022,
+                              "month": 4,
+                              "day": 1
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -233,7 +268,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -266,7 +306,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },

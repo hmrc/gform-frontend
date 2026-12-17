@@ -44,10 +44,10 @@ sealed trait PageModel extends Product with Serializable {
 
     val pageLevelIncludeIf: List[IncludeIf] = getIncludeIf.toList
 
-    pageLevelIncludeIf.map(_.booleanExpr) ++
-      allComponentIncludeIfs.map(_._1).map(_.booleanExpr) ++
-      allComponentValidIfs.flatMap(_._1).map(_.booleanExpr) ++
-      fold(_.page.validators.toList.flatMap(_.toList.map(_.validIf.booleanExpr)))(_ => Nil)(_ => Nil)
+    pageLevelIncludeIf.map(_.booleanExpr.expr) ++
+      allComponentIncludeIfs.map(_._1).map(_.booleanExpr.expr) ++
+      allComponentValidIfs.flatMap(_._1).map(_.booleanExpr.expr) ++
+      fold(_.page.validators.toList.flatMap(_.toList.map(_.validIf.booleanExpr.expr)))(_ => Nil)(_ => Nil)
   }
 
   private def nestedFields(formComponent: FormComponent): List[FormComponent] =

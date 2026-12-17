@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "taxYear"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "taxYear"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherTaxYear"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherTaxYear"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -211,7 +239,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherTaxYear"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -333,8 +370,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "statement"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "statement"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherStatement"
+                              }
+                            }
                           }
                         }
                       ]
@@ -345,17 +391,26 @@
             },
             "includeIf": {
               "booleanExpr": {
-                "Exists": {
-                  "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "taxYear"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "show"
+                "expr": {
+                  "Exists": {
+                    "booleanExpr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "taxYear"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "show"
+                          }
                         }
                       }
+                    }
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addAnotherStatement"
                     }
                   }
                 }
@@ -377,7 +432,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherStatement"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -410,7 +474,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherStatement"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -433,7 +506,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherStatement"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -550,7 +632,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -573,25 +660,35 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Exists": {
-                        "booleanExpr": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "taxYear"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "show"
+                      "expr": {
+                        "Exists": {
+                          "booleanExpr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "taxYear"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "show"
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -611,7 +708,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -634,25 +736,35 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Forall": {
-                        "booleanExpr": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "taxYear"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "show"
+                      "expr": {
+                        "Forall": {
+                          "booleanExpr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "taxYear"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "show"
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -672,7 +784,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -695,25 +812,35 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Exists": {
-                        "booleanExpr": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "taxYear"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "hide"
+                      "expr": {
+                        "Exists": {
+                          "booleanExpr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "taxYear"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "hide"
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -733,7 +860,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -756,25 +888,35 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Forall": {
-                        "booleanExpr": {
-                          "Contains": {
-                            "multiValueField": {
-                              "formComponentId": "taxYear"
-                            },
-                            "value": {
-                              "Constant": {
-                                "value": "hide"
+                      "expr": {
+                        "Forall": {
+                          "booleanExpr": {
+                            "Contains": {
+                              "multiValueField": {
+                                "formComponentId": "taxYear"
+                              },
+                              "value": {
+                                "Constant": {
+                                  "value": "hide"
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -794,7 +936,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -852,8 +999,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "taxYear"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "taxYear"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -874,29 +1026,34 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Contains": {
-                                              "multiValueField": {
-                                                "formComponentId": "taxYear"
-                                              },
-                                              "value": {
-                                                "Constant": {
-                                                  "value": "show"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Contains": {
+                                                "multiValueField": {
+                                                  "formComponentId": "taxYear"
+                                                },
+                                                "value": {
+                                                  "Constant": {
+                                                    "value": "show"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -917,29 +1074,34 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Contains": {
-                                              "multiValueField": {
-                                                "formComponentId": "taxYear"
-                                              },
-                                              "value": {
-                                                "Constant": {
-                                                  "value": "hide"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Contains": {
+                                                "multiValueField": {
+                                                  "formComponentId": "taxYear"
+                                                },
+                                                "value": {
+                                                  "Constant": {
+                                                    "value": "hide"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -960,33 +1122,38 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Exists": {
-                                              "booleanExpr": {
-                                                "Contains": {
-                                                  "multiValueField": {
-                                                    "formComponentId": "taxYear"
-                                                  },
-                                                  "value": {
-                                                    "Constant": {
-                                                      "value": "show"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Exists": {
+                                                "booleanExpr": {
+                                                  "Contains": {
+                                                    "multiValueField": {
+                                                      "formComponentId": "taxYear"
+                                                    },
+                                                    "value": {
+                                                      "Constant": {
+                                                        "value": "show"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1007,33 +1174,38 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Exists": {
-                                              "booleanExpr": {
-                                                "Contains": {
-                                                  "multiValueField": {
-                                                    "formComponentId": "taxYear"
-                                                  },
-                                                  "value": {
-                                                    "Constant": {
-                                                      "value": "hide"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Exists": {
+                                                "booleanExpr": {
+                                                  "Contains": {
+                                                    "multiValueField": {
+                                                      "formComponentId": "taxYear"
+                                                    },
+                                                    "value": {
+                                                      "Constant": {
+                                                        "value": "hide"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1054,33 +1226,38 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Forall": {
-                                              "booleanExpr": {
-                                                "Contains": {
-                                                  "multiValueField": {
-                                                    "formComponentId": "taxYear"
-                                                  },
-                                                  "value": {
-                                                    "Constant": {
-                                                      "value": "show"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Forall": {
+                                                "booleanExpr": {
+                                                  "Contains": {
+                                                    "multiValueField": {
+                                                      "formComponentId": "taxYear"
+                                                    },
+                                                    "value": {
+                                                      "Constant": {
+                                                        "value": "show"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1101,33 +1278,38 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Forall": {
-                                              "booleanExpr": {
-                                                "Contains": {
-                                                  "multiValueField": {
-                                                    "formComponentId": "taxYear"
-                                                  },
-                                                  "value": {
-                                                    "Constant": {
-                                                      "value": "hide"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Forall": {
+                                                "booleanExpr": {
+                                                  "Contains": {
+                                                    "multiValueField": {
+                                                      "formComponentId": "taxYear"
+                                                    },
+                                                    "value": {
+                                                      "Constant": {
+                                                        "value": "hide"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "Yes"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "No"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "Yes"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "No"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

@@ -59,7 +59,7 @@ class TextFormatterSpec extends Spec with TableDrivenPropertyChecks with FormMod
 
   def getComponent(constraint: TextConstraint) = FormComponent(
     `fieldId - firstName`,
-    Text(constraint, Value),
+    Text(constraint, ScopedExpr.normal(Value)),
     toSmartString("First Name"),
     false,
     None,

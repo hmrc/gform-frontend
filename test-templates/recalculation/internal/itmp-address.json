@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -76,23 +86,28 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Not": {
-                    "e": {
-                      "Equals": {
-                        "left": {
-                          "AuthCtx": {
-                            "value": {
-                              "ItmpAddress": {}
+                  "expr": {
+                    "Not": {
+                      "e": {
+                        "Equals": {
+                          "left": {
+                            "AuthCtx": {
+                              "value": {
+                                "ItmpAddress": {}
+                              }
                             }
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -100,7 +115,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -133,7 +153,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -143,7 +168,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -175,10 +205,15 @@
                             },
                             "interpolations": [
                               {
-                                "AuthCtx": {
-                                  "value": {
-                                    "ItmpAddress": {}
+                                "expr": {
+                                  "AuthCtx": {
+                                    "value": {
+                                      "ItmpAddress": {}
+                                    }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -193,7 +228,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -208,25 +248,35 @@
                       "mandatoryFields": [],
                       "countyDisplayed": false,
                       "value": {
-                        "AuthCtx": {
-                          "value": {
-                            "ItmpAddress": {}
+                        "expr": {
+                          "AuthCtx": {
+                            "value": {
+                              "ItmpAddress": {}
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Equals": {
-                        "left": {
-                          "CountryOfItmpAddress": {}
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                      "expr": {
+                        "Equals": {
+                          "left": {
+                            "CountryOfItmpAddress": {}
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -246,7 +296,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -261,10 +316,15 @@
                       "optionalFields": [],
                       "mandatoryFields": [],
                       "value": {
-                        "AuthCtx": {
-                          "value": {
-                            "ItmpAddress": {}
+                        "expr": {
+                          "AuthCtx": {
+                            "value": {
+                              "ItmpAddress": {}
+                            }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       "countryLookup": true
@@ -272,19 +332,24 @@
                   },
                   "includeIf": {
                     "booleanExpr": {
-                      "Not": {
-                        "e": {
-                          "Equals": {
-                            "left": {
-                              "CountryOfItmpAddress": {}
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": ""
+                      "expr": {
+                        "Not": {
+                          "e": {
+                            "Equals": {
+                              "left": {
+                                "CountryOfItmpAddress": {}
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": ""
+                                }
                               }
                             }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -330,19 +395,24 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "AuthCtx": {
-                        "value": {
-                          "ItmpAddress": {}
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "AuthCtx": {
+                          "value": {
+                            "ItmpAddress": {}
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -350,7 +420,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

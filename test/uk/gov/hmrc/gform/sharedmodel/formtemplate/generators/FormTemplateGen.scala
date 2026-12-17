@@ -65,7 +65,7 @@ trait FormTemplateGen {
       emailTemplateVariable <- Gen.alphaNumStr
       value                 <- ExprGen.exprGen()
 
-    } yield EmailParameter(emailTemplateVariable, value)
+    } yield EmailParameter(emailTemplateVariable, ScopedExpr.normal(value))
 
   def emailParameterListGen: Gen[Option[NonEmptyList[EmailParameter]]] =
     Gen.option(PrimitiveGen.oneOrMoreGen(emailParameterGen))

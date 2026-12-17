@@ -354,7 +354,7 @@ class FormProcessor(
             dr.callOnNoChange || dr.populateATL.isDefined
           }
           .flatMap { case (drId, dataRetrieve) =>
-            val ifLeafs: List[Expr] = dataRetrieve.`if`.toList.flatMap(_.booleanExpr.allExpressions)
+            val ifLeafs: List[Expr] = dataRetrieve.`if`.toList.flatMap(_.booleanExpr.expr.allExpressions)
             val paramLeafs = dataRetrieve.params.map(_.expr)
 
             (ifLeafs ++ paramLeafs)

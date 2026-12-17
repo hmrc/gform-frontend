@@ -31,7 +31,8 @@ class SmartStringSpec extends Spec {
       val cEnglish = condition(english)
       val cWelsh = condition(welsh)
 
-      val smartString = SmartString(LocalisedString(Map(LangADT.En -> cEnglish, LangADT.Cy -> cWelsh)), exprs)
+      val smartString =
+        SmartString(LocalisedString(Map(LangADT.En -> cEnglish, LangADT.Cy -> cWelsh)), exprs.map(ScopedExpr.normal))
 
       verifyRoundTrip(smartString)
 

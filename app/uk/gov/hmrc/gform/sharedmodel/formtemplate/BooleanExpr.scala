@@ -22,6 +22,7 @@ import scala.util.matching.Regex
 import uk.gov.hmrc.gform.recalculation.Metadata
 
 sealed trait BooleanExpr {
+  def addNormalScope(): ScopedBooleanExpr = ScopedBooleanExpr(this, ExprScope.Normal)
   def containsRepeatingFieldRef(metadata: Metadata): Boolean =
     allExpressions.flatMap(_.allFormComponentIds()).exists(fcId => metadata.isRepeatedField(fcId.baseComponentId))
   def allExpressions: List[Expr] = this match {

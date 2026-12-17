@@ -19,7 +19,7 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 import cats.Eq
 import play.api.libs.json._
 
-case class IncludeIf(booleanExpr: BooleanExpr)
+case class IncludeIf(booleanExpr: ScopedBooleanExpr)
 
 object IncludeIf {
 

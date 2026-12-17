@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "name"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "name"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -100,15 +119,24 @@
                     "ifConditions": [
                       [
                         {
-                          "LessThan": {
-                            "left": {
-                              "Index": {
-                                "formComponentId": "addAnother"
+                          "expr": {
+                            "LessThan": {
+                              "left": {
+                                "Index": {
+                                  "formComponentId": "addAnother"
+                                }
+                              },
+                              "right": {
+                                "Constant": {
+                                  "value": "6"
+                                }
                               }
-                            },
-                            "right": {
-                              "Constant": {
-                                "value": "6"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -119,113 +147,115 @@
                           },
                           "interpolations": [
                             {
-                              "IfElse": {
-                                "cond": {
-                                  "Equals": {
-                                    "left": {
-                                      "Index": {
-                                        "formComponentId": "addAnother"
-                                      }
-                                    },
-                                    "right": {
-                                      "Constant": {
-                                        "value": "1"
-                                      }
-                                    }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "first"
-                                  }
-                                },
-                                "field2": {
-                                  "IfElse": {
-                                    "cond": {
-                                      "Equals": {
-                                        "left": {
-                                          "Index": {
-                                            "formComponentId": "addAnother"
-                                          }
-                                        },
-                                        "right": {
-                                          "Constant": {
-                                            "value": "2"
-                                          }
+                              "expr": {
+                                "IfElse": {
+                                  "cond": {
+                                    "Equals": {
+                                      "left": {
+                                        "Index": {
+                                          "formComponentId": "addAnother"
+                                        }
+                                      },
+                                      "right": {
+                                        "Constant": {
+                                          "value": "1"
                                         }
                                       }
-                                    },
-                                    "field1": {
-                                      "Constant": {
-                                        "value": "second"
-                                      }
-                                    },
-                                    "field2": {
-                                      "IfElse": {
-                                        "cond": {
-                                          "Equals": {
-                                            "left": {
-                                              "Index": {
-                                                "formComponentId": "addAnother"
-                                              }
-                                            },
-                                            "right": {
-                                              "Constant": {
-                                                "value": "3"
-                                              }
+                                    }
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "first"
+                                    }
+                                  },
+                                  "field2": {
+                                    "IfElse": {
+                                      "cond": {
+                                        "Equals": {
+                                          "left": {
+                                            "Index": {
+                                              "formComponentId": "addAnother"
+                                            }
+                                          },
+                                          "right": {
+                                            "Constant": {
+                                              "value": "2"
                                             }
                                           }
-                                        },
-                                        "field1": {
-                                          "Constant": {
-                                            "value": "third"
-                                          }
-                                        },
-                                        "field2": {
-                                          "IfElse": {
-                                            "cond": {
-                                              "Equals": {
-                                                "left": {
-                                                  "Index": {
-                                                    "formComponentId": "addAnother"
-                                                  }
-                                                },
-                                                "right": {
-                                                  "Constant": {
-                                                    "value": "4"
-                                                  }
+                                        }
+                                      },
+                                      "field1": {
+                                        "Constant": {
+                                          "value": "second"
+                                        }
+                                      },
+                                      "field2": {
+                                        "IfElse": {
+                                          "cond": {
+                                            "Equals": {
+                                              "left": {
+                                                "Index": {
+                                                  "formComponentId": "addAnother"
+                                                }
+                                              },
+                                              "right": {
+                                                "Constant": {
+                                                  "value": "3"
                                                 }
                                               }
-                                            },
-                                            "field1": {
-                                              "Constant": {
-                                                "value": "fourth"
-                                              }
-                                            },
-                                            "field2": {
-                                              "IfElse": {
-                                                "cond": {
-                                                  "Equals": {
-                                                    "left": {
-                                                      "Index": {
-                                                        "formComponentId": "addAnother"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "Constant": {
-                                                        "value": "5"
-                                                      }
+                                            }
+                                          },
+                                          "field1": {
+                                            "Constant": {
+                                              "value": "third"
+                                            }
+                                          },
+                                          "field2": {
+                                            "IfElse": {
+                                              "cond": {
+                                                "Equals": {
+                                                  "left": {
+                                                    "Index": {
+                                                      "formComponentId": "addAnother"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "Constant": {
+                                                      "value": "4"
                                                     }
                                                   }
-                                                },
-                                                "field1": {
-                                                  "Constant": {
-                                                    "value": "fifth"
-                                                  }
-                                                },
-                                                "field2": {
-                                                  "Constant": {
-                                                    "value": ""
+                                                }
+                                              },
+                                              "field1": {
+                                                "Constant": {
+                                                  "value": "fourth"
+                                                }
+                                              },
+                                              "field2": {
+                                                "IfElse": {
+                                                  "cond": {
+                                                    "Equals": {
+                                                      "left": {
+                                                        "Index": {
+                                                          "formComponentId": "addAnother"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "Constant": {
+                                                          "value": "5"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "field1": {
+                                                    "Constant": {
+                                                      "value": "fifth"
+                                                    }
+                                                  },
+                                                  "field2": {
+                                                    "Constant": {
+                                                      "value": ""
+                                                    }
                                                   }
                                                 }
                                               }
@@ -234,6 +264,13 @@
                                         }
                                       }
                                     }
+                                  }
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addAnother"
                                   }
                                 }
                               }
@@ -254,7 +291,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -264,15 +310,24 @@
                         "ifConditions": [
                           [
                             {
-                              "LessThan": {
-                                "left": {
-                                  "Index": {
-                                    "formComponentId": "addAnother"
+                              "expr": {
+                                "LessThan": {
+                                  "left": {
+                                    "Index": {
+                                      "formComponentId": "addAnother"
+                                    }
+                                  },
+                                  "right": {
+                                    "Constant": {
+                                      "value": "6"
+                                    }
                                   }
-                                },
-                                "right": {
-                                  "Constant": {
-                                    "value": "6"
+                                }
+                              },
+                              "scope": {
+                                "InAddToList": {
+                                  "id": {
+                                    "formComponentId": "addAnother"
                                   }
                                 }
                               }
@@ -283,113 +338,115 @@
                               },
                               "interpolations": [
                                 {
-                                  "IfElse": {
-                                    "cond": {
-                                      "Equals": {
-                                        "left": {
-                                          "Index": {
-                                            "formComponentId": "addAnother"
-                                          }
-                                        },
-                                        "right": {
-                                          "Constant": {
-                                            "value": "1"
-                                          }
-                                        }
-                                      }
-                                    },
-                                    "field1": {
-                                      "Constant": {
-                                        "value": "first"
-                                      }
-                                    },
-                                    "field2": {
-                                      "IfElse": {
-                                        "cond": {
-                                          "Equals": {
-                                            "left": {
-                                              "Index": {
-                                                "formComponentId": "addAnother"
-                                              }
-                                            },
-                                            "right": {
-                                              "Constant": {
-                                                "value": "2"
-                                              }
+                                  "expr": {
+                                    "IfElse": {
+                                      "cond": {
+                                        "Equals": {
+                                          "left": {
+                                            "Index": {
+                                              "formComponentId": "addAnother"
+                                            }
+                                          },
+                                          "right": {
+                                            "Constant": {
+                                              "value": "1"
                                             }
                                           }
-                                        },
-                                        "field1": {
-                                          "Constant": {
-                                            "value": "second"
-                                          }
-                                        },
-                                        "field2": {
-                                          "IfElse": {
-                                            "cond": {
-                                              "Equals": {
-                                                "left": {
-                                                  "Index": {
-                                                    "formComponentId": "addAnother"
-                                                  }
-                                                },
-                                                "right": {
-                                                  "Constant": {
-                                                    "value": "3"
-                                                  }
+                                        }
+                                      },
+                                      "field1": {
+                                        "Constant": {
+                                          "value": "first"
+                                        }
+                                      },
+                                      "field2": {
+                                        "IfElse": {
+                                          "cond": {
+                                            "Equals": {
+                                              "left": {
+                                                "Index": {
+                                                  "formComponentId": "addAnother"
+                                                }
+                                              },
+                                              "right": {
+                                                "Constant": {
+                                                  "value": "2"
                                                 }
                                               }
-                                            },
-                                            "field1": {
-                                              "Constant": {
-                                                "value": "third"
-                                              }
-                                            },
-                                            "field2": {
-                                              "IfElse": {
-                                                "cond": {
-                                                  "Equals": {
-                                                    "left": {
-                                                      "Index": {
-                                                        "formComponentId": "addAnother"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "Constant": {
-                                                        "value": "4"
-                                                      }
+                                            }
+                                          },
+                                          "field1": {
+                                            "Constant": {
+                                              "value": "second"
+                                            }
+                                          },
+                                          "field2": {
+                                            "IfElse": {
+                                              "cond": {
+                                                "Equals": {
+                                                  "left": {
+                                                    "Index": {
+                                                      "formComponentId": "addAnother"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "Constant": {
+                                                      "value": "3"
                                                     }
                                                   }
-                                                },
-                                                "field1": {
-                                                  "Constant": {
-                                                    "value": "fourth"
-                                                  }
-                                                },
-                                                "field2": {
-                                                  "IfElse": {
-                                                    "cond": {
-                                                      "Equals": {
-                                                        "left": {
-                                                          "Index": {
-                                                            "formComponentId": "addAnother"
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "Constant": {
-                                                            "value": "5"
-                                                          }
+                                                }
+                                              },
+                                              "field1": {
+                                                "Constant": {
+                                                  "value": "third"
+                                                }
+                                              },
+                                              "field2": {
+                                                "IfElse": {
+                                                  "cond": {
+                                                    "Equals": {
+                                                      "left": {
+                                                        "Index": {
+                                                          "formComponentId": "addAnother"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "Constant": {
+                                                          "value": "4"
                                                         }
                                                       }
-                                                    },
-                                                    "field1": {
-                                                      "Constant": {
-                                                        "value": "fifth"
-                                                      }
-                                                    },
-                                                    "field2": {
-                                                      "Constant": {
-                                                        "value": ""
+                                                    }
+                                                  },
+                                                  "field1": {
+                                                    "Constant": {
+                                                      "value": "fourth"
+                                                    }
+                                                  },
+                                                  "field2": {
+                                                    "IfElse": {
+                                                      "cond": {
+                                                        "Equals": {
+                                                          "left": {
+                                                            "Index": {
+                                                              "formComponentId": "addAnother"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "Constant": {
+                                                              "value": "5"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "field1": {
+                                                        "Constant": {
+                                                          "value": "fifth"
+                                                        }
+                                                      },
+                                                      "field2": {
+                                                        "Constant": {
+                                                          "value": ""
+                                                        }
                                                       }
                                                     }
                                                   }
@@ -398,6 +455,13 @@
                                             }
                                           }
                                         }
+                                      }
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
                                       }
                                     }
                                   }
@@ -432,7 +496,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -455,7 +528,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

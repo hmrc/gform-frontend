@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,18 +93,45 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "amount"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "amount"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "number"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "number"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "string"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "string"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -119,7 +156,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -153,7 +199,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -163,7 +218,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -264,13 +328,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "control"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "offset"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "control"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "offset"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -280,7 +353,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -314,7 +396,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -324,7 +415,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -357,7 +457,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -380,7 +489,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -495,53 +613,58 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "Sum": {
-                        "field1": {
-                          "Add": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "amount"
-                              }
-                            },
-                            "field2": {
-                              "IfElse": {
-                                "cond": {
-                                  "Equals": {
-                                    "left": {
-                                      "FormCtx": {
-                                        "formComponentId": "number"
-                                      }
-                                    },
-                                    "right": {
-                                      "Constant": {
-                                        "value": "1"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "Sum": {
+                          "field1": {
+                            "Add": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "amount"
+                                }
+                              },
+                              "field2": {
+                                "IfElse": {
+                                  "cond": {
+                                    "Equals": {
+                                      "left": {
+                                        "FormCtx": {
+                                          "formComponentId": "number"
+                                        }
+                                      },
+                                      "right": {
+                                        "Constant": {
+                                          "value": "1"
+                                        }
                                       }
                                     }
-                                  }
-                                },
-                                "field1": {
-                                  "Constant": {
-                                    "value": "10"
-                                  }
-                                },
-                                "field2": {
-                                  "Constant": {
-                                    "value": "20"
+                                  },
+                                  "field1": {
+                                    "Constant": {
+                                      "value": "10"
+                                    }
+                                  },
+                                  "field2": {
+                                    "Constant": {
+                                      "value": "20"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "56"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "56"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -549,7 +672,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -637,7 +765,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -670,7 +803,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -680,7 +818,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -754,44 +897,49 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "amount"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "Equals": {
-                                                      "left": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "number"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "Constant": {
-                                                          "value": "1"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "amount"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "Equals": {
+                                                        "left": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "number"
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "Constant": {
+                                                            "value": "1"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -812,44 +960,49 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "amount"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "Equals": {
-                                                      "left": {
-                                                        "Constant": {
-                                                          "value": "1"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "number"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "amount"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "Equals": {
+                                                        "left": {
+                                                          "Constant": {
+                                                            "value": "1"
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "number"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -870,44 +1023,49 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "amount"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "Equals": {
-                                                      "left": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "string"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "Constant": {
-                                                          "value": "FOO"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "amount"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "Equals": {
+                                                        "left": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "string"
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "Constant": {
+                                                            "value": "FOO"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -928,44 +1086,49 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Sum": {
-                                          "field1": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "amount"
-                                                }
-                                              },
-                                              "field2": {
-                                                "IfElse": {
-                                                  "cond": {
-                                                    "Equals": {
-                                                      "left": {
-                                                        "Constant": {
-                                                          "value": "FOO"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "FormCtx": {
-                                                          "formComponentId": "string"
+                                        "expr": {
+                                          "Sum": {
+                                            "field1": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "amount"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "IfElse": {
+                                                    "cond": {
+                                                      "Equals": {
+                                                        "left": {
+                                                          "Constant": {
+                                                            "value": "FOO"
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "FormCtx": {
+                                                            "formComponentId": "string"
+                                                          }
                                                         }
                                                       }
-                                                    }
-                                                  },
-                                                  "field1": {
-                                                    "Constant": {
-                                                      "value": "10"
-                                                    }
-                                                  },
-                                                  "field2": {
-                                                    "Constant": {
-                                                      "value": "20"
+                                                    },
+                                                    "field1": {
+                                                      "Constant": {
+                                                        "value": "10"
+                                                      }
+                                                    },
+                                                    "field2": {
+                                                      "Constant": {
+                                                        "value": "20"
+                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -986,40 +1149,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amount"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "Equals": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "number"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "Constant": {
-                                                      "value": "1"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amount"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "Equals": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "number"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "Constant": {
+                                                        "value": "1"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1040,40 +1208,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amount"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "Equals": {
-                                                  "left": {
-                                                    "Constant": {
-                                                      "value": "1"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "number"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amount"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "Equals": {
+                                                    "left": {
+                                                      "Constant": {
+                                                        "value": "1"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "number"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1094,40 +1267,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amount"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "Equals": {
-                                                  "left": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "string"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "Constant": {
-                                                      "value": "FOO"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amount"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "Equals": {
+                                                    "left": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "string"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "Constant": {
+                                                        "value": "FOO"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1148,40 +1326,45 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "Add": {
-                                          "field1": {
-                                            "FormCtx": {
-                                              "formComponentId": "amount"
-                                            }
-                                          },
-                                          "field2": {
-                                            "IfElse": {
-                                              "cond": {
-                                                "Equals": {
-                                                  "left": {
-                                                    "Constant": {
-                                                      "value": "FOO"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "FormCtx": {
-                                                      "formComponentId": "string"
+                                        "expr": {
+                                          "Add": {
+                                            "field1": {
+                                              "FormCtx": {
+                                                "formComponentId": "amount"
+                                              }
+                                            },
+                                            "field2": {
+                                              "IfElse": {
+                                                "cond": {
+                                                  "Equals": {
+                                                    "left": {
+                                                      "Constant": {
+                                                        "value": "FOO"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "FormCtx": {
+                                                        "formComponentId": "string"
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "field1": {
-                                                "Constant": {
-                                                  "value": "10"
-                                                }
-                                              },
-                                              "field2": {
-                                                "Constant": {
-                                                  "value": "20"
+                                                },
+                                                "field1": {
+                                                  "Constant": {
+                                                    "value": "10"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "Constant": {
+                                                    "value": "20"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1202,31 +1385,36 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Equals": {
-                                              "left": {
-                                                "FormCtx": {
-                                                  "formComponentId": "number"
-                                                }
-                                              },
-                                              "right": {
-                                                "Constant": {
-                                                  "value": "1"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Equals": {
+                                                "left": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "number"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "Constant": {
+                                                    "value": "1"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "10"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "20"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "10"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "20"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1247,31 +1435,36 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Equals": {
-                                              "left": {
-                                                "Constant": {
-                                                  "value": "1"
-                                                }
-                                              },
-                                              "right": {
-                                                "FormCtx": {
-                                                  "formComponentId": "number"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Equals": {
+                                                "left": {
+                                                  "Constant": {
+                                                    "value": "1"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "number"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "10"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "20"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "10"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "20"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1292,31 +1485,36 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Equals": {
-                                              "left": {
-                                                "FormCtx": {
-                                                  "formComponentId": "string"
-                                                }
-                                              },
-                                              "right": {
-                                                "Constant": {
-                                                  "value": "FOO"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Equals": {
+                                                "left": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "string"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "Constant": {
+                                                    "value": "FOO"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "10"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "20"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "10"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "20"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1337,31 +1535,36 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "IfElse": {
-                                          "cond": {
-                                            "Equals": {
-                                              "left": {
-                                                "Constant": {
-                                                  "value": "FOO"
-                                                }
-                                              },
-                                              "right": {
-                                                "FormCtx": {
-                                                  "formComponentId": "string"
+                                        "expr": {
+                                          "IfElse": {
+                                            "cond": {
+                                              "Equals": {
+                                                "left": {
+                                                  "Constant": {
+                                                    "value": "FOO"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "string"
+                                                  }
                                                 }
                                               }
-                                            }
-                                          },
-                                          "field1": {
-                                            "Constant": {
-                                              "value": "10"
-                                            }
-                                          },
-                                          "field2": {
-                                            "Constant": {
-                                              "value": "20"
+                                            },
+                                            "field1": {
+                                              "Constant": {
+                                                "value": "10"
+                                              }
+                                            },
+                                            "field2": {
+                                              "Constant": {
+                                                "value": "20"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1382,8 +1585,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "amount"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "amount"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -1404,8 +1612,13 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "number"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "number"
+                                          }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]

@@ -326,7 +326,7 @@ class TestOnlyErrorMessageController(
       id = formComponentId,
       `type` =
         Address(international = false, List.empty[Address.Configurable.Mandatory], countyDisplayed = false, None),
-      label = SmartString(LocalisedString(Map.empty), List.empty[Expr]),
+      label = SmartString(LocalisedString(Map.empty), List.empty[ScopedExpr]),
       isPageHeading = false,
       helpText = None,
       shortName = None,
@@ -375,9 +375,9 @@ object FieldErrorReport {
           othewise.`type`.getClass.toString.substring(othewise.`type`.getClass.toString.lastIndexOf(".") + 1)
       },
       mandatory = formComponent.mandatory match {
-        case Mandatory(IsTrue)  => "Yes"
-        case Mandatory(IsFalse) => "No"
-        case Mandatory(expr)    => s"Expression(${expr.prettyPrint})"
+        case Mandatory(ScopedBooleanExpr(IsTrue, _))  => "Yes"
+        case Mandatory(ScopedBooleanExpr(IsFalse, _)) => "No"
+        case Mandatory(expr)                          => s"Expression(${expr.expr.prettyPrint})"
       },
       debugInfo = (formComponent match {
         case IsText(t) => t.constraint.toString

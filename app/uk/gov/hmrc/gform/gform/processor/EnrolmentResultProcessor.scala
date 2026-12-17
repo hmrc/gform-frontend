@@ -25,7 +25,7 @@ import uk.gov.hmrc.gform.auth.models._
 import uk.gov.hmrc.gform.gform.{ EnrolmentFormNotValid, NoIdentifierProvided, SubmitEnrolmentError }
 import uk.gov.hmrc.gform.gform.RegimeIdNotMatch
 import uk.gov.hmrc.gform.sharedmodel.form.FormModelOptics
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ EnrolmentOutcomes, EnrolmentSection, FormTemplate }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ EnrolmentOutcomes, EnrolmentSection, FormCtx, FormTemplate }
 import uk.gov.hmrc.gform.validation.ValidationResult
 import uk.gov.hmrc.govukfrontend.views.viewmodels.content
 import uk.gov.hmrc.govukfrontend.views.viewmodels.errorsummary.ErrorLink
@@ -47,7 +47,11 @@ class EnrolmentResultProcessor(
         see match {
           case RegimeIdNotMatch(identifierRecipe) =>
             val regimeIdError = messages("enrolment.error.regimeId")
-            val validationResultUpd = validationResult.toError(identifierRecipe.value.formComponentId, regimeIdError)
+            val fcId = identifierRecipe.value.expr match {
+              case FormCtx(id) => id
+              case other       => throw new IllegalStateException(s"Expected FormCtx, got $other")
+            }
+            val validationResultUpd = validationResult.toError(fcId, regimeIdError)
             (validationResultUpd, List.empty)
           case NoIdentifierProvided =>
             val globalError = ErrorLink(

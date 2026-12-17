@@ -141,7 +141,7 @@ object ValidationUtil {
     }
 
     def matchComponentType(formComponent: FormComponent): FormFieldValidationResult = formComponent match {
-      case IsAddress(Address(_, _, _, Some(AuthCtx(AuthInfo.ItmpAddress)))) =>
+      case IsAddress(Address(_, _, _, Some(ScopedExpr(AuthCtx(AuthInfo.ItmpAddress), _)))) =>
         val itmpAddress = formModelVisibilityOptics.freeCalculator.evaluationContext.thirdPartyData.itmpRetrievals
           .flatMap(_.itmpAddress)
         val atomMap: Map[String, String] = Map(
@@ -160,13 +160,15 @@ object ValidationUtil {
 
         multiFieldValidationResult(formComponent, syntheticVariadicFormData)
 
-      case IsAddress(Address(_, _, _, Some(DataRetrieveCtx(drId, Attribute("registeredOfficeAddress"))))) =>
+      case IsAddress(
+            Address(_, _, _, Some(ScopedExpr(DataRetrieveCtx(drId, Attribute("registeredOfficeAddress")), _)))
+          ) =>
         handleDataRetrieveAddress(formComponent, drId, isUkAddress = true)
 
-      case IsAddress(Address(_, _, _, Some(DataRetrieveCtx(drId, Attribute("agencyAddress"))))) =>
+      case IsAddress(Address(_, _, _, Some(ScopedExpr(DataRetrieveCtx(drId, Attribute("agencyAddress")), _)))) =>
         handleDataRetrieveAddress(formComponent, drId, isUkAddress = true)
 
-      case IsAddress(Address(_, _, _, Some(FormCtx(fcId)))) =>
+      case IsAddress(Address(_, _, _, Some(ScopedExpr(FormCtx(fcId), _)))) =>
         def mapper: IndexedComponentId => IndexedComponentId = {
           case IndexedComponentId.Pure(_)           => IndexedComponentId.Pure(formComponent.baseComponentId)
           case IndexedComponentId.Indexed(_, index) => IndexedComponentId.Indexed(formComponent.baseComponentId, index)
@@ -178,10 +180,12 @@ object ValidationUtil {
 
         multiFieldValidationResult(formComponent, syntheticVariadicFormData)
 
-      case IsOverseasAddress(OverseasAddress(_, _, _, Some(DataRetrieveCtx(drId, Attribute("agencyAddress"))), _, _)) =>
+      case IsOverseasAddress(
+            OverseasAddress(_, _, _, Some(ScopedExpr(DataRetrieveCtx(drId, Attribute("agencyAddress")), _)), _, _)
+          ) =>
         handleDataRetrieveAddress(formComponent, drId, isUkAddress = false)
 
-      case IsOverseasAddress(OverseasAddress(_, _, _, Some(AuthCtx(AuthInfo.ItmpAddress)), _, _)) =>
+      case IsOverseasAddress(OverseasAddress(_, _, _, Some(ScopedExpr(AuthCtx(AuthInfo.ItmpAddress), _)), _, _)) =>
         val itmpAddress = formModelVisibilityOptics.freeCalculator.evaluationContext.thirdPartyData.itmpRetrievals
           .flatMap(_.itmpAddress)
         val itmpLines = List(
@@ -212,7 +216,7 @@ object ValidationUtil {
 
         multiFieldValidationResult(formComponent, syntheticVariadicFormData)
 
-      case IsOverseasAddress(OverseasAddress(_, _, _, Some(FormCtx(fcId)), _, _)) =>
+      case IsOverseasAddress(OverseasAddress(_, _, _, Some(ScopedExpr(FormCtx(fcId), _)), _, _)) =>
         def mapper: IndexedComponentId => IndexedComponentId = {
           case IndexedComponentId.Pure(_)           => IndexedComponentId.Pure(formComponent.baseComponentId)
           case IndexedComponentId.Indexed(_, index) => IndexedComponentId.Indexed(formComponent.baseComponentId, index)

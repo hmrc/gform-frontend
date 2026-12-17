@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.api
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import com.github.tomakehurst.wiremock.client.WireMock
 import com.github.tomakehurst.wiremock.client.WireMock._
 import org.apache.pekko.actor.ActorSystem
@@ -190,7 +191,7 @@ class DelegatedAgentAuthConnectorSpec
       List(
         DataRetrieve.ParamExpr(
           DataRetrieve.Parameter("vatRegistrationNumber", List.empty[String], DataRetrieve.ParamType.String),
-          FormCtx(FormComponentId("vrn"))
+          ScopedExpr.normal(FormCtx(FormComponentId("vrn")))
         )
       ),
       None,
@@ -222,7 +223,7 @@ class DelegatedAgentAuthConnectorSpec
       List(
         DataRetrieve.ParamExpr(
           DataRetrieve.Parameter("payeReference", List.empty[String], DataRetrieve.ParamType.String),
-          FormCtx(FormComponentId("payeRef"))
+          ScopedExpr.normal(FormCtx(FormComponentId("payeRef")))
         )
       ),
       None,

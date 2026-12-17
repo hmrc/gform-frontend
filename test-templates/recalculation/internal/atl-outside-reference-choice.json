@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "repeatingField"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "repeatingField"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -230,7 +258,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherField"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -347,7 +384,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -381,7 +423,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -391,7 +438,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -423,35 +475,40 @@
                             },
                             "interpolations": [
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Contains": {
-                                      "multiValueField": {
-                                        "formComponentId": "repeatingField"
-                                      },
-                                      "value": {
-                                        "Constant": {
-                                          "value": "film"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "repeatingField"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Concat": {
-                                      "exprs": [
-                                        {
-                                          "FormCtx": {
-                                            "formComponentId": "repeatingField"
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Contains": {
+                                        "multiValueField": {
+                                          "formComponentId": "repeatingField"
+                                        },
+                                        "value": {
+                                          "Constant": {
+                                            "value": "film"
                                           }
                                         }
-                                      ]
+                                      }
+                                    },
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "repeatingField"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Concat": {
+                                        "exprs": [
+                                          {
+                                            "FormCtx": {
+                                              "formComponentId": "repeatingField"
+                                            }
+                                          }
+                                        ]
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

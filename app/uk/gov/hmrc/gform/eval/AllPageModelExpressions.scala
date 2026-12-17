@@ -28,7 +28,7 @@ object AllPageModelExpressions extends ExprExtractorHelpers {
 
     def fromSingleton(singleton: SingletonWithNumber): List[Expr] = {
       val page = singleton.singleton.page
-      val pageExprs = page.title.allInterpolations ++ fromOption(
+      val pageExprs: List[Expr] = page.title.allInterpolations.map(_.expr) ++ fromOption(
         page.description,
         page.shortName,
         page.caption,
@@ -37,13 +37,12 @@ object AllPageModelExpressions extends ExprExtractorHelpers {
       )
 
       val dataRetrieveExpressions = page.dataRetrieves().foldRight(List.empty[Expr]) { case (dataRetrieve, acc) =>
-        dataRetrieve.params.map(_.expr) ++ acc
+        dataRetrieve.params.map(_.expr.expr) ++ acc
       }
 
-      val validatorExpressions = page.pageValidators.flatMap { validator =>
-        validator.validIf.booleanExpr.allExpressions ++
-          validator.ariaLabel.allInterpolations ++
-          validator.errorMessage.allInterpolations
+      val validatorExpressions: List[Expr] = page.pageValidators.flatMap { validator =>
+        validator.validIf.booleanExpr.expr.allExpressions ++ validator.errorMessage.allInterpolations.map(_.expr) ++
+          validator.errorMessage.allInterpolations.map(_.expr)
       }
       pageExprs ++ dataRetrieveExpressions ++ validatorExpressions
     }
@@ -65,7 +64,7 @@ object AllPageModelExpressions extends ExprExtractorHelpers {
       fromSingleton(bracket.singleton)
 
     def fromRepeatedBracket(bracket: Bracket.RepeatingPage): List[Expr] =
-      bracket.source.repeats :: bracket.singletons.toList.flatMap(fromSingleton)
+      bracket.source.repeats.expr :: bracket.singletons.toList.flatMap(fromSingleton)
 
     def fromAddToListBracket(bracket: Bracket.AddToList): List[Expr] =
       fromSmartStrings(

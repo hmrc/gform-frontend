@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,26 +93,44 @@
                       },
                       "interpolations": [
                         {
-                          "StringOps": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "name"
+                          "expr": {
+                            "StringOps": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "name"
+                                }
+                              },
+                              "stringFnc": {
+                                "LowerCase": {}
                               }
-                            },
-                            "stringFnc": {
-                              "LowerCase": {}
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
                             }
                           }
                         },
                         {
-                          "StringOps": {
-                            "field1": {
-                              "FormCtx": {
-                                "formComponentId": "shout"
+                          "expr": {
+                            "StringOps": {
+                              "field1": {
+                                "FormCtx": {
+                                  "formComponentId": "shout"
+                                }
+                              },
+                              "stringFnc": {
+                                "UpperCase": {}
                               }
-                            },
-                            "stringFnc": {
-                              "UpperCase": {}
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
                             }
                           }
                         }
@@ -128,7 +156,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -161,7 +198,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -171,7 +217,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherField"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -204,7 +259,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherField"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -227,7 +291,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherField"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -344,7 +417,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -377,7 +455,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -387,7 +470,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -419,115 +507,165 @@
                             },
                             "interpolations": [
                               {
-                                "FormCtx": {
-                                  "formComponentId": "name"
-                                }
-                              },
-                              {
-                                "FormCtx": {
-                                  "formComponentId": "shout"
-                                }
-                              },
-                              {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "UpperCase": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "name"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "LowerCase": {}
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "shout"
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "Capitalize": {}
-                                  }
-                                }
-                              },
-                              {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "CapitalizeAll": {}
-                                  }
-                                }
-                              },
-                              {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "RemoveSpaces": {}
-                                  }
-                                }
-                              },
-                              {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "shout"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "LowerCaseFirst": {}
-                                  }
-                                }
-                              },
-                              {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "SubString": {
-                                      "beginIndex": 4,
-                                      "endIndex": 2147483647
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "UpperCase": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "StringOps": {
-                                  "field1": {
-                                    "FormCtx": {
-                                      "formComponentId": "name"
-                                    }
-                                  },
-                                  "stringFnc": {
-                                    "SubString": {
-                                      "beginIndex": 4,
-                                      "endIndex": 10
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "LowerCase": {}
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "Capitalize": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "CapitalizeAll": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "RemoveSpaces": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "shout"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "LowerCaseFirst": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "SubString": {
+                                        "beginIndex": 4,
+                                        "endIndex": 2147483647
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "StringOps": {
+                                    "field1": {
+                                      "FormCtx": {
+                                        "formComponentId": "name"
+                                      }
+                                    },
+                                    "stringFnc": {
+                                      "SubString": {
+                                        "beginIndex": 4,
+                                        "endIndex": 10
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -558,27 +696,32 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "StringOps": {
-                        "field1": {
-                          "FormCtx": {
-                            "formComponentId": "name"
-                          }
-                        },
-                        "stringFnc": {
-                          "SubString": {
-                            "beginIndex": 5,
-                            "endIndex": 7
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "StringOps": {
+                          "field1": {
+                            "FormCtx": {
+                              "formComponentId": "name"
+                            }
+                          },
+                          "stringFnc": {
+                            "SubString": {
+                              "beginIndex": 5,
+                              "endIndex": 7
+                            }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "de"
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "de"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -586,7 +729,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

@@ -37,11 +37,11 @@ sealed trait FormKind extends Product with Serializable {
   def allCustomExprs: List[Expr] =
     fold(_ => List.empty[Expr]) { taskList =>
       taskList.sections.toList.flatMap { taskSection =>
-        taskSection.title.allInterpolations ++ taskSection.tasks.toList.flatMap { task =>
-          task.title.allInterpolations ++
-            task.includeIf.toList.flatMap(_.booleanExpr.allExpressions) ++
-            task.startIf.toList.flatMap(_.booleanExpr.allExpressions) ++
-            task.notRequiredIf.toList.flatMap(_.booleanExpr.allExpressions)
+        taskSection.title.allInterpolations.map(_.expr) ++ taskSection.tasks.toList.flatMap { task =>
+          task.title.allInterpolations.map(_.expr) ++
+            task.includeIf.toList.flatMap(_.booleanExpr.expr.allExpressions) ++
+            task.startIf.toList.flatMap(_.booleanExpr.expr.allExpressions) ++
+            task.notRequiredIf.toList.flatMap(_.booleanExpr.expr.allExpressions)
         }
       }
     }
@@ -125,7 +125,7 @@ sealed trait FormKind extends Product with Serializable {
 
   private def andIncludeIfs(includeIf1: Option[IncludeIf], includeIf2: Option[IncludeIf]): Option[IncludeIf] =
     (includeIf1, includeIf2) match {
-      case (Some(IncludeIf(expr1)), Some(IncludeIf(expr2))) => Some(IncludeIf(And(expr1, expr2)))
+      case (Some(IncludeIf(expr1)), Some(IncludeIf(expr2))) => Some(IncludeIf(expr1.map(And(_, expr2.expr))))
       case (Some(IncludeIf(expr1)), None)                   => Some(IncludeIf(expr1))
       case (None, Some(IncludeIf(expr2)))                   => Some(IncludeIf(expr2))
       case (None, None)                                     => None

@@ -24,8 +24,7 @@ import play.api.test.Helpers
 import scala.language.implicitConversions
 import uk.gov.hmrc.gform.models.VariadicFormDataSupport
 import uk.gov.hmrc.gform.sharedmodel.LangADT
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Concat, Constant, Expr, FormComponentId, IfElse, IsFalse }
-import ConcatFormatSubstituter._
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Concat, Constant, Expr, ExprScope, FormComponentId, IfElse, IsFalse }
 
 class ConcatFormatSubstituterSuite extends FunSuite with VariadicFormDataSupport {
 
@@ -38,18 +37,20 @@ class ConcatFormatSubstituterSuite extends FunSuite with VariadicFormDataSupport
       ("expr", "concatFormatFunction", "expected"),
       (
         IfElse(IsFalse, Constant("1"), Concat(List(Constant("1000")))),
-        (_: Concat) => "1.000",
+        (_: Concat) => (_: ExprScope) => "1.000",
         IfElse(IsFalse, Constant("1"), Constant("1.000"))
       ),
       (
         IfElse(IsFalse, Constant("1"), Constant("2")),
-        (_: Concat) => "nothing",
+        (_: Concat) => (_: ExprScope) => "nothing",
         IfElse(IsFalse, Constant("1"), Constant("2"))
       )
     )
 
     TableDrivenPropertyChecks.forAll(table) { (expr, function, expected) =>
       val substitutions = ConcatFormatSubstitutions(function)
+      val concatFormatSubstituter = new ConcatFormatSubstituter(ExprScope.Normal)
+      import concatFormatSubstituter._
       val resultExpression = implicitly[Substituter[ConcatFormatSubstitutions, Expr]].substitute(substitutions, expr)
       assertEquals(resultExpression, expected)
     }

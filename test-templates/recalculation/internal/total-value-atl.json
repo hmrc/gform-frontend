@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "taxA"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "taxA"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -142,7 +170,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -166,7 +203,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -199,7 +245,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -209,7 +264,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -242,42 +306,51 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Multiply": {
-                            "field1": {
-                              "Typed": {
-                                "expr": {
-                                  "Multiply": {
-                                    "field1": {
-                                      "Multiply": {
-                                        "field1": {
-                                          "FormCtx": {
-                                            "formComponentId": "taxA"
-                                          }
-                                        },
-                                        "field2": {
-                                          "Constant": {
-                                            "value": "0.2"
+                          "expr": {
+                            "Multiply": {
+                              "field1": {
+                                "Typed": {
+                                  "expr": {
+                                    "Multiply": {
+                                      "field1": {
+                                        "Multiply": {
+                                          "field1": {
+                                            "FormCtx": {
+                                              "formComponentId": "taxA"
+                                            }
+                                          },
+                                          "field2": {
+                                            "Constant": {
+                                              "value": "0.2"
+                                            }
                                           }
                                         }
-                                      }
-                                    },
-                                    "field2": {
-                                      "Constant": {
-                                        "value": "1.25"
+                                      },
+                                      "field2": {
+                                        "Constant": {
+                                          "value": "1.25"
+                                        }
                                       }
                                     }
-                                  }
-                                },
-                                "tpe": {
-                                  "Sterling": {
-                                    "roundingMode": "HalfUp"
+                                  },
+                                  "tpe": {
+                                    "Sterling": {
+                                      "roundingMode": "HalfUp"
+                                    }
                                   }
                                 }
+                              },
+                              "field2": {
+                                "FormCtx": {
+                                  "formComponentId": "taxB"
+                                }
                               }
-                            },
-                            "field2": {
-                              "FormCtx": {
-                                "formComponentId": "taxB"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
                               }
                             }
                           }
@@ -303,8 +376,17 @@
                   },
                   "interpolations": [
                     {
-                      "FormCtx": {
-                        "formComponentId": "taxA"
+                      "expr": {
+                        "FormCtx": {
+                          "formComponentId": "taxA"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
+                        }
                       }
                     }
                   ]
@@ -314,7 +396,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -410,8 +501,17 @@
                   },
                   "interpolations": [
                     {
-                      "Count": {
-                        "formComponentId": "addAnother"
+                      "expr": {
+                        "Count": {
+                          "formComponentId": "addAnother"
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
+                        }
                       }
                     }
                   ]

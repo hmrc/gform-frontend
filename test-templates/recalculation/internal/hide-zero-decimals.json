@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -154,7 +179,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -182,7 +212,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -215,12 +250,17 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "HideZeroDecimals": {
-                          "expr": {
-                            "FormCtx": {
-                              "formComponentId": "dutyClaimBack"
+                        "expr": {
+                          "HideZeroDecimals": {
+                            "expr": {
+                              "FormCtx": {
+                                "formComponentId": "dutyClaimBack"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -231,7 +271,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -287,21 +332,26 @@
                             },
                             "interpolations": [
                               {
-                                "HideZeroDecimals": {
-                                  "expr": {
-                                    "Add": {
-                                      "field1": {
-                                        "FormCtx": {
-                                          "formComponentId": "dutyClaimBack"
-                                        }
-                                      },
-                                      "field2": {
-                                        "FormCtx": {
-                                          "formComponentId": "vatClaimBack"
+                                "expr": {
+                                  "HideZeroDecimals": {
+                                    "expr": {
+                                      "Add": {
+                                        "field1": {
+                                          "FormCtx": {
+                                            "formComponentId": "dutyClaimBack"
+                                          }
+                                        },
+                                        "field2": {
+                                          "FormCtx": {
+                                            "formComponentId": "vatClaimBack"
+                                          }
                                         }
                                       }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -333,12 +383,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "HideZeroDecimals": {
-                                          "expr": {
-                                            "FormCtx": {
-                                              "formComponentId": "dutyClaimBack"
+                                        "expr": {
+                                          "HideZeroDecimals": {
+                                            "expr": {
+                                              "FormCtx": {
+                                                "formComponentId": "dutyClaimBack"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -373,12 +428,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "HideZeroDecimals": {
-                                          "expr": {
-                                            "FormCtx": {
-                                              "formComponentId": "vatClaimBack"
+                                        "expr": {
+                                          "HideZeroDecimals": {
+                                            "expr": {
+                                              "FormCtx": {
+                                                "formComponentId": "vatClaimBack"
+                                              }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -413,21 +473,26 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "HideZeroDecimals": {
-                                          "expr": {
-                                            "Add": {
-                                              "field1": {
-                                                "FormCtx": {
-                                                  "formComponentId": "dutyClaimBack"
-                                                }
-                                              },
-                                              "field2": {
-                                                "FormCtx": {
-                                                  "formComponentId": "vatClaimBack"
+                                        "expr": {
+                                          "HideZeroDecimals": {
+                                            "expr": {
+                                              "Add": {
+                                                "field1": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "dutyClaimBack"
+                                                  }
+                                                },
+                                                "field2": {
+                                                  "FormCtx": {
+                                                    "formComponentId": "vatClaimBack"
+                                                  }
                                                 }
                                               }
                                             }
                                           }
+                                        },
+                                        "scope": {
+                                          "Normal": {}
                                         }
                                       }
                                     ]
@@ -465,25 +530,30 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Not": {
-                    "e": {
-                      "Equals": {
-                        "left": {
-                          "HideZeroDecimals": {
-                            "expr": {
-                              "FormCtx": {
-                                "formComponentId": "dutyClaimBack"
+                  "expr": {
+                    "Not": {
+                      "e": {
+                        "Equals": {
+                          "left": {
+                            "HideZeroDecimals": {
+                              "expr": {
+                                "FormCtx": {
+                                  "formComponentId": "dutyClaimBack"
+                                }
                               }
                             }
-                          }
-                        },
-                        "right": {
-                          "Constant": {
-                            "value": ""
+                          },
+                          "right": {
+                            "Constant": {
+                              "value": ""
+                            }
                           }
                         }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -491,7 +561,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

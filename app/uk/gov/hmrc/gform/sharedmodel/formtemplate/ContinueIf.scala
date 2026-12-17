@@ -20,7 +20,7 @@ import play.api.libs.json._
 import julienrf.json.derived
 import uk.gov.hmrc.gform.recalculation.FreeCalculator
 
-final case class ContinueIf(booleanExpression: BooleanExpr) extends AnyVal {
+final case class ContinueIf(booleanExpression: ScopedBooleanExpr) extends AnyVal {
   def isTerminationPage(freeCalculator: FreeCalculator): Boolean =
     !freeCalculator.evalBooleanExpr(booleanExpression)
 }

@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.models
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import munit.FunSuite
 import scala.collection.mutable
 import uk.gov.hmrc.gform.Helpers.toSmartString
@@ -101,7 +102,7 @@ class PropagatorSuite extends FunSuite {
         label = toSmartString("label"),
         hint = None,
         includeIf = None,
-        value = OptionDataValue.ExprBased(FormCtx(FormComponentId("cake"))),
+        value = OptionDataValue.ExprBased(ScopedExpr.normal(FormCtx(FormComponentId("cake")))),
         dynamic = None,
         summaryValue = None,
         keyWord = None

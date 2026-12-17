@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -111,7 +126,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -121,7 +141,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -151,7 +176,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -174,8 +204,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "nino"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "nino"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -188,8 +223,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "taxYear"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "taxYear"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -375,7 +415,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -408,11 +453,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "DataRetrieveCtx": {
-                                        "id": "employments",
-                                        "attribute": {
-                                          "name": "employerName"
+                                      "expr": {
+                                        "DataRetrieveCtx": {
+                                          "id": "employments",
+                                          "attribute": {
+                                            "name": "employerName"
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -422,16 +472,23 @@
                             "dynamic": {
                               "DataRetrieveBased": {
                                 "indexOfDataRetrieveCtx": {
-                                  "ctx": {
-                                    "id": "employments",
-                                    "attribute": {
-                                      "name": "employerName"
+                                  "expr": {
+                                    "IndexOfDataRetrieveCtx": {
+                                      "ctx": {
+                                        "id": "employments",
+                                        "attribute": {
+                                          "name": "employerName"
+                                        }
+                                      },
+                                      "expr": {
+                                        "Constant": {
+                                          "value": "0"
+                                        }
+                                      }
                                     }
                                   },
-                                  "expr": {
-                                    "Constant": {
-                                      "value": "0"
-                                    }
+                                  "scope": {
+                                    "Normal": {}
                                   }
                                 }
                               }
@@ -513,7 +570,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -546,7 +608,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -556,7 +623,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -588,86 +660,116 @@
                             },
                             "interpolations": [
                               {
-                                "DataRetrieveCtx": {
-                                  "id": "employments",
-                                  "attribute": {
-                                    "name": "worksNumber"
-                                  }
-                                }
-                              },
-                              {
-                                "FormCtx": {
-                                  "formComponentId": "employer"
-                                }
-                              },
-                              {
-                                "IndexOfInChoice": {
-                                  "value": {
-                                    "StringBased": {
-                                      "value": "EMP"
-                                    }
-                                  },
-                                  "formComponentId": "employer"
-                                }
-                              },
-                              {
-                                "IndexOfDataRetrieveCtx": {
-                                  "ctx": {
-                                    "id": "employments",
-                                    "attribute": {
-                                      "name": "employerName"
-                                    }
-                                  },
-                                  "expr": {
-                                    "IndexOfInChoice": {
-                                      "value": {
-                                        "StringBased": {
-                                          "value": "EMP"
-                                        }
-                                      },
-                                      "formComponentId": "employer"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IndexOfDataRetrieveCtx": {
-                                  "ctx": {
-                                    "id": "employments",
-                                    "attribute": {
-                                      "name": "taxDistrictNumber"
-                                    }
-                                  },
-                                  "expr": {
-                                    "IndexOfInChoice": {
-                                      "value": {
-                                        "StringBased": {
-                                          "value": "EMP"
-                                        }
-                                      },
-                                      "formComponentId": "employer"
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "IndexOfDataRetrieveCtx": {
-                                  "ctx": {
+                                "expr": {
+                                  "DataRetrieveCtx": {
                                     "id": "employments",
                                     "attribute": {
                                       "name": "worksNumber"
                                     }
-                                  },
-                                  "expr": {
-                                    "IndexOfInChoice": {
-                                      "value": {
-                                        "StringBased": {
-                                          "value": "EMP"
-                                        }
-                                      },
-                                      "formComponentId": "employer"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "FormCtx": {
+                                    "formComponentId": "employer"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IndexOfInChoice": {
+                                    "value": {
+                                      "StringBased": {
+                                        "value": "EMP"
+                                      }
+                                    },
+                                    "formComponentId": "employer"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IndexOfDataRetrieveCtx": {
+                                    "ctx": {
+                                      "id": "employments",
+                                      "attribute": {
+                                        "name": "employerName"
+                                      }
+                                    },
+                                    "expr": {
+                                      "IndexOfInChoice": {
+                                        "value": {
+                                          "StringBased": {
+                                            "value": "EMP"
+                                          }
+                                        },
+                                        "formComponentId": "employer"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IndexOfDataRetrieveCtx": {
+                                    "ctx": {
+                                      "id": "employments",
+                                      "attribute": {
+                                        "name": "taxDistrictNumber"
+                                      }
+                                    },
+                                    "expr": {
+                                      "IndexOfInChoice": {
+                                        "value": {
+                                          "StringBased": {
+                                            "value": "EMP"
+                                          }
+                                        },
+                                        "formComponentId": "employer"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "IndexOfDataRetrieveCtx": {
+                                    "ctx": {
+                                      "id": "employments",
+                                      "attribute": {
+                                        "name": "worksNumber"
+                                      }
+                                    },
+                                    "expr": {
+                                      "IndexOfInChoice": {
+                                        "value": {
+                                          "StringBased": {
+                                            "value": "EMP"
+                                          }
+                                        },
+                                        "formComponentId": "employer"
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -698,22 +800,27 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "IndexOfInChoice": {
-                        "value": {
-                          "StringBased": {
-                            "value": "EMP"
-                          }
-                        },
-                        "formComponentId": "employer"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "0"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "IndexOfInChoice": {
+                          "value": {
+                            "StringBased": {
+                              "value": "EMP"
+                            }
+                          },
+                          "formComponentId": "employer"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "0"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -721,7 +828,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

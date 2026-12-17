@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -129,7 +144,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -161,32 +181,37 @@
                             },
                             "interpolations": [
                               {
-                                "IfElse": {
-                                  "cond": {
-                                    "Equals": {
-                                      "left": {
-                                        "LookupColumn": {
-                                          "formComponentId": "overseasAddress",
-                                          "column": "InEEA"
-                                        }
-                                      },
-                                      "right": {
-                                        "Constant": {
-                                          "value": "1"
+                                "expr": {
+                                  "IfElse": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "LookupColumn": {
+                                            "formComponentId": "overseasAddress",
+                                            "column": "InEEA"
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": "1"
+                                          }
                                         }
                                       }
-                                    }
-                                  },
-                                  "field1": {
-                                    "Constant": {
-                                      "value": "Yes"
-                                    }
-                                  },
-                                  "field2": {
-                                    "Constant": {
-                                      "value": "No"
+                                    },
+                                    "field1": {
+                                      "Constant": {
+                                        "value": "Yes"
+                                      }
+                                    },
+                                    "field2": {
+                                      "Constant": {
+                                        "value": "No"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -217,18 +242,23 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "LookupColumn": {
-                        "formComponentId": "overseasAddress",
-                        "column": "InEEA"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "1"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "LookupColumn": {
+                          "formComponentId": "overseasAddress",
+                          "column": "InEEA"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "1"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -236,7 +266,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

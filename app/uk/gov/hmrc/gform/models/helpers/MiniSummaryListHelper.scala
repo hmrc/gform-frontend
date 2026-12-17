@@ -24,13 +24,13 @@ import uk.gov.hmrc.gform.eval.smartstring.SmartStringEvaluationSyntax
 import uk.gov.hmrc.gform.models.FormModel
 import uk.gov.hmrc.gform.models.optics.FormModelVisibilityOptics
 import uk.gov.hmrc.gform.sharedmodel.LangADT
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Expr, FormCtx, IncludeIf, IsText }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Expr, FormCtx, IncludeIf, IsText, ScopedExpr }
 import uk.gov.hmrc.gform.views.summary.TextFormatter
 
 import scala.util.{ Success, Try }
 
 object MiniSummaryListHelper {
-  def getFormattedExprStr(formModelVisibilityOptics: FormModelVisibilityOptics, e: Expr)(implicit
+  def getFormattedExprStr(formModelVisibilityOptics: FormModelVisibilityOptics, e: ScopedExpr)(implicit
     l: LangADT,
     messages: Messages
   ): String = {

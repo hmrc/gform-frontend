@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -113,7 +128,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -153,7 +173,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -163,7 +188,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -203,7 +233,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -226,8 +261,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "ninoA"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "ninoA"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -240,18 +280,23 @@
                         }
                       },
                       "expr": {
-                        "DateFunction": {
-                          "value": {
-                            "TaxYear": {
-                              "dateExpr": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "date"
+                        "expr": {
+                          "DateFunction": {
+                            "value": {
+                              "TaxYear": {
+                                "dateExpr": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "date"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -430,8 +475,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "ninoB"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "ninoB"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     },
@@ -444,18 +494,23 @@
                         }
                       },
                       "expr": {
-                        "DateFunction": {
-                          "value": {
-                            "TaxYear": {
-                              "dateExpr": {
-                                "DateFormCtxVar": {
-                                  "formCtx": {
-                                    "formComponentId": "date"
+                        "expr": {
+                          "DateFunction": {
+                            "value": {
+                              "TaxYear": {
+                                "dateExpr": {
+                                  "DateFormCtxVar": {
+                                    "formCtx": {
+                                      "formComponentId": "date"
+                                    }
                                   }
                                 }
                               }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -641,7 +696,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -674,7 +734,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -684,7 +749,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -716,13 +786,23 @@
                             },
                             "interpolations": [
                               {
-                                "DataRetrieveCount": {
-                                  "id": "employmentsNinoA"
+                                "expr": {
+                                  "DataRetrieveCount": {
+                                    "id": "employmentsNinoA"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "DataRetrieveCount": {
-                                  "id": "employmentsNinoB"
+                                "expr": {
+                                  "DataRetrieveCount": {
+                                    "id": "employmentsNinoB"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]
@@ -753,17 +833,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "DataRetrieveCount": {
-                        "id": "employmentsNinoA"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "1"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "DataRetrieveCount": {
+                          "id": "employmentsNinoA"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "1"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -771,7 +856,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

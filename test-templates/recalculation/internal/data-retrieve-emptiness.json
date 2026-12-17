@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -173,15 +188,20 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Contains": {
-                    "multiValueField": {
-                      "formComponentId": "crnChoice"
-                    },
-                    "value": {
-                      "Constant": {
-                        "value": "0"
+                  "expr": {
+                    "Contains": {
+                      "multiValueField": {
+                        "formComponentId": "crnChoice"
+                      },
+                      "value": {
+                        "Constant": {
+                          "value": "0"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -189,7 +209,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -219,7 +244,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -234,15 +264,20 @@
                   },
                   "if": {
                     "booleanExpr": {
-                      "Contains": {
-                        "multiValueField": {
-                          "formComponentId": "crnChoice"
-                        },
-                        "value": {
-                          "Constant": {
-                            "value": "0"
+                      "expr": {
+                        "Contains": {
+                          "multiValueField": {
+                            "formComponentId": "crnChoice"
+                          },
+                          "value": {
+                            "Constant": {
+                              "value": "0"
+                            }
                           }
                         }
+                      },
+                      "scope": {
+                        "Normal": {}
                       }
                     }
                   },
@@ -256,8 +291,13 @@
                         }
                       },
                       "expr": {
-                        "FormCtx": {
-                          "formComponentId": "crn"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "crn"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -733,20 +773,25 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "Equals": {
-                    "left": {
-                      "DataRetrieveCtx": {
-                        "id": "agencyInfo",
-                        "attribute": {
-                          "name": "agencyPhone"
+                  "expr": {
+                    "Equals": {
+                      "left": {
+                        "DataRetrieveCtx": {
+                          "id": "agencyInfo",
+                          "attribute": {
+                            "name": "agencyPhone"
+                          }
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
                         }
                       }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
-                      }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -754,7 +799,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -784,7 +834,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -847,50 +902,55 @@
       },
       "if": {
         "booleanExpr": {
-          "And": {
-            "left": {
-              "Equals": {
-                "left": {
-                  "UserCtx": {
-                    "value": {
-                      "AffinityGroup": {}
+          "expr": {
+            "And": {
+              "left": {
+                "Equals": {
+                  "left": {
+                    "UserCtx": {
+                      "value": {
+                        "AffinityGroup": {}
+                      }
+                    }
+                  },
+                  "right": {
+                    "Constant": {
+                      "value": "agent"
                     }
                   }
-                },
-                "right": {
-                  "Constant": {
-                    "value": "agent"
-                  }
                 }
-              }
-            },
-            "right": {
-              "Not": {
-                "e": {
-                  "Equals": {
-                    "left": {
-                      "UserCtx": {
-                        "value": {
-                          "Enrolment": {
-                            "serviceName": {
-                              "value": "HMRC-AS-AGENT"
-                            },
-                            "identifierName": {
-                              "value": "AgentReferenceNumber"
+              },
+              "right": {
+                "Not": {
+                  "e": {
+                    "Equals": {
+                      "left": {
+                        "UserCtx": {
+                          "value": {
+                            "Enrolment": {
+                              "serviceName": {
+                                "value": "HMRC-AS-AGENT"
+                              },
+                              "identifierName": {
+                                "value": "AgentReferenceNumber"
+                              }
                             }
                           }
                         }
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": ""
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": ""
+                        }
                       }
                     }
                   }
                 }
               }
             }
+          },
+          "scope": {
+            "Normal": {}
           }
         }
       },
@@ -904,17 +964,22 @@
             }
           },
           "expr": {
-            "UserCtx": {
-              "value": {
-                "Enrolment": {
-                  "serviceName": {
-                    "value": "HMRC-AS-AGENT"
-                  },
-                  "identifierName": {
-                    "value": "AgentReferenceNumber"
+            "expr": {
+              "UserCtx": {
+                "value": {
+                  "Enrolment": {
+                    "serviceName": {
+                      "value": "HMRC-AS-AGENT"
+                    },
+                    "identifierName": {
+                      "value": "AgentReferenceNumber"
+                    }
                   }
                 }
               }
+            },
+            "scope": {
+              "Normal": {}
             }
           }
         }

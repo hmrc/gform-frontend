@@ -36,7 +36,7 @@ class FormModelBuilderSpec extends AnyFlatSpecLike with Matchers with FormModelS
 
   "FormModelBuilder.renderPageModel" should "return visibility model without components whose includeIf evaluates to false" in {
 
-    val includeIf = IncludeIf(Equals(FormCtx("a"), Constant("X")))
+    val includeIf = IncludeIf(ScopedBooleanExpr.normal(Equals(FormCtx("a"), Constant("X"))))
 
     val fcA = mkFormComponent("a", Value)
     val fcB = mkFormComponent("b", Value).copy(includeIf = Some(includeIf))

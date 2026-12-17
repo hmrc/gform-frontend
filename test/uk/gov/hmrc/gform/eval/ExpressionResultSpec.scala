@@ -26,7 +26,7 @@ import java.time.LocalDate
 import uk.gov.hmrc.gform.recalculation.{ Behaviour, DateResultFlag }
 import uk.gov.hmrc.gform.recalculation.EvaluationStatus.{ DateResult, Empty, Hidden, ListResult, NumberResult, OptionResult, PeriodResult, StringResult }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.RoundingMode
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormComponentId, FormCtx, WholeSterling }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormComponentId, FormCtx, ScopedExpr, WholeSterling }
 
 class ExpressionResultSpec extends FunSuite {
 
@@ -135,7 +135,10 @@ class ExpressionResultSpec extends FunSuite {
     )
 
     TableDrivenPropertyChecks.forAll(table) { (input, staticTypeData, expected) =>
-      assertEquals(input.applyTypeInfo(TypeInfo(FormCtx(FormComponentId("a")), staticTypeData)), expected)
+      assertEquals(
+        input.applyTypeInfo(TypeInfo(ScopedExpr.normal(FormCtx(FormComponentId("a"))), staticTypeData)),
+        expected
+      )
     }
   }
 

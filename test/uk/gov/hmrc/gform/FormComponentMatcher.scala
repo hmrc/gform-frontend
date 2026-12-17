@@ -28,7 +28,7 @@ trait FormComponentMatcher {
     def apply(fc: FormComponent): MatchResult =
       MatchResult(
         fc match {
-          case HasExpr(expr) => expr === expected
+          case HasExpr(expr) => expr.expr === expected
           case _             => false
         },
         s"'${fc.`type`}' do not contains an expression matching '$expected'.",

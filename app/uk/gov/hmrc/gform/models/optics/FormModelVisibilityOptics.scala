@@ -67,18 +67,18 @@ final class FormModelVisibilityOptics(
       .get(formComponentId.baseComponentId)
       .getOrElse(StaticTypeData(ExprType.String, None))
 
-  private def explicitTypedExpr(expr: Expr, fcId: FormComponentId): TypeInfo = {
+  private def explicitTypedExpr(expr: ScopedExpr, fcId: FormComponentId): TypeInfo = {
     val staticTypeData = toStaticTypeData(fcId)
     TypeInfo(expr, staticTypeData)
   }
 
-  def evalAndApplyTypeInfoExplicit(expr: Expr, fcId: FormComponentId): ExpressionResultWithTypeInfo = {
+  def evalAndApplyTypeInfoExplicit(expr: ScopedExpr, fcId: FormComponentId): ExpressionResultWithTypeInfo = {
     val typeInfo = explicitTypedExpr(expr, fcId)
     evalAndApplyTypeInfo(typeInfo)
   }
 
-  def evalAndApplyTypeInfoFirst(expr: Expr): ExpressionResultWithTypeInfo = {
-    val typeInfo = TypeInfo(expr, freeCalculator.metadata.exprStaticType(expr))
+  def evalAndApplyTypeInfoFirst(expr: ScopedExpr): ExpressionResultWithTypeInfo = {
+    val typeInfo = TypeInfo(expr, freeCalculator.metadata.exprStaticType(expr.expr))
     evalAndApplyTypeInfo(typeInfo)
   }
 

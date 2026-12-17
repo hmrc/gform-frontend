@@ -27,10 +27,18 @@ class FormComponentUpdater(
   baseIds: List[FormComponentId],
   dataRetrieveIds: List[DataRetrieveId]
 ) {
-  private def expandExpr(expr: Expr): Expr = ExprUpdater(expr, index, baseIds, dataRetrieveIds)
-  private def expandFormCtx(formCtx: FormCtx): FormCtx = ExprUpdater.formCtx(formCtx, index, baseIds, dataRetrieveIds)
+  private def expandExpr(expr: ScopedExpr): ScopedExpr = ExprUpdater(expr, index, baseIds, dataRetrieveIds)
+  private def expandFormComponentId(formComponentId: FormComponentId): FormComponentId =
+    ExprUpdater.formCtx(FormCtx(formComponentId), index, baseIds, dataRetrieveIds, ExprScope.Normal).formComponentId
+  private def expandFormCtx(formCtx: FormCtx, scope: ExprScope): FormCtx =
+    ExprUpdater.formCtx(formCtx, index, baseIds, dataRetrieveIds, scope)
 
-  private def expandBooleanExpr(booleanExpr: BooleanExpr): BooleanExpr =
+  private def expandScopedFormCtx(scopedExpr: ScopedExpr): ScopedExpr = scopedExpr.map {
+    case formCtx: FormCtx => expandFormCtx(formCtx, scopedExpr.scope)
+    case other            => expandExpr(scopedExpr).expr
+  }
+
+  private def expandBooleanExpr(booleanExpr: ScopedBooleanExpr): ScopedBooleanExpr =
     BooleanExprUpdater(booleanExpr, index, baseIds, dataRetrieveIds)
 
   private def expandOptionData(optionData: OptionData): OptionData = optionData match {
@@ -102,9 +110,9 @@ class FormComponentUpdater(
       case txt @ Text(constraint @ Lookup(_, Some(scs)), _, _, _, _, _, _, _, _) =>
         val updatedSelectionCriteria = scs.map {
           case sc @ SelectionCriteria(_, SelectionCriteriaExpr(expr)) =>
-            sc.copy(value = SelectionCriteriaExpr(expandFormCtx(expr)))
+            sc.copy(value = SelectionCriteriaExpr(expandScopedFormCtx(expr)))
           case sc @ SelectionCriteria(_, SelectionCriteriaReference(expr, n)) =>
-            sc.copy(value = SelectionCriteriaReference(expandFormCtx(expr), n))
+            sc.copy(value = SelectionCriteriaReference(expandScopedFormCtx(expr), n))
           case othewise => othewise
         }
         txt.copy(constraint = constraint.copy(selectionCriteria = Some(updatedSelectionCriteria)))
@@ -119,12 +127,12 @@ class FormComponentUpdater(
         case r @ MiniSummaryRow.ValueRow(_, MiniSummaryListValue.AnyExpr(exp), _, _, _) =>
           r.copy(value = MiniSummaryListValue.AnyExpr(expandExpr(exp)))
         case r @ MiniSummaryRow.ValueRow(_, MiniSummaryListValue.Reference(ref), _, _, _) =>
-          r.copy(value = MiniSummaryListValue.Reference(expandFormCtx(ref)))
+          r.copy(value = MiniSummaryListValue.Reference(expandFormComponentId(ref)))
         case r @ MiniSummaryRow.SmartStringRow(_, _, _, _, _) => r
         case r @ MiniSummaryRow.HeaderRow(_)                  => r
         case r @ MiniSummaryRow.ATLRow(ref, includeIf, rows) =>
           r.copy(
-            atlId = expandFormCtx(FormCtx(ref)).formComponentId,
+            atlId = expandFormComponentId(ref),
             includeIf = includeIf.map(expandIncludeIf),
             rows =
               expandSummaryList(MiniSummaryList(rows, summaryList.displayInSummary, summaryList.keyDisplayWidth)).rows

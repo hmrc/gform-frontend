@@ -16,6 +16,6 @@
 
 package uk.gov.hmrc.gform.eval
 
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.Expr
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 
-case class TypeInfo(expr: Expr, staticTypeData: StaticTypeData)
+case class TypeInfo(expr: ScopedExpr, staticTypeData: StaticTypeData)

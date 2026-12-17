@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.gform
 
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.ScopedExpr
 import munit.FunSuite
 import org.apache.commons.text.StringEscapeUtils
 import play.api.i18n.Messages
@@ -44,8 +45,8 @@ class FrontEndSubmissionVariablesBuilderSuite extends FunSuite with FormModelSup
     val sections = List(
       mkSection(
         List(
-          mkFormComponent("a", Text(ShortText.default, Value)),
-          mkFormComponent("b", Text(ShortText.default, Value))
+          mkFormComponent("a", Text(ShortText.default, ScopedExpr.normal(Value))),
+          mkFormComponent("b", Text(ShortText.default, ScopedExpr.normal(Value)))
         )
       )
     )
@@ -96,8 +97,8 @@ class FrontEndSubmissionVariablesBuilderSuite extends FunSuite with FormModelSup
     val sections = List(
       mkSection(
         List(
-          mkFormComponent("a", Text(ShortText.default, Value)),
-          mkFormComponent("b", Text(ShortText.default, userCtx))
+          mkFormComponent("a", Text(ShortText.default, ScopedExpr.normal(Value))),
+          mkFormComponent("b", Text(ShortText.default, ScopedExpr.normal(userCtx)))
         )
       )
     )

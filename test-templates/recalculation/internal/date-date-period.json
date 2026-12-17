@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "startDate"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "startDate"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "endDate"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "endDate"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -149,7 +186,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -197,7 +243,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -283,147 +338,192 @@
                   },
                   "interpolations": [
                     {
-                      "Period": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                      "expr": {
+                        "Period": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "func": {
+                            "Sum": {}
                           }
-                        },
-                        "func": {
-                          "Sum": {}
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
                         }
                       }
                     },
                     {
-                      "Period": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                      "expr": {
+                        "Period": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "func": {
+                            "TotalMonths": {}
                           }
-                        },
-                        "func": {
-                          "TotalMonths": {}
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
                         }
                       }
                     },
                     {
-                      "Period": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                      "expr": {
+                        "Period": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "func": {
+                            "Years": {}
                           }
-                        },
-                        "func": {
-                          "Years": {}
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
                         }
                       }
                     },
                     {
-                      "Period": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                      "expr": {
+                        "Period": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "func": {
+                            "Months": {}
                           }
-                        },
-                        "func": {
-                          "Months": {}
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
                         }
                       }
                     },
                     {
-                      "Period": {
-                        "dateCtx1": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "startDate"
+                      "expr": {
+                        "Period": {
+                          "dateCtx1": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "startDate"
+                                  }
                                 }
                               }
                             }
-                          }
-                        },
-                        "dateCtx2": {
-                          "DateCtx": {
-                            "value": {
-                              "DateFormCtxVar": {
-                                "formCtx": {
-                                  "formComponentId": "endDate"
+                          },
+                          "dateCtx2": {
+                            "DateCtx": {
+                              "value": {
+                                "DateFormCtxVar": {
+                                  "formCtx": {
+                                    "formComponentId": "endDate"
+                                  }
                                 }
                               }
                             }
+                          },
+                          "func": {
+                            "Days": {}
                           }
-                        },
-                        "func": {
-                          "Days": {}
+                        }
+                      },
+                      "scope": {
+                        "InAddToList": {
+                          "id": {
+                            "formComponentId": "addAnother"
+                          }
                         }
                       }
                     }

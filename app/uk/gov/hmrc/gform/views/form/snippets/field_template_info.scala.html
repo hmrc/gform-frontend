@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ ExtraSmall, Small, Large, ExtraLarge, LinkCtx, InternalLink, InfoType, StandardInfo, LongInfo, ImportantInfo, BannerInfo, PdfLink, HtmlLink, FormComponent, NoFormat }
+@import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ ScopedExpr, ExtraSmall, Small, Large, ExtraLarge, LinkCtx, InternalLink, InfoType, StandardInfo, LongInfo, ImportantInfo, BannerInfo, PdfLink, HtmlLink, FormComponent, NoFormat }
 
 @import uk.gov.hmrc.hmrcfrontend.views.Utils.nonEmptyStringOrDefault
 @import uk.gov.hmrc.govukfrontend.views.html.components._
@@ -30,10 +30,10 @@
     sse: SmartStringEvaluator)
 
   @pdflink = {
-    @sse(SmartString(LocalisedString(Map(LangADT.En -> "{0}")), LinkCtx(InternalLink.PrintAcknowledgementPdf) :: Nil), markDown = false)
+    @sse(SmartString(LocalisedString(Map(LangADT.En -> "{0}")), ScopedExpr.normal(LinkCtx(InternalLink.PrintAcknowledgementPdf)) :: Nil), markDown = false)
   }
   @htmllink = {
-    @sse(SmartString(LocalisedString(Map(LangADT.En -> "{0}")), LinkCtx(InternalLink.PrintAcknowledgementHtml) :: Nil), markDown = false)
+    @sse(SmartString(LocalisedString(Map(LangADT.En -> "{0}")), ScopedExpr.normal(LinkCtx(InternalLink.PrintAcknowledgementHtml)) :: Nil), markDown = false)
   }
 
   @headerClass = {

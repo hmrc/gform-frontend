@@ -37,7 +37,7 @@ object CustomerIdRecalculation {
       .find(!_.isEmpty())
       .getOrElse(CustomerId.empty)
 
-  private def customerIdExpressions(destinations: Destinations): List[Expr] = destinations match {
+  private def customerIdExpressions(destinations: Destinations): List[ScopedExpr] = destinations match {
     case ds: Destinations.DestinationList =>
       ds.destinations.collect {
         case d: DestinationWithCustomerId       => d.customerId()

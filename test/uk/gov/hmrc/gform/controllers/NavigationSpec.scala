@@ -35,7 +35,7 @@ class NavigationSpec extends Spec with FormModelSupport with VariadicFormDataSup
 
   def mkFormComponent(formComponentId: FormComponentId): FormComponent = FormComponent(
     id = formComponentId,
-    `type` = Text(ShortText(1, 20), Value),
+    `type` = Text(ShortText(1, 20), ScopedExpr.normal(Value)),
     label = toSmartString(""),
     isPageHeading = false,
     helpText = None,
@@ -104,7 +104,9 @@ class NavigationSpec extends Spec with FormModelSupport with VariadicFormDataSup
   def getAvailableSectionNumbers(formTemplate: FormTemplate, formData: VariadicFormData) =
     getNavigation(formTemplate, formData).availableSectionNumbers
 
-  def dependsOn(fcId: FormComponentId): Option[IncludeIf] = Some(IncludeIf(Equals(FormCtx(fcId), Constant("1"))))
+  def dependsOn(fcId: FormComponentId): Option[IncludeIf] = Some(
+    IncludeIf(ScopedBooleanExpr.normal(Equals(FormCtx(fcId), Constant("1"))))
+  )
 
   val fcId1 = FormComponentId("fcId1")
   val fcId2 = FormComponentId("fcId2")

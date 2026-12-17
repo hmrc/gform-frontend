@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -69,17 +79,22 @@
                   "ifConditions": [
                     [
                       {
-                        "LessThan": {
-                          "left": {
-                            "Count": {
-                              "formComponentId": "documentUpload"
-                            }
-                          },
-                          "right": {
-                            "Constant": {
-                              "value": "1"
+                        "expr": {
+                          "LessThan": {
+                            "left": {
+                              "Count": {
+                                "formComponentId": "documentUpload"
+                              }
+                            },
+                            "right": {
+                              "Constant": {
+                                "value": "1"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       {
@@ -96,36 +111,46 @@
                     },
                     "interpolations": [
                       {
-                        "Count": {
-                          "formComponentId": "documentUpload"
+                        "expr": {
+                          "Count": {
+                            "formComponentId": "documentUpload"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       },
                       {
-                        "IfElse": {
-                          "cond": {
-                            "Equals": {
-                              "left": {
-                                "Count": {
-                                  "formComponentId": "documentUpload"
-                                }
-                              },
-                              "right": {
-                                "Constant": {
-                                  "value": "1"
+                        "expr": {
+                          "IfElse": {
+                            "cond": {
+                              "Equals": {
+                                "left": {
+                                  "Count": {
+                                    "formComponentId": "documentUpload"
+                                  }
+                                },
+                                "right": {
+                                  "Constant": {
+                                    "value": "1"
+                                  }
                                 }
                               }
-                            }
-                          },
-                          "field1": {
-                            "Constant": {
-                              "value": "supporting document"
-                            }
-                          },
-                          "field2": {
-                            "Constant": {
-                              "value": "supporting documents"
+                            },
+                            "field1": {
+                              "Constant": {
+                                "value": "supporting document"
+                              }
+                            },
+                            "field2": {
+                              "Constant": {
+                                "value": "supporting documents"
+                              }
                             }
                           }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -140,8 +165,13 @@
                     },
                     "interpolations": [
                       {
-                        "FormCtx": {
-                          "formComponentId": "documentUpload"
+                        "expr": {
+                          "FormCtx": {
+                            "formComponentId": "documentUpload"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     ]
@@ -152,7 +182,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -178,17 +213,22 @@
                           "ifConditions": [
                             [
                               {
-                                "LessThan": {
-                                  "left": {
-                                    "Count": {
-                                      "formComponentId": "documentUpload"
-                                    }
-                                  },
-                                  "right": {
-                                    "Constant": {
-                                      "value": "3"
+                                "expr": {
+                                  "LessThan": {
+                                    "left": {
+                                      "Count": {
+                                        "formComponentId": "documentUpload"
+                                      }
+                                    },
+                                    "right": {
+                                      "Constant": {
+                                        "value": "3"
+                                      }
                                     }
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
@@ -208,8 +248,13 @@
                         }
                       },
                       "maxFiles": {
-                        "Constant": {
-                          "value": "3"
+                        "expr": {
+                          "Constant": {
+                            "value": "3"
+                          }
+                        },
+                        "scope": {
+                          "Normal": {}
                         }
                       }
                     }
@@ -236,17 +281,22 @@
               },
               "includeIf": {
                 "booleanExpr": {
-                  "GreaterThan": {
-                    "left": {
-                      "Count": {
-                        "formComponentId": "documentUpload"
-                      }
-                    },
-                    "right": {
-                      "Constant": {
-                        "value": "2"
+                  "expr": {
+                    "GreaterThan": {
+                      "left": {
+                        "Count": {
+                          "formComponentId": "documentUpload"
+                        }
+                      },
+                      "right": {
+                        "Constant": {
+                          "value": "2"
+                        }
                       }
                     }
+                  },
+                  "scope": {
+                    "Normal": {}
                   }
                 }
               },
@@ -254,7 +304,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,

@@ -19,7 +19,7 @@ package uk.gov.hmrc.gform.sharedmodel.formtemplate
 import cats.Eq
 import play.api.libs.json._
 
-case class RemoveItemIf(booleanExpr: BooleanExpr)
+case class RemoveItemIf(booleanExpr: ScopedBooleanExpr)
 
 object RemoveItemIf {
 

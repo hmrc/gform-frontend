@@ -18,7 +18,7 @@ package uk.gov.hmrc.gform.models
 
 import scala.collection.mutable
 import uk.gov.hmrc.gform.models.ids.{ BaseComponentId, ModelComponentId }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormComponent, FormCtx, IsChoice, OptionData, OptionDataValue }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormComponent, FormCtx, IsChoice, OptionData, OptionDataValue, ScopedExpr }
 import uk.gov.hmrc.gform.sharedmodel.{ VariadicFormData, VariadicValue }
 
 class Propagator private (
@@ -113,7 +113,15 @@ object Propagator {
     val propagators: Set[(BaseComponentId, ModelComponentId)] = formComponents.flatMap {
       case fc @ IsChoice(c) =>
         c.options.toList.flatMap {
-          case OptionData.ValueBased(_, _, _, _, OptionDataValue.ExprBased(FormCtx(formComponentId)), _, _) =>
+          case OptionData.ValueBased(
+                _,
+                _,
+                _,
+                _,
+                OptionDataValue.ExprBased(ScopedExpr(FormCtx(formComponentId), _)),
+                _,
+                _
+              ) =>
             Set((formComponentId.baseComponentId -> fc.id.modelComponentId))
           case _ => Set.empty
         }

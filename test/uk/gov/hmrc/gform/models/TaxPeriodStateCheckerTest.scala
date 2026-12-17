@@ -30,7 +30,7 @@ class TaxPeriodStateCheckerTest extends Spec {
 
   val obligationError = new Exception("Obligation retrieval failed")
 
-  val taxPeriod = HmrcTaxPeriod(IdType("id"), FormCtx(FormComponentId("ctx")), RegimeType("AAA"))
+  val taxPeriod = HmrcTaxPeriod(IdType("id"), ScopedExpr.normal(FormCtx(FormComponentId("ctx"))), RegimeType("AAA"))
   val localDate = LocalDate.of(2011, 1, 1)
   val obligationDetailA = ObligationDetail("O", localDate, localDate, localDate, "A")
   val obligationDetailB = ObligationDetail("O", localDate, localDate, localDate, "B")

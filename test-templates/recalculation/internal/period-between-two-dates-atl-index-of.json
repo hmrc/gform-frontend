@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,13 +93,31 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "dateA"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "dateA"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "FormCtx": {
-                            "formComponentId": "dateB"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "dateB"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -114,7 +142,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -149,7 +186,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -197,7 +243,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -314,7 +369,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -347,7 +407,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -357,7 +422,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -389,99 +459,119 @@
                             },
                             "interpolations": [
                               {
-                                "IndexOf": {
-                                  "formComponentId": "dateA",
-                                  "index": 0
-                                }
-                              },
-                              {
-                                "IndexOf": {
-                                  "formComponentId": "dateB",
-                                  "index": 0
-                                }
-                              },
-                              {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateA"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateFormCtxVar": {
-                                          "formCtx": {
-                                            "formComponentId": "dateB"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "func": {
-                                    "Identity": {}
+                                "expr": {
+                                  "IndexOf": {
+                                    "formComponentId": "dateA",
+                                    "index": 0
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "Period": {
-                                  "dateCtx1": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateExprWithOffset": {
-                                          "dExpr": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateA"
-                                              }
+                                "expr": {
+                                  "IndexOf": {
+                                    "formComponentId": "dateB",
+                                    "index": 0
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateA"
                                             }
-                                          },
-                                          "offset": {
-                                            "offsets": [
-                                              {
-                                                "Year": {
-                                                  "n": 1
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateFormCtxVar": {
+                                            "formCtx": {
+                                              "formComponentId": "dateB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "func": {
+                                      "Identity": {}
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Period": {
+                                    "dateCtx1": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateExprWithOffset": {
+                                            "dExpr": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateA"
                                                 }
                                               }
-                                            ]
+                                            },
+                                            "offset": {
+                                              "offsets": [
+                                                {
+                                                  "Year": {
+                                                    "n": 1
+                                                  }
+                                                }
+                                              ]
+                                            }
                                           }
                                         }
                                       }
-                                    }
-                                  },
-                                  "dateCtx2": {
-                                    "DateCtx": {
-                                      "value": {
-                                        "DateExprWithOffset": {
-                                          "dExpr": {
-                                            "DateFormCtxVar": {
-                                              "formCtx": {
-                                                "formComponentId": "dateB"
-                                              }
-                                            }
-                                          },
-                                          "offset": {
-                                            "offsets": [
-                                              {
-                                                "Month": {
-                                                  "n": 5
+                                    },
+                                    "dateCtx2": {
+                                      "DateCtx": {
+                                        "value": {
+                                          "DateExprWithOffset": {
+                                            "dExpr": {
+                                              "DateFormCtxVar": {
+                                                "formCtx": {
+                                                  "formComponentId": "dateB"
                                                 }
                                               }
-                                            ]
+                                            },
+                                            "offset": {
+                                              "offsets": [
+                                                {
+                                                  "Month": {
+                                                    "n": 5
+                                                  }
+                                                }
+                                              ]
+                                            }
                                           }
                                         }
                                       }
+                                    },
+                                    "func": {
+                                      "Identity": {}
                                     }
-                                  },
-                                  "func": {
-                                    "Identity": {}
                                   }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

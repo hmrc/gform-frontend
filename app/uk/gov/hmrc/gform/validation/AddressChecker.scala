@@ -72,8 +72,8 @@ class AddressCheckerHelper(address: Address)(implicit messages: Messages, sse: S
     val addressValueOf: Atom => Seq[String] = suffix => {
 
       val fcId = address.value match {
-        case Some(FormCtx(formComponentId)) => formComponentId.toAtomicFormComponentId(suffix)
-        case _                              => fieldValue.atomicFormComponentId(suffix)
+        case Some(ScopedExpr(FormCtx(formComponentId), _)) => formComponentId.toAtomicFormComponentId(suffix)
+        case _                                             => fieldValue.atomicFormComponentId(suffix)
       }
       formModelVisibilityOptics.data
         .get(fcId)

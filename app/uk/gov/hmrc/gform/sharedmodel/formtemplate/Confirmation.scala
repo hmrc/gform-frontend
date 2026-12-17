@@ -23,7 +23,7 @@ final case class Confirmation(
   question: FormComponent,
   redirects: Option[NonEmptyList[ConfirmationRedirect]],
   fieldsConfirmed: Option[NonEmptyList[FormComponentId]],
-  expressionsConfirmed: Option[NonEmptyList[Expr]]
+  expressionsConfirmed: Option[NonEmptyList[ScopedExpr]]
 )
 
 object Confirmation {

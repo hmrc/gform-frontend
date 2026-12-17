@@ -35,10 +35,10 @@ import uk.gov.hmrc.gform.views.summary.TextFormatter
 import uk.gov.hmrc.play.bootstrap.binders.RedirectUrl
 
 trait Calculator {
-  def evalBooleanExpr(booleanExpr: BooleanExpr): Boolean
-  def evalBooleanExprList(booleanExpr: BooleanExpr, behaviour: Behaviour): List[Boolean]
-  def evalExpr(expr: Expr): ExpressionResultWithTypeInfo
-  def evalExpr(expr: Expr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus
+  def evalBooleanExpr(booleanExpr: ScopedBooleanExpr): Boolean
+  def evalBooleanExprList(booleanExpr: ScopedBooleanExpr, behaviour: Behaviour): List[Boolean]
+  def evalExpr(expr: ScopedExpr): ExpressionResultWithTypeInfo
+  def evalExpr(expr: ScopedExpr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus
   def allModelComponentIds(modelComponentId: ModelComponentId): List[(ModelComponentId, EvaluationStatus)]
   def clearExprCache(): Unit
 }
@@ -55,16 +55,19 @@ final class RealCalculator(
   override def allModelComponentIds(modelComponentId: ModelComponentId): List[(ModelComponentId, EvaluationStatus)] =
     dataBridge.allModelComponentIds(modelComponentId)
 
-  override def evalBooleanExpr(booleanExpr: BooleanExpr): Boolean = {
+  override def evalBooleanExpr(booleanExpr: ScopedBooleanExpr): Boolean =
+    evalBooleanExpr(booleanExpr.expr, booleanExpr.scope)
+
+  private def evalBooleanExpr(booleanExpr: BooleanExpr, scope: ExprScope): Boolean = {
     val staticTypeData = metadata.booleanExprStaticType(booleanExpr)
 
-    evalBooleanExpr(booleanExpr, staticTypeData, Behaviour.Default).exists(_ == true)
+    evalBooleanExpr(booleanExpr, scope, staticTypeData, Behaviour.Default).exists(_ == true)
   }
 
-  override def evalBooleanExprList(booleanExpr: BooleanExpr, behaviour: Behaviour): List[Boolean] = {
-    val staticTypeData = metadata.booleanExprStaticType(booleanExpr)
+  override def evalBooleanExprList(booleanExpr: ScopedBooleanExpr, behaviour: Behaviour): List[Boolean] = {
+    val staticTypeData = metadata.booleanExprStaticType(booleanExpr.expr)
 
-    evalBooleanExpr(booleanExpr, staticTypeData, behaviour)
+    evalBooleanExpr(booleanExpr.expr, booleanExpr.scope, staticTypeData, behaviour)
   }
 
   private def earliestOf(evaluationStatuses: List[EvaluationStatus]): EvaluationStatus =
@@ -112,22 +115,23 @@ final class RealCalculator(
 
   private def evalIfElse(
     cond: BooleanExpr,
+    scope: ExprScope,
     expr1: Expr,
     expr2: Expr,
     staticTypeData: StaticTypeData,
     behaviour: Behaviour
   ): EvaluationStatus =
-    evalBooleanExprList(cond, behaviour) match {
+    evalBooleanExprList(ScopedBooleanExpr(cond, scope), behaviour) match {
       case cond :: Nil =>
         if (cond)
-          evalExpr(expr1, staticTypeData, behaviour)
+          evalExpr(ScopedExpr(expr1, scope), staticTypeData, behaviour)
         else
-          evalExpr(expr2, staticTypeData, behaviour)
+          evalExpr(ScopedExpr(expr2, scope), staticTypeData, behaviour)
       case conds =>
         EvaluationStatus.ListResult(conds.zipWithIndex.map { case (cond, index) =>
           val expr = if (cond) expr1 else expr2
 
-          evalExpr(expr, staticTypeData, behaviour) match {
+          evalExpr(ScopedExpr(expr, scope), staticTypeData, behaviour) match {
             case EvaluationStatus.ListResult(list) => list(index)
             case otherwise                         => otherwise
           }
@@ -183,13 +187,13 @@ final class RealCalculator(
 
   private def evalLang(): EvaluationStatus = EvaluationStatus.StringResult(evaluationContext.lang.langADTToString)
 
-  private def evalFormTemplateProp(value: FormTemplateProp): EvaluationStatus =
+  private def evalFormTemplateProp(value: FormTemplateProp, scope: ExprScope): EvaluationStatus =
     value match {
       case FormTemplateProp.Id => EvaluationStatus.StringResult(evaluationContext.formTemplateId.value)
       case FormTemplateProp.SubmissionReference =>
         val seed =
           evaluationContext.customSubmissionRef.fold(evaluationContext.envelopeId.value)(customSubmissionReference =>
-            evalExpr(customSubmissionReference.expr).evaluationStatus match {
+            evalExpr(ScopedExpr(customSubmissionReference.expr.expr, scope)).evaluationStatus match {
               case EvaluationStatus.StringResult(value) => value
               case _                                    => ""
 
@@ -588,12 +592,13 @@ final class RealCalculator(
   private def evalIndexOfDataRetrieveCtx(
     dataRetrieveCtx: DataRetrieveCtx,
     expr: Expr,
+    scope: ExprScope,
     staticTypeData: StaticTypeData,
     behaviour: Behaviour
   ): EvaluationStatus =
-    evalExpr(expr, StaticTypeData(ExprType.Number, None), behaviour) match {
+    evalExpr(expr, scope, StaticTypeData(ExprType.Number, None), behaviour) match {
       case EvaluationStatus.NumberResult(index) =>
-        evalExpr(dataRetrieveCtx, staticTypeData, behaviour) match {
+        evalExpr(dataRetrieveCtx, scope, staticTypeData, behaviour) match {
           case EvaluationStatus.ListResult(statuses) =>
             Try(statuses(index.toInt)).getOrElse(EvaluationStatus.Empty)
           case otherwise => otherwise
@@ -603,17 +608,18 @@ final class RealCalculator(
 
   private def isFirst(
     formCtx: FormCtx,
+    exprScope: ExprScope,
     staticTypeData: StaticTypeData,
     insideAtl: Boolean,
     behaviour: Behaviour
   ): List[Boolean] =
     if (insideAtl) {
-      evalExpr(Index(formCtx.formComponentId), staticTypeData, behaviour) match {
+      evalExpr(Index(formCtx.formComponentId), exprScope, staticTypeData, behaviour) match {
         case EvaluationStatus.NumberResult(x) => (x.toInt == 1) :: Nil
         case _                                => false :: Nil
       }
     } else {
-      evalExpr(FormCtx(formCtx.formComponentId), staticTypeData, behaviour) match {
+      evalExpr(FormCtx(formCtx.formComponentId), exprScope, staticTypeData, behaviour) match {
         case EvaluationStatus.ListResult(h :: t) => true :: t.map(_ => false)
         case _                                   => false :: Nil
       }
@@ -621,13 +627,14 @@ final class RealCalculator(
 
   private def evalIn(
     expr: Expr,
+    exprScope: ExprScope,
     dataSource: DataSource,
     staticTypeData: StaticTypeData,
     behaviour: Behaviour
   )(implicit
     messages: Messages
   ): List[Boolean] = {
-    val statuses = evalExpr(expr, staticTypeData, behaviour) match {
+    val statuses = evalExpr(expr, exprScope, staticTypeData, behaviour) match {
       case EvaluationStatus.ListResult(list) => list
       case evaluationStatus                  => List(evaluationStatus)
     }
@@ -665,11 +672,12 @@ final class RealCalculator(
 
   private def evalDuplicateExists(
     formCtxs: Seq[FormCtx],
+    exprScope: ExprScope,
     staticTypeData: StaticTypeData
   ): Boolean = {
     val rows: Seq[List[EvaluationStatus]] = formCtxs
       .map { formCtx =>
-        evalExpr(formCtx, staticTypeData, Behaviour.LessThanCurrent)
+        evalExpr(formCtx, exprScope, staticTypeData, Behaviour.LessThanCurrent)
       }
       .collect { case EvaluationStatus.ListResult(list) =>
         list
@@ -704,6 +712,7 @@ final class RealCalculator(
 
   private def getChoicesAvailable(
     formComponentId: FormComponentId,
+    exprScope: ExprScope,
     metadata: Metadata,
     insideAtl: Boolean
   )(implicit
@@ -711,22 +720,23 @@ final class RealCalculator(
   ): EvaluationStatus = {
     val evaluationStatusInside: Int =
       if (insideAtl) {
-        evalExpr(FormCtx(formComponentId)).evaluationStatus match {
+        evalExpr(FormCtx(formComponentId), exprScope).evaluationStatus match {
           case EvaluationStatus.OptionResult(values) => values.size
           case _                                     => 0
         }
       } else 0
-    val selected: Int = evalExpr(CountSelectedChoices(formComponentId)).evaluationStatus match {
+    val selected: Int = evalExpr(CountSelectedChoices(formComponentId), exprScope).evaluationStatus match {
       case EvaluationStatus.NumberResult(value) => value.toInt
       case _                                    => 0
     }
     val choicesCount =
-      getChoicesTotalCount(formComponentId, metadata)
+      getChoicesTotalCount(formComponentId, exprScope, metadata)
     choicesCount - EvaluationStatus.NumberResult(selected - evaluationStatusInside)
   }
 
   private def getChoicesTotalCount(
     formComponentId: FormComponentId,
+    exprScope: ExprScope,
     metadata: Metadata
   )(implicit
     messages: Messages
@@ -736,18 +746,18 @@ final class RealCalculator(
       .get(modelComponentId.baseComponentId)
       .map { case (formComponent, choice) =>
         val optionsData: List[OptionData] = choice.options
-          .filter(_.includeIf.fold(true)(iif => evalBooleanExpr(iif.booleanExpr)))
+          .filter(_.includeIf.fold(true)(iif => evalBooleanExpr(iif.booleanExpr.expr, exprScope)))
         if (choice.noDuplicates) {
           OptionDataUtils.expand(formComponent, choice, this) match {
             case IsChoice(choice) =>
               val labels: List[SmartString] = choice.options.map(_.label)
 
               val labelsAndExprs: List[String] = labels.map { label =>
-                val rawLabel: String = label.rawValue(evalBooleanExpr)(evaluationContext.lang)
+                val rawLabel: String = label.rawValue(be => evalBooleanExpr(be))(evaluationContext.lang)
                 val exprs: List[String] =
                   label
-                    .interpolations(evalBooleanExpr)
-                    .map(evalExpr)
+                    .interpolations(be => evalBooleanExpr(be))
+                    .map(e => evalExpr(e))
                     .map(_.stringRepresentation(messages))
                 rawLabel + "-" + exprs.mkString("-") // We don't need to apply interpolations precisely
               }
@@ -760,12 +770,24 @@ final class RealCalculator(
           optionsData.map {
             case _: OptionData.IndexBased                      => 1
             case OptionData.ValueBased(_, _, _, None, _, _, _) => 1
-            case OptionData.ValueBased(_, _, _, Some(Dynamic.DataRetrieveBased(indexOfDataRetrieveCtx)), _, _, _) =>
+            case OptionData.ValueBased(
+                  _,
+                  _,
+                  _,
+                  Some(Dynamic.DataRetrieveBased(scopedCtx)),
+                  _,
+                  _,
+                  _
+                ) =>
+              val indexOfDataRetrieveCtx = scopedCtx.expr match {
+                case ctx: IndexOfDataRetrieveCtx => ctx.ctx
+                case other                       => throw new IllegalStateException(s"Expected IndexOfDataRetrieveCtx, got $other")
+              }
               evaluationContext.thirdPartyData.dataRetrieve
-                .flatMap(dr => dr.get(indexOfDataRetrieveCtx.ctx.id))
+                .flatMap(dr => dr.get(indexOfDataRetrieveCtx.id))
                 .fold(0)(drr => drr.data.size)
             case OptionData.ValueBased(_, _, _, Some(Dynamic.ATLBased(fcId)), _, _, _) =>
-              evalExpr(Count(fcId)).evaluationStatus match {
+              evalExpr(Count(fcId), exprScope).evaluationStatus match {
                 case EvaluationStatus.NumberResult(c) => c.toInt
                 case _                                => 0
               }
@@ -776,11 +798,13 @@ final class RealCalculator(
     EvaluationStatus.NumberResult(choicesAvailable)
   }
 
-  private def evalLastOption(formComponentId: FormComponentId): EvaluationStatus = {
+  private def evalLastOption(formComponentId: FormComponentId, exprScope: ExprScope): EvaluationStatus = {
     def renderLabel(label: SmartString): String = {
       import scala.jdk.CollectionConverters._
-      val values = label.interpolations(evalBooleanExpr).map(expr => evalExpr(expr).stringRepresentation(messages))
-      new java.text.MessageFormat(label.rawValue(evalBooleanExpr)(evaluationContext.lang))
+      val values = label
+        .interpolations(be => evalBooleanExpr(be))
+        .map(expr => evalExpr(expr).stringRepresentation(messages))
+      new java.text.MessageFormat(label.rawValue(be => evalBooleanExpr(be))(evaluationContext.lang))
         .format(values.asJava.toArray)
     }
     metadata.choiceLookup.get(formComponentId.baseComponentId).fold[EvaluationStatus](EvaluationStatus.Empty) {
@@ -794,15 +818,18 @@ final class RealCalculator(
     }
   }
 
-  override def evalExpr(expr: Expr): ExpressionResultWithTypeInfo = {
+  override def evalExpr(expr: ScopedExpr): ExpressionResultWithTypeInfo =
+    evalExpr(expr.expr, expr.scope)
+
+  private def evalExpr(expr: Expr, scope: ExprScope): ExpressionResultWithTypeInfo = {
     val staticTypeData = metadata.exprStaticType(expr)
-    val evaluationStatus = evalExpr(expr, staticTypeData, Behaviour.Default)
+    val evaluationStatus = evalExpr(expr, scope, staticTypeData, Behaviour.Default)
     ExpressionResultWithTypeInfo(evaluationStatus, staticTypeData)
   }
 
-  private def evalExpr(expr: Expr, behaviour: Behaviour): EvaluationStatus = {
+  private def evalExpr(expr: Expr, scope: ExprScope, behaviour: Behaviour): EvaluationStatus = {
     val staticTypeData = metadata.exprStaticType(expr)
-    evalExpr(expr, staticTypeData, behaviour)
+    evalExpr(expr, scope, staticTypeData, behaviour)
   }
 
   private val evalExprCache =
@@ -810,37 +837,45 @@ final class RealCalculator(
 
   override def clearExprCache() = evalExprCache.clear()
 
-  override def evalExpr(expr: Expr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus = {
+  override def evalExpr(expr: ScopedExpr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus =
+    evalExpr(expr.expr, expr.scope, staticTypeData, behaviour)
+
+  def evalExpr(expr: Expr, scope: ExprScope, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus = {
     val cacheKey = (expr, staticTypeData, behaviour)
     evalExprCache.getOrElseUpdate(
       cacheKey,
-      evalExprInner(expr, staticTypeData, behaviour)
+      evalExprInner(expr, scope, staticTypeData, behaviour)
     )
   }
 
-  private def evalExprInner(expr: Expr, staticTypeData: StaticTypeData, behaviour: Behaviour): EvaluationStatus =
+  private def evalExprInner(
+    expr: Expr,
+    scope: ExprScope,
+    staticTypeData: StaticTypeData,
+    behaviour: Behaviour
+  ): EvaluationStatus =
     expr match {
       case Add(lhs, rhs) =>
         // When we are outside ATL, but rhs is referenceing ATL we need change behaviour on List producing.
         // TODO JoVl investigate ATL reference on the left, but not on the right
         val finalBehaviour = behaviour(metadata, rhs, dataBridge)
-        val l = evalExpr(lhs, staticTypeData, finalBehaviour)
-        val r = evalExpr(rhs, staticTypeData, finalBehaviour)
+        val l = evalExpr(lhs, scope, staticTypeData, finalBehaviour)
+        val r = evalExpr(rhs, scope, staticTypeData, finalBehaviour)
         l + r
       case Subtraction(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour)
-        val r = evalExpr(rhs, staticTypeData, behaviour)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour)
         l - r
       case Multiply(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour)
-        val r = evalExpr(rhs, staticTypeData, behaviour)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour)
         l * r
       case Divide(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour)
-        val r = evalExpr(rhs, staticTypeData, behaviour)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour)
         l / r
       case DateFunction(dateFunc) =>
-        evalDateExpr(dateFunc.dateExpr, staticTypeData, behaviour).mapDateResult(localDate =>
+        evalDateExpr(dateFunc.dateExpr, scope, staticTypeData, behaviour).mapDateResult(localDate =>
           EvaluationStatus.NumberResult(dateFunc.toValue(localDate))
         )
       case FormCtx(fcId) => dataBridge.evalFormCtx(fcId, behaviour)
@@ -854,9 +889,16 @@ final class RealCalculator(
               BigDecimalUtil.toBigDecimalOrString(c)
         }
       case IfElse(cond, expr1, expr2) =>
-        evalIfElse(cond, expr1, expr2, staticTypeData, behaviour)
+        evalIfElse(cond, scope, expr1, expr2, staticTypeData, behaviour)
       case Sum(expr) =>
-        evalExpr(expr, staticTypeData, Behaviour.LessThanCurrent) match {
+        val atlRefs: Set[AddToListId] =
+          expr.allFormCtxIds().flatMap(fcId => metadata.addToListIdFor(fcId.baseComponentId)).toSet
+        val behaviour = scope match {
+          case ExprScope.InAddToList(atlId) => if (atlRefs(atlId)) Behaviour.LessThanCurrent else Behaviour.All
+          case _                            => Behaviour.LessThanCurrent
+        }
+
+        evalExpr(expr, scope, staticTypeData, behaviour) match {
           case EvaluationStatus.ListResult(statuses) =>
             if (statuses.isEmpty) {
               EvaluationStatus.NumberResult(0)
@@ -864,7 +906,7 @@ final class RealCalculator(
               statuses.foldLeft[EvaluationStatus](EvaluationStatus.Empty)(_ + _)
           case otherwise => otherwise
         }
-      case DateCtx(dateExpr) => evalDateExpr(dateExpr, staticTypeData, behaviour)
+      case DateCtx(dateExpr) => evalDateExpr(dateExpr, scope, staticTypeData, behaviour)
       case d @ DataRetrieveCtx(dataRetrieveId, _) =>
         val drId = dataBridge.liftDataRetrieveId(dataRetrieveId)
         val dataRetrieveCtx = d.copy(id = drId)
@@ -876,7 +918,8 @@ final class RealCalculator(
           evaluationContext.taskIdTaskStatus.mapping.get(taskId).map(_.asString).getOrElse("")
         )
       case Concat(exprs) =>
-        val evaluationStatuses: List[EvaluationStatus] = exprs.map(expr => evalExpr(expr, staticTypeData, behaviour))
+        val evaluationStatuses: List[EvaluationStatus] =
+          exprs.map(expr => evalExpr(expr, scope, staticTypeData, behaviour))
         EvaluationStatus.StringResult(
           evaluationStatuses.map(_.stringRepresentation(staticTypeData, messages)).mkString("")
         )
@@ -891,7 +934,7 @@ final class RealCalculator(
           } else {
             Behaviour.All
           }
-        evalExpr(FormCtx(fcId), staticTypeData, behaviour) match {
+        evalExpr(FormCtx(fcId), scope, staticTypeData, behaviour) match {
           case lr: EvaluationStatus.ListResult if isMultiFileUpload && behaviour == Behaviour.All =>
             val statuses = lr.flatten().list
             evalCount(metadata, fcId.baseComponentId, statuses)
@@ -902,7 +945,7 @@ final class RealCalculator(
           case otherwise => otherwise
         }
       case Size(fcId, sizeRefType) =>
-        evalExpr(FormCtx(fcId), staticTypeData, Behaviour.LessThanCurrent) match {
+        evalExpr(FormCtx(fcId), scope, staticTypeData, Behaviour.LessThanCurrent) match {
           case EvaluationStatus.ListResult(statuses) =>
             val indexString = sizeRefType match {
               case SizeRefType.IndexBased(index) => index.toString
@@ -921,89 +964,93 @@ final class RealCalculator(
           .maybeIndex(fcId)
           .fold[EvaluationStatus](EvaluationStatus.Empty)(EvaluationStatus.NumberResult(_))
       case IndexOf(fcId, index) =>
-        evalExpr(FormCtx(fcId), staticTypeData, behaviour) match {
+        evalExpr(FormCtx(fcId), scope, staticTypeData, behaviour) match {
           case EvaluationStatus.ListResult(statuses) =>
             Try(statuses(index)).getOrElse(EvaluationStatus.Empty)
           case _ => EvaluationStatus.Empty
         }
       case IndexOfInChoice(OptionDataValue.StringBased(stringValue), fcId) =>
-        val evaluationStatus = evalExpr(FormCtx(fcId), staticTypeData, behaviour)
+        val evaluationStatus = evalExpr(FormCtx(fcId), scope, staticTypeData, behaviour)
         evalIndexOfInChoice(evaluationStatus, stringValue)
       case IndexOfInChoice(OptionDataValue.ExprBased(_), fcId) => EvaluationStatus.Empty
       case StringOps(expr, stringFnc) =>
-        val s = evalExpr(expr, staticTypeData, behaviour).stringRepresentation(staticTypeData, messages)
+        val s = evalExpr(expr, scope, staticTypeData, behaviour).stringRepresentation(staticTypeData, messages)
         EvaluationStatus.StringResult(stringFnc.eval(s))
       case PeriodValue(value) => EvaluationStatus.PeriodResult(java.time.Period.parse(value))
       case Period(lhs, rhs, func) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour)
-        val r = evalExpr(rhs, staticTypeData, behaviour)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour)
         evalPeriod(l, r, func)
       case DataRetrieveCount(dataRetrieveId) =>
         val drId = dataBridge.liftDataRetrieveId(dataRetrieveId)
         countDataRetrieve(drId)
       case lc: LookupColumn =>
         val expr = FormCtx(lc.formComponentId)
-        val evaluationStatus = evalExpr(expr, staticTypeData, behaviour)
+        val evaluationStatus = evalExpr(expr, scope, staticTypeData, behaviour)
         evalLookupColumn(evaluationStatus, lc, evaluationContext, staticTypeData, messages)
       case LookupOps(expr, lookupFnc) =>
-        val evaluationStatus = evalExpr(expr, staticTypeData, behaviour)
+        val evaluationStatus = evalExpr(expr, scope, staticTypeData, behaviour)
         getLookupLabelById(evaluationStatus, lookupFnc, evaluationContext, staticTypeData, messages)
       case Typed(expr, explicitExprType) =>
-        evalTyped(evalExpr(expr, StaticTypeData.from(explicitExprType), behaviour), explicitExprType)
+        evalTyped(evalExpr(expr, scope, StaticTypeData.from(explicitExprType), behaviour), explicitExprType)
       case IndexOfDataRetrieveCtx(dataRetrieveCtx, expr) =>
-        evalIndexOfDataRetrieveCtx(dataRetrieveCtx, expr, staticTypeData, behaviour)
+        evalIndexOfDataRetrieveCtx(dataRetrieveCtx, expr, scope, staticTypeData, behaviour)
       case Between(expr1, expr2, measurementType) =>
-        val res1 = evalExpr(expr1, staticTypeData, behaviour)
-        val res2 = evalExpr(expr2, staticTypeData, behaviour)
+        val res1 = evalExpr(expr1, scope, staticTypeData, behaviour)
+        val res2 = evalExpr(expr2, scope, staticTypeData, behaviour)
         evalBetween(res1, res2, measurementType)
       case CountryOfItmpAddress   => evalCountryOfItmpAddress()
       case LangCtx                => evalLang()
-      case FormTemplateCtx(value) => evalFormTemplateProp(value)
+      case FormTemplateCtx(value) => evalFormTemplateProp(value, scope)
       case LinkCtx(internalLink)  => evalLink(internalLink, formModelMetadata)
       case ParamCtx(queryParam)   => evalQueryParam(queryParam)
       case AddressLens(formComponentId, details) =>
-        val evaluationStatus = evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
+        val evaluationStatus = evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
         evalAddressLens(evaluationStatus, details)
       case HideZeroDecimals(expr: Expr) =>
-        val evaluationStatus = evalExpr(expr, staticTypeData, behaviour)
+        val evaluationStatus = evalExpr(expr, scope, staticTypeData, behaviour)
         evalHideZeroDecimals(evaluationStatus, staticTypeData)
       case CsvCountryCountCheck(fcId, column, value) =>
-        val evaluationStatus = evalExpr(LookupColumn(fcId, column), staticTypeData, behaviour)
+        val evaluationStatus = evalExpr(LookupColumn(fcId, column), scope, staticTypeData, behaviour)
         evalLookupColumnCount(evaluationStatus, value, staticTypeData)
       case ChoicesSelected(formComponentId) =>
-        getChoicesSelected(evalExpr(FormCtx(formComponentId), staticTypeData, behaviour))
+        getChoicesSelected(evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour))
       case CountSelectedChoices(formComponentId) =>
-        getChoicesSelected(evalExpr(FormCtx(formComponentId), staticTypeData, Behaviour.All))
-      case ChoicesCount(formComponentId) => getChoicesTotalCount(formComponentId, metadata)
+        getChoicesSelected(evalExpr(FormCtx(formComponentId), scope, staticTypeData, Behaviour.All))
+      case ChoicesCount(formComponentId) => getChoicesTotalCount(formComponentId, scope, metadata)
+      // TODO remove insideAtl, the same information is not present in parameter scope
       case ChoicesAvailable(formComponentId, insideAtl) =>
-        getChoicesAvailable(formComponentId, metadata, insideAtl.getOrElse(false))
-      case LastOption(formComponentId)   => evalLastOption(formComponentId)
-      case BulletedList(formComponentId) => evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
-      case NumberedList(formComponentId) => evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
+        getChoicesAvailable(formComponentId, scope, metadata, insideAtl.getOrElse(false))
+      case LastOption(formComponentId)   => evalLastOption(formComponentId, scope)
+      case BulletedList(formComponentId) => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
+      case NumberedList(formComponentId) => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case BulletedListChoicesSelected(formComponentId, _) =>
-        evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
+        evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case NumberedListChoicesSelected(formComponentId, _) =>
-        evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
-      case ChoicesRevealedField(formComponentId) => evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
-      case DisplayAsEntered(formComponentId)     => evalExpr(FormCtx(formComponentId), staticTypeData, behaviour)
+        evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
+      case ChoicesRevealedField(formComponentId) => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
+      case DisplayAsEntered(formComponentId)     => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case Else(field1, field2) =>
-        val l = evalExpr(field1, staticTypeData, behaviour)
-        val r = evalExpr(field2, staticTypeData, behaviour)
+        val l = evalExpr(field1, scope, staticTypeData, behaviour)
+        val r = evalExpr(field2, scope, staticTypeData, behaviour)
         l.orElse(r)
       case Value => dataBridge.valueValue
     }
 
   private def evalBooleanExpr(
     booleanExpr: BooleanExpr,
+    scope: ExprScope,
     staticTypeData: StaticTypeData,
     behaviour: Behaviour
   ): List[Boolean] =
     booleanExpr match {
-      case Forall(booleanExpr) => List(evalBooleanExpr(booleanExpr, staticTypeData, Behaviour.All).forall(_ == true))
-      case Exists(booleanExpr) => List(evalBooleanExpr(booleanExpr, staticTypeData, Behaviour.All).exists(_ == true))
+      case Forall(booleanExpr) =>
+        List(evalBooleanExpr(booleanExpr, scope, staticTypeData, Behaviour.All).forall(_ == true))
+      case Exists(booleanExpr) =>
+        List(evalBooleanExpr(booleanExpr, scope, staticTypeData, Behaviour.All).exists(_ == true))
       case Or(lhs, rhs) =>
-        val l = evalBooleanExpr(lhs, staticTypeData, behaviour)
-        val r = evalBooleanExpr(rhs, staticTypeData, behaviour)
+        val l = evalBooleanExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalBooleanExpr(rhs, scope, staticTypeData, behaviour)
         val zipped = (l, r) match {
           case ((padding :: Nil), _) if !lhs.containsRepeatingFieldRef(metadata) => l.zipAll(r, padding, false)
           case (_, (padding :: Nil)) if !rhs.containsRepeatingFieldRef(metadata) => l.zipAll(r, false, padding)
@@ -1011,8 +1058,8 @@ final class RealCalculator(
         }
         zipped.map { case (l, r) => l || r }
       case And(lhs, rhs) =>
-        val l = evalBooleanExpr(lhs, staticTypeData, behaviour)
-        val r = evalBooleanExpr(rhs, staticTypeData, behaviour)
+        val l = evalBooleanExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalBooleanExpr(rhs, scope, staticTypeData, behaviour)
         val zipped = (l, r) match {
           case ((padding :: Nil), _) if !lhs.containsRepeatingFieldRef(metadata) => l.zipAll(r, padding, false)
           case (_, (padding :: Nil)) if !rhs.containsRepeatingFieldRef(metadata) => l.zipAll(r, false, padding)
@@ -1020,50 +1067,50 @@ final class RealCalculator(
         }
         zipped.map { case (l, r) => l && r }
       case Equals(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
-        val r = evalExpr(rhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
         l.identical(r)
-      case Not(be) => evalBooleanExpr(be, staticTypeData, behaviour).map(!_)
+      case Not(be) => evalBooleanExpr(be, scope, staticTypeData, behaviour).map(!_)
       case Contains(formCtx, expr) =>
-        val formCtxValue = evalExpr(formCtx, staticTypeData, behaviour)
-        val exprValue = evalExpr(expr).evaluationStatus
+        val formCtxValue = evalExpr(formCtx, scope, staticTypeData, behaviour)
+        val exprValue = evalExpr(expr, scope).evaluationStatus
         formCtxValue.contains(exprValue, behaviour)
       case GreaterThan(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
-        val r = evalExpr(rhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
         l > r
       case GreaterThanOrEquals(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
-        val r = evalExpr(rhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
         l >= r
       case LessThan(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
-        val r = evalExpr(rhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
         l < r
       case LessThanOrEquals(lhs, rhs) =>
-        val l = evalExpr(lhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
-        val r = evalExpr(rhs, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val l = evalExpr(lhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
+        val r = evalExpr(rhs, scope, staticTypeData, behaviour).applyStaticTypeData(staticTypeData)
         l <= r
       case DateBefore(lhs, rhs) =>
-        val l = evalDateExpr(lhs, staticTypeData, behaviour)
-        val r = evalDateExpr(rhs, staticTypeData, behaviour)
+        val l = evalDateExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalDateExpr(rhs, scope, staticTypeData, behaviour)
         l before r
       case DateAfter(lhs, rhs) =>
-        val l = evalDateExpr(lhs, staticTypeData, behaviour)
-        val r = evalDateExpr(rhs, staticTypeData, behaviour)
+        val l = evalDateExpr(lhs, scope, staticTypeData, behaviour)
+        val r = evalDateExpr(rhs, scope, staticTypeData, behaviour)
         l after r
-      case MatchRegex(expr, regex) => evalExpr(expr, staticTypeData, behaviour).matchRegex(regex)
+      case MatchRegex(expr, regex) => evalExpr(expr, scope, staticTypeData, behaviour).matchRegex(regex)
       case IsTrue                  => true :: Nil
       case IsFalse                 => false :: Nil
       case DuplicateExists(formCtxs) =>
-        evalDuplicateExists(formCtxs, staticTypeData) :: Nil
+        evalDuplicateExists(formCtxs, scope, staticTypeData) :: Nil
       case First(formCtx) =>
         val insideAtl = dataBridge.insideAtl(formCtx)
-        isFirst(formCtx, staticTypeData, insideAtl, behaviour)
+        isFirst(formCtx, scope, staticTypeData, insideAtl, behaviour)
       case FormPhase(value) => evalFormPhase(value) :: Nil
       case HasAnswer(lhs, rhs) =>
-        val evaluationStatusLeft: EvaluationStatus = evalExpr(lhs, staticTypeData, Behaviour.Default)
-        val evaluationStatusRight = evalExpr(rhs, staticTypeData, Behaviour.LessThanCurrent)
+        val evaluationStatusLeft: EvaluationStatus = evalExpr(lhs, scope, staticTypeData, Behaviour.Default)
+        val evaluationStatusRight = evalExpr(rhs, scope, staticTypeData, Behaviour.LessThanCurrent)
         val hasAnswer = evaluationStatusRight.contains(evaluationStatusLeft, behaviour)
         val outsideAtl = dataBridge.outsideAtl(rhs)
         if (outsideAtl || behaviour == Behaviour.LessThanCurrent) {
@@ -1071,25 +1118,26 @@ final class RealCalculator(
         } else hasAnswer.exists(_ == true) :: Nil
 
       case In(expr, dataSource) =>
-        evalIn(expr, dataSource, staticTypeData, behaviour)
+        evalIn(expr, scope, dataSource, staticTypeData, behaviour)
       case IsLogin(loginInfo) => evalIsLogin(loginInfo) :: Nil
     }
 
   private def evalDateExpr(
     dateExpr: DateExpr,
+    scope: ExprScope,
     staticTypeData: StaticTypeData,
     behaviour: Behaviour
   ): EvaluationStatus =
     dateExpr match {
       case DateValueExpr(value) =>
         EvaluationStatus.DateResult.mkDate(value.toLocalDate(evaluationContext.formStartDate))
-      case DateFormCtxVar(formCtx) => evalExpr(formCtx, behaviour)
+      case DateFormCtxVar(formCtx) => evalExpr(formCtx, scope, behaviour)
       case DateExprWithOffset(dExpr, offset) =>
-        evalDateExpr(dExpr, staticTypeData, behaviour)
+        evalDateExpr(dExpr, scope, staticTypeData, behaviour)
           .mapDateResult(localDate => EvaluationStatus.DateResult.mkDate(DateExprEval.addOffset(localDate, offset)))
 
       case HmrcTaxPeriodCtx(FormCtx(formComponentId), hmrcTaxPeriodInfo) =>
-        evalExpr(FormCtx(formComponentId), staticTypeData, behaviour) match {
+        evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour) match {
           case EvaluationStatus.StringResult(period) =>
             val maybeObligationDetail: Option[ObligationDetail] =
               evaluationContext.thirdPartyData.obligations.findByFcPeriodKey(formComponentId, period)
@@ -1110,17 +1158,17 @@ final class RealCalculator(
         val drId = dataBridge.liftDataRetrieveId(dataRetrieveId)
         DateExprEval.evalDataRetrieveDate(drId, attribute, evaluationContext)
       case DateIfElse(cond, field1, field2) =>
-        evalBooleanExpr(cond, staticTypeData, behaviour) match {
+        evalBooleanExpr(cond, scope, staticTypeData, behaviour) match {
           case cond :: Nil =>
             if (cond)
-              evalDateExpr(field1, staticTypeData, behaviour)
+              evalDateExpr(field1, scope, staticTypeData, behaviour)
             else
-              evalDateExpr(field2, staticTypeData, behaviour)
+              evalDateExpr(field2, scope, staticTypeData, behaviour)
           case conds =>
             EvaluationStatus.ListResult(conds.zipWithIndex.map { case (cond, index) =>
               val expr = if (cond) field1 else field2
 
-              evalDateExpr(expr, staticTypeData, behaviour) match {
+              evalDateExpr(expr, scope, staticTypeData, behaviour) match {
                 case EvaluationStatus.ListResult(list) => list(index)
                 case otherwise                         => otherwise
               }
@@ -1128,19 +1176,20 @@ final class RealCalculator(
         }
 
       case DateOrElse(field1, field2) =>
-        evalDateExpr(field1, staticTypeData, behaviour) match {
-          case EvaluationStatus.Hidden | EvaluationStatus.Empty => evalDateExpr(field2, staticTypeData, behaviour)
-          case otherwise                                        => otherwise
+        evalDateExpr(field1, scope, staticTypeData, behaviour) match {
+          case EvaluationStatus.Hidden | EvaluationStatus.Empty =>
+            evalDateExpr(field2, scope, staticTypeData, behaviour)
+          case otherwise => otherwise
         }
       case DateConstructExpr(dateExpr, expr) =>
-        val der: EvaluationStatus = evalDateExpr(dateExpr, staticTypeData, behaviour)
-        val er: EvaluationStatus = evalExpr(expr, behaviour)
+        val der: EvaluationStatus = evalDateExpr(dateExpr, scope, staticTypeData, behaviour)
+        val er: EvaluationStatus = evalExpr(expr, scope, behaviour)
         DateExprEval.evalDateConstructExpr(der, er)
       case EarliestOf(exprs) =>
-        val evaluationStatuses = exprs.map(expr => evalDateExpr(expr, staticTypeData, behaviour))
+        val evaluationStatuses = exprs.map(expr => evalDateExpr(expr, scope, staticTypeData, behaviour))
         earliestOf(evaluationStatuses)
       case LatestOf(exprs) =>
-        val evaluationStatuses = exprs.map(expr => evalDateExpr(expr, staticTypeData, behaviour))
+        val evaluationStatuses = exprs.map(expr => evalDateExpr(expr, scope, staticTypeData, behaviour))
         latestOf(evaluationStatuses)
     }
 }

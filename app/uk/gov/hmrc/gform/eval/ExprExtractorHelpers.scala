@@ -21,12 +21,13 @@ import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Expr, FormComponentId }
 
 trait ExprExtractorHelpers {
 
-  def fromSmartStrings(smartStrings: SmartString*): List[Expr] = smartStrings.toList.flatMap(_.allInterpolations)
+  def fromSmartStrings(smartStrings: SmartString*): List[Expr] =
+    smartStrings.toList.flatMap(_.allInterpolations.map(_.expr))
 
   def fromOptionF[A](option: Option[A])(f: A => List[Expr]): List[Expr] = option.fold(List.empty[Expr])(f)
 
   private def fromOption(maybeSmartString: Option[SmartString]): List[Expr] =
-    fromOptionF[SmartString](maybeSmartString)(_.allInterpolations)
+    fromOptionF[SmartString](maybeSmartString)(_.allInterpolations.map(_.expr))
 
   def fromOption(maybeSmartStrings: Option[SmartString]*): List[Expr] = maybeSmartStrings.toList.flatMap(fromOption)
 

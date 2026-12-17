@@ -18,12 +18,12 @@ package uk.gov.hmrc.gform.sharedmodel
 
 import play.api.libs.json.{ Format, Json, OFormat }
 import uk.gov.hmrc.gform.models.ExpandUtils
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BooleanExpr, Expr, FormComponentId }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ FormComponentId, ScopedBooleanExpr, ScopedExpr }
 import julienrf.json.derived
 
 import java.text.MessageFormat
 
-case class SmartStringInternal(localised: LocalisedString, interpolations: List[Expr]) {
+case class SmartStringInternal(localised: LocalisedString, interpolations: List[ScopedExpr]) {
   def replace(toReplace: String, replaceWith: String): SmartStringInternal =
     copy(localised = localised.replace(toReplace, replaceWith))
 
@@ -50,21 +50,24 @@ sealed trait SmartString {
       case r: SmartString.SmartStringCond => g(r)
     }
 
-  private def resolvedInternal(resolver: BooleanExpr => Boolean) = fold[SmartStringInternal](ssb => ssb.internal)(ssc =>
-    ssc.ifConditions.find { case (b, _) => resolver(b) }.map(_._2).getOrElse(ssc.elseCondition)
-  )
+  private def resolvedInternal(resolver: ScopedBooleanExpr => Boolean) =
+    fold[SmartStringInternal](ssb => ssb.internal)(ssc =>
+      ssc.ifConditions.find { case (b, _) => resolver(b) }.map(_._2).getOrElse(ssc.elseCondition)
+    )
 
   def expand(index: Int, baseIds: List[FormComponentId], baseDataRetrieveIds: List[DataRetrieveId]) =
     ExpandUtils.expandSmartString(this, index, baseIds, baseDataRetrieveIds)
 
   def expandDataRetrieve(index: Int) = ExpandUtils.expandDataRetrieve(this, index)
 
-  def updateInterpolations(f: Expr => Expr, g: BooleanExpr => BooleanExpr): SmartString =
+  def updateInterpolations(f: ScopedExpr => ScopedExpr, g: ScopedBooleanExpr => ScopedBooleanExpr): SmartString =
     fold[SmartString](ssb =>
       SmartString.SmartStringBase(ssb.internal.copy(interpolations = ssb.internal.interpolations.map(f)))
     )(ssc =>
       SmartString.SmartStringCond(
-        ssc.ifConditions.map { case (b, ssi) => (g(b), ssi.copy(interpolations = ssi.interpolations.map(f))) },
+        ssc.ifConditions.map { case (b, ssi) =>
+          (g(b), ssi.copy(interpolations = ssi.interpolations.map(f)))
+        },
         ssc.elseCondition.copy(interpolations = ssc.elseCondition.interpolations.map(f))
       )
     )
@@ -77,22 +80,23 @@ sealed trait SmartString {
       )
     )
 
-  def valueWithoutInterpolations(resolver: BooleanExpr => Boolean)(implicit l: LangADT): String = {
+  def valueWithoutInterpolations(resolver: ScopedBooleanExpr => Boolean)(implicit l: LangADT): String = {
     import scala.jdk.CollectionConverters._
     val internal = resolvedInternal(resolver)
     new MessageFormat(internal.rawValue(l)).format(internal.interpolations.map(_ => "").asJava.toArray)
   }
 
-  def isEmpty(resolver: BooleanExpr => Boolean)(implicit l: LangADT): Boolean = resolvedInternal(resolver).isEmpty
+  def isEmpty(resolver: ScopedBooleanExpr => Boolean)(implicit l: LangADT): Boolean = resolvedInternal(resolver).isEmpty
 
-  def interpolations(resolver: BooleanExpr => Boolean): List[Expr] = resolvedInternal(resolver).interpolations
-  def localised(resolver: BooleanExpr => Boolean): LocalisedString = resolvedInternal(resolver).localised
+  def interpolations(resolver: ScopedBooleanExpr => Boolean): List[ScopedExpr] =
+    resolvedInternal(resolver).interpolations
+  def localised(resolver: ScopedBooleanExpr => Boolean): LocalisedString = resolvedInternal(resolver).localised
 
-  def allInterpolations: List[Expr] = fold[List[Expr]](ssb => ssb.internal.interpolations)(ssc =>
+  def allInterpolations: List[ScopedExpr] = fold[List[ScopedExpr]](ssb => ssb.internal.interpolations)(ssc =>
     ssc.ifConditions.flatMap { case (_, ssi) => ssi.interpolations } ++ ssc.elseCondition.interpolations
   )
 
-  def rawValue(resolver: BooleanExpr => Boolean)(implicit l: LangADT): String =
+  def rawValue(resolver: ScopedBooleanExpr => Boolean)(implicit l: LangADT): String =
     resolvedInternal(resolver).rawValue(l)
 
   def rawDefaultValue(implicit l: LangADT): String = resolvedInternal(_ => false).rawValue(l)
@@ -110,8 +114,10 @@ sealed trait SmartString {
 object SmartString {
 
   case class SmartStringBase(internal: SmartStringInternal) extends SmartString
-  case class SmartStringCond(ifConditions: List[(BooleanExpr, SmartStringInternal)], elseCondition: SmartStringInternal)
-      extends SmartString
+  case class SmartStringCond(
+    ifConditions: List[(ScopedBooleanExpr, SmartStringInternal)],
+    elseCondition: SmartStringInternal
+  ) extends SmartString
 
   val empty: SmartString = SmartStringBase(SmartStringInternal(LocalisedString.empty, Nil))
 
@@ -119,7 +125,7 @@ object SmartString {
     SmartStringInternal(LocalisedString(Map(LangADT.En -> "", LangADT.Cy -> "")), Nil)
   )
 
-  def apply(localised: LocalisedString, interpolations: List[Expr]): SmartString =
+  def apply(localised: LocalisedString, interpolations: List[ScopedExpr]): SmartString =
     SmartStringBase(SmartStringInternal(localised, interpolations))
 
   implicit val smartStringFormat: OFormat[SmartString] = derived.oformat()

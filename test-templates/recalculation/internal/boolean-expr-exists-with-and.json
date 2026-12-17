@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "taxYear"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "taxYear"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherTaxYear"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherTaxYear"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -210,13 +238,22 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "Contains": {
-                      "multiValueField": {
-                        "formComponentId": "taxYear"
-                      },
-                      "value": {
-                        "Constant": {
-                          "value": "current"
+                    "expr": {
+                      "Contains": {
+                        "multiValueField": {
+                          "formComponentId": "taxYear"
+                        },
+                        "value": {
+                          "Constant": {
+                            "value": "current"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnotherTaxYear"
                         }
                       }
                     }
@@ -226,7 +263,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherTaxYear"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -328,7 +374,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherTaxYear"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -450,8 +505,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "statement"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "statement"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherStatement"
+                              }
+                            }
                           }
                         }
                       ]
@@ -462,33 +526,42 @@
             },
             "includeIf": {
               "booleanExpr": {
-                "Exists": {
-                  "booleanExpr": {
-                    "And": {
-                      "left": {
-                        "Contains": {
-                          "multiValueField": {
-                            "formComponentId": "taxYear"
-                          },
-                          "value": {
-                            "Constant": {
-                              "value": "current"
+                "expr": {
+                  "Exists": {
+                    "booleanExpr": {
+                      "And": {
+                        "left": {
+                          "Contains": {
+                            "multiValueField": {
+                              "formComponentId": "taxYear"
+                            },
+                            "value": {
+                              "Constant": {
+                                "value": "current"
+                              }
                             }
                           }
-                        }
-                      },
-                      "right": {
-                        "Contains": {
-                          "multiValueField": {
-                            "formComponentId": "canCook"
-                          },
-                          "value": {
-                            "Constant": {
-                              "value": "yes"
+                        },
+                        "right": {
+                          "Contains": {
+                            "multiValueField": {
+                              "formComponentId": "canCook"
+                            },
+                            "value": {
+                              "Constant": {
+                                "value": "yes"
+                              }
                             }
                           }
                         }
                       }
+                    }
+                  }
+                },
+                "scope": {
+                  "InAddToList": {
+                    "id": {
+                      "formComponentId": "addAnotherStatement"
                     }
                   }
                 }
@@ -510,7 +583,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherStatement"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -543,7 +625,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherStatement"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -566,7 +657,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherStatement"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,

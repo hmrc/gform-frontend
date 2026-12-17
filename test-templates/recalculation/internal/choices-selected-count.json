@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -83,8 +93,17 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "employer"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "employer"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherEmployer"
+                              }
+                            }
                           }
                         }
                       ]
@@ -109,7 +128,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnotherEmployer"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -142,7 +170,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnotherEmployer"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -165,7 +202,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnotherEmployer"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -287,18 +333,45 @@
                       },
                       "interpolations": [
                         {
-                          "FormCtx": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "FormCtx": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "CountSelectedChoices": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "CountSelectedChoices": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "ChoicesSelected": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "ChoicesSelected": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -327,13 +400,31 @@
                       },
                       "interpolations": [
                         {
-                          "CountSelectedChoices": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "CountSelectedChoices": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         },
                         {
-                          "ChoicesSelected": {
-                            "formComponentId": "typeOfIncome"
+                          "expr": {
+                            "ChoicesSelected": {
+                              "formComponentId": "typeOfIncome"
+                            }
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
                           }
                         }
                       ]
@@ -344,7 +435,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -377,8 +477,17 @@
                                     },
                                     "interpolations": [
                                       {
-                                        "FormCtx": {
-                                          "formComponentId": "employer"
+                                        "expr": {
+                                          "FormCtx": {
+                                            "formComponentId": "employer"
+                                          }
+                                        },
+                                        "scope": {
+                                          "InAddToList": {
+                                            "id": {
+                                              "formComponentId": "addAnother"
+                                            }
+                                          }
                                         }
                                       }
                                     ]
@@ -463,7 +572,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -495,13 +613,31 @@
                               },
                               "interpolations": [
                                 {
-                                  "CountSelectedChoices": {
-                                    "formComponentId": "typeOfIncome"
+                                  "expr": {
+                                    "CountSelectedChoices": {
+                                      "formComponentId": "typeOfIncome"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 },
                                 {
-                                  "ChoicesSelected": {
-                                    "formComponentId": "typeOfIncome"
+                                  "expr": {
+                                    "ChoicesSelected": {
+                                      "formComponentId": "typeOfIncome"
+                                    }
+                                  },
+                                  "scope": {
+                                    "InAddToList": {
+                                      "id": {
+                                        "formComponentId": "addAnother"
+                                      }
+                                    }
                                   }
                                 }
                               ]
@@ -528,15 +664,24 @@
                 },
                 "includeIf": {
                   "booleanExpr": {
-                    "GreaterThan": {
-                      "left": {
-                        "CountSelectedChoices": {
-                          "formComponentId": "typeOfIncome"
+                    "expr": {
+                      "GreaterThan": {
+                        "left": {
+                          "CountSelectedChoices": {
+                            "formComponentId": "typeOfIncome"
+                          }
+                        },
+                        "right": {
+                          "Constant": {
+                            "value": "4"
+                          }
                         }
-                      },
-                      "right": {
-                        "Constant": {
-                          "value": "4"
+                      }
+                    },
+                    "scope": {
+                      "InAddToList": {
+                        "id": {
+                          "formComponentId": "addAnother"
                         }
                       }
                     }
@@ -546,7 +691,16 @@
                   {
                     "mandatory": {
                       "booleanExpr": {
-                        "IsTrue": {}
+                        "expr": {
+                          "IsTrue": {}
+                        },
+                        "scope": {
+                          "InAddToList": {
+                            "id": {
+                              "formComponentId": "addAnother"
+                            }
+                          }
+                        }
                       }
                     },
                     "notPII": false,
@@ -579,7 +733,16 @@
                           "IsNotUpperCase": {}
                         },
                         "value": {
-                          "Value": {}
+                          "expr": {
+                            "Value": {}
+                          },
+                          "scope": {
+                            "InAddToList": {
+                              "id": {
+                                "formComponentId": "addAnother"
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -602,7 +765,16 @@
             "addAnotherQuestion": {
               "mandatory": {
                 "booleanExpr": {
-                  "IsTrue": {}
+                  "expr": {
+                    "IsTrue": {}
+                  },
+                  "scope": {
+                    "InAddToList": {
+                      "id": {
+                        "formComponentId": "addAnother"
+                      }
+                    }
+                  }
                 }
               },
               "notPII": false,
@@ -719,7 +891,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -752,7 +929,12 @@
                         "IsNotUpperCase": {}
                       },
                       "value": {
-                        "Value": {}
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
                       }
                     }
                   },
@@ -762,7 +944,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -794,13 +981,23 @@
                             },
                             "interpolations": [
                               {
-                                "CountSelectedChoices": {
-                                  "formComponentId": "typeOfIncome"
+                                "expr": {
+                                  "CountSelectedChoices": {
+                                    "formComponentId": "typeOfIncome"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               },
                               {
-                                "ChoicesSelected": {
-                                  "formComponentId": "typeOfIncome"
+                                "expr": {
+                                  "ChoicesSelected": {
+                                    "formComponentId": "typeOfIncome"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
                                 }
                               }
                             ]

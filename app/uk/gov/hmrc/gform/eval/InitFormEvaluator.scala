@@ -44,7 +44,7 @@ case class InitFormEvaluator(
   def evalIncludeIf(includeIf: IncludeIf)(implicit
     messages: Messages
   ): Boolean =
-    evalBooleanExpr(includeIf.booleanExpr)
+    evalBooleanExpr(includeIf.booleanExpr.expr)
 
   val now: LocalDate = LocalDate.now()
 
@@ -115,12 +115,12 @@ case class InitFormEvaluator(
   ): DataRetrieve.Request = {
     val evaluatedParams = dataRetrieve.params.map {
       case DataRetrieve.ParamExpr(DataRetrieve.Parameter(name, _, _), expr) =>
-        name -> evalExpr(expr)
+        name -> evalExpr(expr.expr)
     }
 
     val jsonObjects: List[JsObject] = dataRetrieve.params.map {
       case DataRetrieve.ParamExpr(DataRetrieve.Parameter(name, path, tpe), expr) =>
-        val value = evalExpr(expr)
+        val value = evalExpr(expr.expr)
 
         val leafValue = Json.obj(name -> JsString(value))
         path.foldLeft(leafValue) { case (acc, path) =>

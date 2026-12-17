@@ -138,7 +138,9 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
         OptionData.ValueBased(
           uk.gov.hmrc.gform.Helpers.toSmartString(s"Approval type $optionNumber"),
           None,
-          if (optionCount == 3 && optionNumber > 1) Some(IncludeIf(IsFalse)) else None,
+          if (optionCount == 3 && optionNumber > 1)
+            Some(IncludeIf(ScopedBooleanExpr.normal(IsFalse)))
+          else None,
           None,
           OptionDataValue.StringBased(s"type$optionNumber"),
           None,
@@ -188,7 +190,7 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
 
   "renderSection" should "render text field with TelephoneNumber constraint as input field with type='tel'" in new TestFixture {
 
-    lazy val phoneNumberField = mkFormComponent("phoneNumber", Text(TelephoneNumber, Value))
+    lazy val phoneNumberField = mkFormComponent("phoneNumber", Text(TelephoneNumber, ScopedExpr.normal(Value)))
 
     override lazy val form: Form =
       buildForm(
@@ -230,7 +232,8 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
 
   it should "render text field with given labelsize" in new TestFixture {
 
-    lazy val textField = mkFormComponentWithLabelSize("st", Text(ShortText.default, Value), Some(Medium))
+    lazy val textField =
+      mkFormComponentWithLabelSize("st", Text(ShortText.default, ScopedExpr.normal(Value)), Some(Medium))
 
     override lazy val form: Form =
       buildForm(
@@ -271,7 +274,8 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
 
   it should "render section without Save and come back later button for draftRetrievalMethod is NotPermitted " in new TestFixture {
 
-    lazy val textField = mkFormComponentWithLabelSize("st", Text(ShortText.default, Value), Some(Medium))
+    lazy val textField =
+      mkFormComponentWithLabelSize("st", Text(ShortText.default, ScopedExpr.normal(Value)), Some(Medium))
 
     override lazy val form: Form =
       buildForm(
@@ -376,9 +380,9 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
 
     lazy val fields: List[FormComponent] =
       List(firstId, secondId, "unrelated").zip(constraints).map { case (id, constraint) =>
-        mkFormComponent(id, Text(constraint, Value)).copy(
+        mkFormComponent(id, Text(constraint, ScopedExpr.normal(Value))).copy(
           mandatory = Mandatory.True,
-          includeIf = if (hideSecond && id == secondId) Some(IncludeIf(IsFalse)) else None
+          includeIf = if (hideSecond && id == secondId) Some(IncludeIf(ScopedBooleanExpr.normal(IsFalse))) else None
         )
       }
     override lazy val form: Form = buildForm(
@@ -395,7 +399,11 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
               Some(
                 NonEmptyList(
                   PageValidator(
-                    ValidIf(Equals(FormCtx(FormComponentId(firstId)), FormCtx(FormComponentId(secondId)))),
+                    ValidIf(
+                      ScopedBooleanExpr.normal(
+                        Equals(FormCtx(FormComponentId(firstId)), FormCtx(FormComponentId(secondId)))
+                      )
+                    ),
                     NonEmptyList.of(FormComponentId(secondId), FormComponentId(firstId)),
                     toSmartString("Bank Details", "Manylion banc"),
                     toSmartString("The values must match", "Rhaid cyfateb")
@@ -495,7 +503,9 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
     val validator = updated.validators.get.head
     validator.fieldIds shouldBe NonEmptyList.of(secondId, firstId).map(id => FormComponentId(id).withIndex(2))
     validator.validIf shouldBe ValidIf(
-      Equals(FormCtx(FormComponentId(firstId).withIndex(2)), FormCtx(FormComponentId(secondId).withIndex(2)))
+      ScopedBooleanExpr.normal(
+        Equals(FormCtx(FormComponentId(firstId).withIndex(2)), FormCtx(FormComponentId(secondId).withIndex(2)))
+      )
     )
   }
 
@@ -503,11 +513,13 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
     override def values: List[String] = List("one", "two", "three", "four")
     override lazy val fields: List[FormComponent] =
       List(firstId, secondId, "unrelated", "fourth").map(id =>
-        mkFormComponent(id, Text(TextConstraint.default, Value)).copy(mandatory = Mandatory.True)
+        mkFormComponent(id, Text(TextConstraint.default, ScopedExpr.normal(Value))).copy(mandatory = Mandatory.True)
       )
     override def extraValidators: List[PageValidator] = List(
       PageValidator(
-        ValidIf(Equals(FormCtx(FormComponentId("unrelated")), FormCtx(FormComponentId("fourth")))),
+        ValidIf(
+          ScopedBooleanExpr.normal(Equals(FormCtx(FormComponentId("unrelated")), FormCtx(FormComponentId("fourth"))))
+        ),
         NonEmptyList.of(FormComponentId("unrelated"), FormComponentId("fourth")),
         toSmartString("Aria label"),
         toSmartString("The other values must match")
@@ -640,7 +652,7 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
       List(
         PageError(
           PageValidator(
-            ValidIf(IsTrue),
+            ValidIf(ScopedBooleanExpr.normal(IsTrue)),
             NonEmptyList.of(FormComponentId("address"), FormComponentId("reference")),
             toSmartString("Aria label"),
             toSmartString("Check both answers")
@@ -747,27 +759,36 @@ class SectionRenderingServiceSpec extends Spec with ArgumentMatchersSugar with I
     val table = org.scalatest.prop.Tables.Table(
       ("formComponent", "expected"),
       (
-        mkFormComponent("phoneNumber", Text(TelephoneNumber, Value)),
+        mkFormComponent("phoneNumber", Text(TelephoneNumber, ScopedExpr.normal(Value))),
         "input[id=phoneNumber][type=tel][autocomplete=tel]"
       ),
       (
-        mkFormComponent("email", Text(Email, Value)),
+        mkFormComponent("email", Text(Email, ScopedExpr.normal(Value))),
         "input[id=email][type=email][autocomplete=email][spellcheck=false]"
       ),
       (
-        mkFormComponent("email", Text(emailVerifiedBy, Value)),
+        mkFormComponent("email", Text(emailVerifiedBy, ScopedExpr.normal(Value))),
         "input[id=email][type=email][autocomplete=email][spellcheck=false]"
       ),
       (
-        mkFormComponent("forename", Text(TextConstraint.default, Value, autoComplete = Some(GivenName))),
+        mkFormComponent(
+          "forename",
+          Text(TextConstraint.default, ScopedExpr.normal(Value), autoComplete = Some(GivenName))
+        ),
         "input[id=forename][type=text][autocomplete=given-name][spellcheck=false]"
       ),
       (
-        mkFormComponent("surname", Text(TextConstraint.default, Value, autoComplete = Some(FamilyName))),
+        mkFormComponent(
+          "surname",
+          Text(TextConstraint.default, ScopedExpr.normal(Value), autoComplete = Some(FamilyName))
+        ),
         "input[id=surname][type=text][autocomplete=family-name][spellcheck=false]"
       ),
       (
-        mkFormComponent("org", Text(TextConstraint.default, Value, autoComplete = Some(Organization))),
+        mkFormComponent(
+          "org",
+          Text(TextConstraint.default, ScopedExpr.normal(Value), autoComplete = Some(Organization))
+        ),
         "input[id=org][type=text][autocomplete=organization][spellcheck=false]"
       )
     )

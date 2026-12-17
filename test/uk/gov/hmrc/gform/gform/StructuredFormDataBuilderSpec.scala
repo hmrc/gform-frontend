@@ -1500,17 +1500,17 @@ class StructuredFormDataBuilderSpec
         None,
         validators = None
       ),
-      Constant(repeats.toString)
+      ScopedExpr.normal(Constant(repeats.toString))
     )
 
   def createAddToListSection(addAnotherQuestionName: String, fields: List[FormComponent]*): Section =
     mkAddToListSection(addAnotherQuestionName, None, fields: _*)
 
   def createNonGroupField(id: String): FormComponent =
-    createFormComponent(id, Text(TextConstraint.default, Value))
+    createFormComponent(id, Text(TextConstraint.default, ScopedExpr.normal(Value)))
 
   def createLookupField(id: String): FormComponent =
-    createFormComponent(id, Text(Lookup(Register.Origin, None), Value))
+    createFormComponent(id, Text(Lookup(Register.Origin, None), ScopedExpr.normal(Value)))
 
   def createPostcodeLookupField(id: String): FormComponent =
     createFormComponent(id, PostcodeLookup(None, None, None))

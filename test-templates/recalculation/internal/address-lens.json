@@ -37,17 +37,27 @@
           },
           "interpolations": [
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             },
             {
-              "LinkCtx": {
-                "link": {
-                  "PrintSummaryPdf": {}
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
                 }
+              },
+              "scope": {
+                "Normal": {}
               }
             }
           ]
@@ -78,7 +88,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -124,7 +139,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -170,7 +190,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -220,7 +245,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -271,7 +301,12 @@
                 {
                   "mandatory": {
                     "booleanExpr": {
-                      "IsTrue": {}
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
                     }
                   },
                   "notPII": false,
@@ -313,11 +348,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookup",
-                                        "detail": {
-                                          "Line1": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookup",
+                                          "detail": {
+                                            "Line1": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -346,11 +386,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookup",
-                                        "detail": {
-                                          "Line2": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookup",
+                                          "detail": {
+                                            "Line2": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -379,11 +424,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookup",
-                                        "detail": {
-                                          "Line3": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookup",
+                                          "detail": {
+                                            "Line3": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -412,11 +462,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookup",
-                                        "detail": {
-                                          "Line4": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookup",
+                                          "detail": {
+                                            "Line4": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -445,11 +500,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookup",
-                                        "detail": {
-                                          "Postcode": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookup",
+                                          "detail": {
+                                            "Postcode": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -478,11 +538,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookup",
-                                        "detail": {
-                                          "Country": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookup",
+                                          "detail": {
+                                            "Country": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -511,11 +576,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookupManual",
-                                        "detail": {
-                                          "Line1": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookupManual",
+                                          "detail": {
+                                            "Line1": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -544,11 +614,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookupManual",
-                                        "detail": {
-                                          "Line2": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookupManual",
+                                          "detail": {
+                                            "Line2": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -577,11 +652,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookupManual",
-                                        "detail": {
-                                          "Line3": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookupManual",
+                                          "detail": {
+                                            "Line3": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -610,11 +690,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookupManual",
-                                        "detail": {
-                                          "Line4": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookupManual",
+                                          "detail": {
+                                            "Line4": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -643,11 +728,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookupManual",
-                                        "detail": {
-                                          "Postcode": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookupManual",
+                                          "detail": {
+                                            "Postcode": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -676,11 +766,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "postcodeLookupManual",
-                                        "detail": {
-                                          "Country": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "postcodeLookupManual",
+                                          "detail": {
+                                            "Country": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -709,11 +804,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "address",
-                                        "detail": {
-                                          "Line1": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "address",
+                                          "detail": {
+                                            "Line1": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -742,11 +842,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "address",
-                                        "detail": {
-                                          "Line2": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "address",
+                                          "detail": {
+                                            "Line2": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -775,11 +880,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "address",
-                                        "detail": {
-                                          "Line3": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "address",
+                                          "detail": {
+                                            "Line3": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -808,11 +918,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "address",
-                                        "detail": {
-                                          "Line4": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "address",
+                                          "detail": {
+                                            "Line4": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -841,11 +956,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "address",
-                                        "detail": {
-                                          "Postcode": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "address",
+                                          "detail": {
+                                            "Postcode": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -874,11 +994,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "address",
-                                        "detail": {
-                                          "Country": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "address",
+                                          "detail": {
+                                            "Country": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -907,11 +1032,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "overseasAddress",
-                                        "detail": {
-                                          "Line1": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "overseasAddress",
+                                          "detail": {
+                                            "Line1": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -940,11 +1070,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "overseasAddress",
-                                        "detail": {
-                                          "Line2": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "overseasAddress",
+                                          "detail": {
+                                            "Line2": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -973,11 +1108,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "overseasAddress",
-                                        "detail": {
-                                          "Line3": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "overseasAddress",
+                                          "detail": {
+                                            "Line3": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -1006,11 +1146,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "overseasAddress",
-                                        "detail": {
-                                          "Line4": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "overseasAddress",
+                                          "detail": {
+                                            "Line4": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -1039,11 +1184,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "overseasAddress",
-                                        "detail": {
-                                          "Postcode": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "overseasAddress",
+                                          "detail": {
+                                            "Postcode": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -1072,11 +1222,16 @@
                                   },
                                   "interpolations": [
                                     {
-                                      "AddressLens": {
-                                        "formComponentId": "overseasAddress",
-                                        "detail": {
-                                          "Country": {}
+                                      "expr": {
+                                        "AddressLens": {
+                                          "formComponentId": "overseasAddress",
+                                          "detail": {
+                                            "Country": {}
+                                          }
                                         }
+                                      },
+                                      "scope": {
+                                        "Normal": {}
                                       }
                                     }
                                   ]
@@ -1088,7 +1243,12 @@
                       ],
                       "displayInSummary": {
                         "booleanExpression": {
-                          "IsFalse": {}
+                          "expr": {
+                            "IsFalse": {}
+                          },
+                          "scope": {
+                            "Normal": {}
+                          }
                         }
                       }
                     }
