@@ -166,7 +166,8 @@ case class AcknowledgementSection(
   instructionPdf: Option[PdfCxt],
   displayFeedbackLink: Boolean,
   noPIITitle: Option[SmartString],
-  showBanner: Boolean
+  showBanner: Boolean,
+  htmlReceiptHeader: Option[SmartString]
 ) {
 
   def toSection = Section.NonRepeatingPage(toPage)

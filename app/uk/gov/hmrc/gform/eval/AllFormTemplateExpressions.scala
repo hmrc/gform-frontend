@@ -101,7 +101,8 @@ object AllFormTemplateExpressions extends ExprExtractorHelpers {
         toPlainExprs(destinations.toList.flatMap(fromDestination))
       def fromDeclarationSection(declaration: DeclarationSection): List[ExprMetadata] = fromPage(declaration.toPage)
       def fromAcknowledgementSection(acknowledgement: AcknowledgementSection): List[ExprMetadata] =
-        fromPage(acknowledgement.toPage)
+        fromPage(acknowledgement.toPage) ++
+          toPlainExprs(fromSmartStrings(acknowledgement.htmlReceiptHeader.toList: _*))
 
       fromDestinations(destinationList.destinations) ++
         destinationList.declarationSection.toList.flatMap(fromDeclarationSection) ++

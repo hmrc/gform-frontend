@@ -31,7 +31,8 @@
 
 @(
     extraInfoSummary: ExtraInfoSummary,
-    maybeSubmissionDetails: Option[SubmissionDetails]
+    maybeSubmissionDetails: Option[SubmissionDetails],
+    htmlReceiptHeader: Option[SmartString]
 )(implicit request: Request[_], messages: Messages, l: LangADT, sse: SmartStringEvaluator)
 
 <style>
@@ -57,8 +58,12 @@
     contentBlock: Html => fullMainContent(contentBlock)
 }
 
+@title = @{
+   htmlReceiptHeader.fold(messages("submission.receipt"))(_.value())
+}
+
 @main_template(
-  title = messages("submission.receipt"),
+  title = title,
   caption = caption,
   formTemplate = formTemplate,
   frontendAppConfig = frontendAppConfig,
@@ -70,7 +75,7 @@
 
     @fullMainContent {
         @hmrcPageHeading(PageHeading(
-            text = messages("submission.receipt"),
+            text = title,
             headingClasses = Some("govuk-heading-l"),
             language = Some(l.langADTToString)
         ))
