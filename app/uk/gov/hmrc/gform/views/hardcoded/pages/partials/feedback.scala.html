@@ -17,12 +17,11 @@
 @import uk.gov.hmrc.gform.sharedmodel.formtemplate.FormTemplate
 
 @(
-  formTemplate: FormTemplate,
-  headingClass: String = "govuk-heading-m"
+  formTemplate: FormTemplate
 )(implicit messages: Messages)
 
 @if(formTemplate.destinations.displayFeedbackLink) {
-  <h2 class="@headingClass">
+  <h2 class="govuk-heading-m">
     @messages("ack.beforeYouGo")
   </h2>
 
