@@ -90,18 +90,20 @@ class ExprUpdater(
       NumberedListChoicesSelected(expandFcId(formComponentId), insideAtl)
     case BulletedListChoicesSelected(formComponentId, insideAtl) =>
       BulletedListChoicesSelected(expandFcId(formComponentId), insideAtl)
-    case StringOps(expr, stringFnc)                   => StringOps(expandExpr(expr), stringFnc)
-    case Concat(exprs)                                => Concat(exprs.map(expandExpr))
-    case CountryOfItmpAddress                         => expr
-    case ChoicesRevealedField(formComponentId)        => ChoicesRevealedField(expandFcId(formComponentId))
-    case ChoicesSelected(formComponentId)             => ChoicesSelected(expandFcId(formComponentId))
-    case ChoicesAvailable(formComponentId, insideAtl) => ChoicesAvailable(expandFcId(formComponentId), insideAtl)
-    case LastOption(formComponentId)                  => LastOption(expandFcId(formComponentId))
-    case CountSelectedChoices(formComponentId)        => CountSelectedChoices(expandFcId(formComponentId))
-    case ChoicesCount(formComponentId)                => ChoicesCount(expandFcId(formComponentId))
-    case TaskStatus(_)                                => expr
-    case LookupOps(expr, lookupFnc)                   => LookupOps(expandExpr(expr), lookupFnc)
-    case DisplayAsEntered(formComponentId)            => DisplayAsEntered(expandFcId(formComponentId))
+    case StringOps(expr, stringFnc)                    => StringOps(expandExpr(expr), stringFnc)
+    case Concat(exprs)                                 => Concat(exprs.map(expandExpr))
+    case CountryOfItmpAddress                          => expr
+    case ChoicesRevealedField(formComponentId)         => ChoicesRevealedField(expandFcId(formComponentId))
+    case ChoicesSelected(formComponentId)              => ChoicesSelected(expandFcId(formComponentId))
+    case ChoicesAvailable(formComponentId, insideAtl)  => ChoicesAvailable(expandFcId(formComponentId), insideAtl)
+    case LastOption(formComponentId)                   => LastOption(expandFcId(formComponentId))
+    case CountSelectedChoices(formComponentId)         => CountSelectedChoices(expandFcId(formComponentId))
+    case ChoicesCount(formComponentId)                 => ChoicesCount(expandFcId(formComponentId))
+    case TaskStatus(_)                                 => expr
+    case LookupOps(expr, lookupFnc)                    => LookupOps(expandExpr(expr), lookupFnc)
+    case DisplayAsEntered(formComponentId)             => DisplayAsEntered(expandFcId(formComponentId))
+    case SpreadsheetColumnCtx(formComponentId, column) => SpreadsheetColumnCtx(expandFcId(formComponentId), column)
+    case CountIf(formComponentId, cond)                => CountIf(expandFcId(formComponentId), beUpdater(cond))
   }
 
   private def expandDateFunc(dateFunc: DateProjection): DateProjection = dateFunc match {
@@ -112,11 +114,12 @@ class ExprUpdater(
   }
 
   private def expandDateExpr(dateExpr: DateExpr): DateExpr = dateExpr match {
-    case DateFormCtxVar(formCtx)             => DateFormCtxVar(expandFormCtx(formCtx))
-    case DateExprWithOffset(dateExr, offset) => DateExprWithOffset(expandDateExpr(dateExr), offset)
-    case DateConstructExpr(dm, year)         => DateConstructExpr(expandDateExpr(dm), expandExpr(year))
-    case DataRetrieveDateCtx(id, attribute)  => DataRetrieveDateCtx(id.withIndex(index), attribute)
-    case otherwise                           => otherwise
+    case SpreadsheetColumnDateCtx(fcId, column) => SpreadsheetColumnDateCtx(expandFcId(fcId), column)
+    case DateFormCtxVar(formCtx)                => DateFormCtxVar(expandFormCtx(formCtx))
+    case DateExprWithOffset(dateExr, offset)    => DateExprWithOffset(expandDateExpr(dateExr), offset)
+    case DateConstructExpr(dm, year)            => DateConstructExpr(expandDateExpr(dm), expandExpr(year))
+    case DataRetrieveDateCtx(id, attribute)     => DataRetrieveDateCtx(id.withIndex(index), attribute)
+    case otherwise                              => otherwise
   }
 
   def expandFormCtx(formCtx: FormCtx): FormCtx = FormCtx(expandFcId(formCtx.formComponentId))

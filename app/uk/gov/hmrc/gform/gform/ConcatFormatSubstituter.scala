@@ -84,6 +84,8 @@ class ConcatFormatSubstituter(scope: ExprScope) {
         case e: TaskStatus                  => e
         case LookupOps(e, lookupFnc)        => LookupOps(substitute(substitutions, e), lookupFnc)
         case e: DisplayAsEntered            => e
+        case e: SpreadsheetColumnCtx        => e
+        case CountIf(fcId, cond)            => CountIf(fcId, cond(substitutions))
       }
     }
 
@@ -119,6 +121,7 @@ class ConcatFormatSubstituter(scope: ExprScope) {
     new Substituter[ConcatFormatSubstitutions, DateExpr] {
       override def substitute(substitutions: ConcatFormatSubstitutions, expr: DateExpr): DateExpr = expr match {
         case DateValueExpr(value)                         => DateValueExpr(value)
+        case d: SpreadsheetColumnDateCtx                  => d
         case DateFormCtxVar(formCtx)                      => DateFormCtxVar(formCtx)
         case DateExprWithOffset(dExpr, o)                 => DateExprWithOffset(substitute(substitutions, dExpr), o)
         case HmrcTaxPeriodCtx(formCtx, hmrcTaxPeriodInfo) => HmrcTaxPeriodCtx(formCtx, hmrcTaxPeriodInfo)

@@ -16,26 +16,26 @@
 
 package uk.gov.hmrc.gform.sharedmodel.formtemplate
 
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit.MINUTES
 import cats.Eq
 import cats.data.NonEmptyList
+import cats.implicits.catsSyntaxEq
 import julienrf.json.derived
 import play.api.i18n.Messages
 import play.api.libs.json._
-import uk.gov.hmrc.gform.bulkupload.ColumnIndex
-import uk.gov.hmrc.gform.eval.smartstring._
-import uk.gov.hmrc.gform.eval.smartstring.SmartStringEvaluator
+import uk.gov.hmrc.gform.bulkupload.ColumnId
+import uk.gov.hmrc.gform.eval.smartstring.{ SmartStringEvaluator, _ }
 import uk.gov.hmrc.gform.models.Atom
 import uk.gov.hmrc.gform.models.ids.{ IndexedComponentId, ModelComponentId }
 import uk.gov.hmrc.gform.models.optics.FormModelVisibilityOptics
-import uk.gov.hmrc.gform.sharedmodel.{ LocalisedString, SmartString, ValueClassFormat, VariadicFormData }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.DisplayWidth.DisplayWidth
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.KeyDisplayWidth.KeyDisplayWidth
 import uk.gov.hmrc.gform.sharedmodel.structuredform.{ FieldName, RoboticsXml, StructuredFormDataFieldNamePurpose }
+import uk.gov.hmrc.gform.sharedmodel.{ LocalisedString, SmartString, ValueClassFormat, VariadicFormData }
 import uk.gov.hmrc.gform.validation.{ FormFieldValidationResult, HtmlFieldId }
 
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit.MINUTES
 import scala.annotation.tailrec
 
 sealed trait MultiField {
@@ -750,14 +750,15 @@ object Button {
 case class BulkUpload(
   subjectForms: SubjectForms,
   spreadsheet: List[SpreadsheetColumn],
-  fileSizeLimit: Option[Int]
+  fileSizeLimit: Option[Int],
+  strict: Boolean
 ) extends ComponentType {
-  def columnFor(columnIndex: ColumnIndex): SpreadsheetColumn =
+  def columnFor(columnId: ColumnId): SpreadsheetColumn =
     spreadsheet
-      .lift(columnIndex.index)
+      .find(_.id === columnId.value)
       .getOrElse(
         throw new Exception(
-          s"Error when accessing spreadsheet column index: '${columnIndex.index}' only ${spreadsheet.size} columns present"
+          s"Error when accessing spreadsheet column id: '${columnId.value}' only ${spreadsheet.map(_.id).mkString(",")} columns present"
         )
       )
 }
@@ -778,6 +779,7 @@ object SubjectForms {
 }
 
 final case class SpreadsheetColumn(
+  id: String,
   title: String, // Handle only english spreadsheet
   mandatory: Boolean,
   role: Option[DataRole],
