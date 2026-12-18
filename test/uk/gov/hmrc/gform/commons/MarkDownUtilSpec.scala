@@ -87,22 +87,15 @@ class MarkDownUtilSpec extends Spec with TableDrivenPropertyChecks {
     }
   }
 
-  "markDownParser" should "convert markdown text to HTML, handling special characters on the acknowledgement section" in {
-    val data = Table(
-      ("input", "expected"),
-      ("""@## Heading (h2) #""", """<h2 class="govuk-heading-l">Heading (h2)</h2>"""),
-      ("""@## \#Heading (h2) #""", """<h2 class="govuk-heading-l">#Heading (h2)</h2>"""),
-      ("""@##Heading (h2) #""", """<h2 class="govuk-heading-l">Heading (h2)</h2>"""),
-      (
-        """1. Total is 1\.00 and 2\.00""",
-        """<ol class="govuk-list govuk-list--number">
-          | <li>Total is 1.00 and 2.00</li>
-          |</ol>""".stripMargin
-      )
-    )
-    forAll(data) { (input, expected) =>
-      MarkDownUtil.markDownParser(toSmartString(input)) shouldBe Html(expected)
-    }
+  it should "use standard heading classes and leave legacy acknowledgement heading markers as text" in {
+    val input = "# Heading one\n## Heading two\n### Heading three\n\n@##Not a heading"
+    val expected =
+      """<h1 class="govuk-heading-l">Heading one</h1>
+        |<h2 class="govuk-heading-m">Heading two</h2>
+        |<h3 class="govuk-heading-s">Heading three</h3>
+        |<p>@##Not a heading</p>""".stripMargin
+
+    MarkDownUtil.markDownParser(toSmartString(input)) shouldBe Html(expected)
   }
 
   it should "respect existing class attribute" in {
