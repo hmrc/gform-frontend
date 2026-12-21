@@ -28,11 +28,11 @@ emailAuth.error.invalidCode=Nodwch y cod o’r e-bost diweddaraf y gwnaethom ei 
 emailAuth.emailConfirmation=Cyfeiriad e-bost wedi’i gadarnhau
 emailAuth.email=gyfeiriad e-bost
 
-compositeAuth.title=Mewngofnodwch i ddefnyddio'r gwasanaeth hwn
-compositeAuth.ggContent=Mewngofnodwch i gyfrif i gwblhau'r ffurflen hon
+compositeAuth.title=Mewngofnodwch i ddefnyddio’r gwasanaeth hwn
+compositeAuth.ggContent=Mewngofnodwch i gyfrif i gwblhau’r ffurflen hon
 compositeAuth.emailContent=Mewngofnodi gyda’ch cyfeiriad e-bost
 compositeAuthSelection.error.required=Dewis sut rydych am fewngofnodi
-compositeAuth.error.notAvailable=Nid yw'r dudalen ar gael mwyach.
+compositeAuth.error.notAvailable=Nid yw’r dudalen ar gael mwyach.
 compositeAuth.error.notAvailable.linkText=Mae modd cael mynediad at y ffurflen yma.
 
 linkText.saveAndComeBackLater=Cadw a dod yn ôl yn hwyrach
@@ -430,13 +430,13 @@ file.remove=Tynnu
 file.delete.file=Dileu {0}
 file.error.generic=Nid oedd modd uwchlwytho’r ffeil. Uwchlwythwch ffeil wahanol.
 file.error.empty=Mae’r ffeil hon yn wag
-file.error.filename.too.long=Enw'r ffeil yn rhy hir
+file.error.filename.too.long=Enw’r ffeil yn rhy hir
 file.error.filename.invalid=Enw’r ffeil yn annilys
 file.error.invalid.extension=Rhaid i’r ffeil a uwchlwythwyd gael yr estyniad cywir o {0}
 file.error.size=Mae’r ffeil hon yn fwy na maint y ffeil fwyaf a ganiateir sef {0}MB
 file.error.type=Mae’n rhaid i’r ffeil dan sylw fod ar ffurf ${0}
 file.error.missing=Dewiswch {0}
-file.error.invalid.argument=Dewiswch {1}. Mae'n rhaid i'r ffeil fod ar ffurf {0}.
+file.error.invalid.argument=Dewiswch {1}. Mae’n rhaid i’r ffeil fod ar ffurf {0}.
 file.error.rejected=Mae’n rhaid i’r ffeil dan sylw fod ar ffurf ${0}
 file.uploaded=Wedi’i uwchlwytho
 file.fileuploaded=Ffeil wedi’i uwchlwytho
@@ -456,9 +456,9 @@ summary.label.optional=(dewisol)
 ack.title={0} wedi’i chyflwyno
 ack.submissionReference=Eich cyfeirnod yw
 ack.beforeYouGo=Cyn i chi fynd
-ack.feedbackText1=Mae'ch adborth yn ein helpu i wella ein gwasanaeth.
+ack.feedbackText1=Mae’ch adborth yn ein helpu i wella ein gwasanaeth.
 ack.feedbackLink=Llenwch ein harolwg
-ack.feedbackText2=i rannu'ch adborth ar y gwasanaeth.
+ack.feedbackText2=i rannu’ch adborth ar y gwasanaeth.
 
 # Access code start page
 accessCode.formAccessCodeForAgents=cod mynediad
@@ -540,7 +540,7 @@ button.print=Argraffu’r dudalen hon
 # Save4later
 save4later.saved.title=Cadwyd eich {0}
 save4later.weWillKeepYourAnswersFor=Byddwn yn cadw’ch atebion am {0} o ddiwrnodau
-save4later.retrieve=I barhau, bydd yn rhaid i chi fewngofnodi i'ch cyfrif eto.
+save4later.retrieve=I barhau, bydd yn rhaid i chi fewngofnodi i’ch cyfrif eto.
 save4later.youCan=Gallwch wneud y canlynol:
 save4later.delete=Dileu’r ffurflen hon a dechrau eto
 save4later.continue=Yn eich blaen gyda’r {0}
@@ -550,9 +550,9 @@ save4later.until=tan
 save4later.backTo=Yn ôl i
 save4later.weSavedYourAnswers=Gwnaethom gadw’ch atebion
 save4later.toContinueSignInWithEmail=I fynd yn eich blaen, mewngofnodwch eto a chadarnhewch eich cyfeiriad e-bost
-save4later.oneLoginChange1=Mae'r ffordd rydych chi'n mewngofnodi yn newid
+save4later.oneLoginChange1=Mae’r ffordd rydych chi’n mewngofnodi yn newid
 save4later.oneLoginChange2=Yn y dyfodol, byddwch yn mewngofnodi gan ddefnyddio GOV.UK One Login. Os nad oes gennych GOV.UK One Login eisoes, byddwch yn medru creu un.
-save4later.oneLoginChange3=Dylech ddefnyddio'r un cyfeiriad e-bost yr ydych yn ei ddefnyddio ar y ffurflen hon er mwyn creu GOV.UK One Login. Mae hyn fel eich bod yn cadw'r wybodaeth sy'n bodoli eisoes ar eich cyfrif.
+save4later.oneLoginChange3=Dylech ddefnyddio’r un cyfeiriad e-bost yr ydych yn ei ddefnyddio ar y ffurflen hon er mwyn creu GOV.UK One Login. Mae hyn fel eich bod yn cadw’r wybodaeth sy’n bodoli eisoes ar eich cyfrif.
 
 # Helper for grammatical order
 helper.order={1} {0}
