@@ -1,0 +1,66 @@
+{
+  "_id": "countif-atl",
+  "version": 1,
+  "formName": "gform",
+  "description": "",
+  "authConfig": {
+    "authModule": "anonymous"
+  },
+  "sections": [
+    {
+      "type": "addToList",
+      "title": "Employees",
+      "summaryName": "Employees",
+      "shortName": "Employee $n",
+      "summaryDescription": "${employeeName}",
+      "description": "${employeeName}",
+      "addAnotherQuestion": {
+        "id": "addAnotherEmployee",
+        "type": "choice",
+        "label": "Do you want to add another employee?",
+        "format": "yesno"
+      },
+      "pages": [
+        {
+          "title": "Employee $n",
+          "fields": [
+            {
+              "id": "employeeName",
+              "label": "Name",
+              "type": "text",
+              "format": "text"
+            },
+            {
+              "id": "employeeAge",
+              "label": "Age",
+              "type": "text",
+              "format": "positiveWholeNumber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Counts",
+      "fields": [
+        {
+          "id": "info",
+          "type": "info",
+          "label": "",
+          "infoText": "Bob over 50: ${countIf(employeeAge > 50 && employeeName = 'Bob')}, Over 50: ${countIf(employeeAge > 50)}",
+          "infoType": "noformat"
+        }
+      ]
+    }
+  ],
+  "acknowledgementSection": {
+    "fields": []
+  },
+  "destinations": [
+    {
+      "id": "transitionToSubmitted",
+      "type": "stateTransition",
+      "requiredState": "Submitted"
+    }
+  ]
+}

@@ -85,7 +85,7 @@ class ConcatFormatSubstituter(scope: ExprScope) {
         case LookupOps(e, lookupFnc)        => LookupOps(substitute(substitutions, e), lookupFnc)
         case e: DisplayAsEntered            => e
         case e: SpreadsheetColumnCtx        => e
-        case CountIf(fcId, cond)            => CountIf(fcId, cond(substitutions))
+        case CountIf(cond)                  => CountIf(cond(substitutions))
       }
     }
 

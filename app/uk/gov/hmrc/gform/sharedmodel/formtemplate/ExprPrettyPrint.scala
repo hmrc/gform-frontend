@@ -106,8 +106,8 @@ object ExprPrettyPrint {
     case TaskStatus(id)                     => s"TaskStatus of ${id.id}"
     case LookupOps(_, lookupFnc)            => lookupFnc.toString
     case DisplayAsEntered(_)                => "DisplayAsEntered"
-    case SpreadsheetColumnCtx(fcId, column) => "bulkUploadColumn(" + fcId.value + ", " + column + ")"
-    case CountIf(fcId, cond)                => "countIf(" + fcId.value + ", " + cond.prettyPrint + ")"
+    case SpreadsheetColumnCtx(fcId, column) => fcId.value + "." + column
+    case CountIf(cond)                      => "countIf(" + cond.prettyPrint + ")"
   }
 
   def prettyPrintItmpNameFocus(focus: ItmpNameFocus): String = focus match {

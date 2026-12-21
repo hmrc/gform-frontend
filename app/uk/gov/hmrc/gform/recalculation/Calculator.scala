@@ -22,7 +22,7 @@ import play.api.i18n.Messages
 import scala.collection.mutable
 import scala.util.Try
 import uk.gov.hmrc.gform.commons.{ BigDecimalUtil, NumberSetScale }
-import uk.gov.hmrc.gform.bulkupload.BulkUploadResult
+import uk.gov.hmrc.gform.bulkupload.{ BulkUploadConstant, BulkUploadResult }
 import uk.gov.hmrc.gform.eval.{ DataRetrieveEval, DateExprEval, ExprType, ExpressionResultWithTypeInfo, StaticTypeData }
 import uk.gov.hmrc.gform.gform.AuthContextPrepop
 import uk.gov.hmrc.gform.graph.processor.UserCtxEvaluatorProcessor
@@ -799,18 +799,52 @@ final class RealCalculator(
     EvaluationStatus.NumberResult(choicesAvailable)
   }
 
-  private def evalCountIf(formComponentId: FormComponentId, cond: BooleanExpr, scope: ExprScope): EvaluationStatus = {
-    val rows: List[Map[String, String]] =
-      evaluationContext.thirdPartyData.bulkUploadLookup
-        .flatMap(_.get(formComponentId))
-        .fold(List.empty[Map[String, String]]) {
-          case BulkUploadResult.Ok(data) => data
-          case BulkUploadResult.Error(_) => Nil
-        }
-
-    val count = rows.count(row => evalBooleanExpr(SpreadsheetRowSubstituter(formComponentId, row, cond), scope))
-    EvaluationStatus.NumberResult(count)
+  private def evalCountIf(
+    cond: BooleanExpr,
+    scope: ExprScope,
+    staticTypeData: StaticTypeData,
+    behaviour: Behaviour
+  ): EvaluationStatus = {
+    val res: List[Boolean] = evalBooleanExpr(cond, scope, staticTypeData, behaviour)
+    EvaluationStatus.NumberResult(res.filter(identity).size)
   }
+
+  private def bulkUploadRows(formComponentId: FormComponentId): List[Map[String, String]] =
+    evaluationContext.thirdPartyData.bulkUploadLookup
+      .flatMap(_.get(formComponentId))
+      .fold(List.empty[Map[String, String]]) {
+        case BulkUploadResult.Ok(data) => data
+        case BulkUploadResult.Error(_) => Nil
+      }
+
+  private def evalConstant(c: String, staticTypeData: StaticTypeData): EvaluationStatus =
+    staticTypeData.exprType match {
+      case ExprType.String => EvaluationStatus.StringResult(c)
+      case _ =>
+        if (c.trim.isEmpty)
+          EvaluationStatus.Empty
+        else
+          BigDecimalUtil.toBigDecimalOrString(c)
+    }
+
+  private def evalSpreadsheetColumn(
+    formComponentId: FormComponentId,
+    column: String,
+    staticTypeData: StaticTypeData
+  ): EvaluationStatus =
+    EvaluationStatus.ListResult(
+      bulkUploadRows(formComponentId).map(row => evalConstant(row.getOrElse(column, ""), staticTypeData))
+    )
+
+  private def evalSpreadsheetDateColumn(formComponentId: FormComponentId, column: String): EvaluationStatus =
+    EvaluationStatus.ListResult(
+      bulkUploadRows(formComponentId).map { row =>
+        row
+          .get(column)
+          .flatMap(cell => Try(LocalDate.parse(cell.trim, BulkUploadConstant.bulkUploadDateFormatter)).toOption)
+          .fold[EvaluationStatus](EvaluationStatus.Empty)(EvaluationStatus.DateResult.mkDate)
+      }
+    )
 
   private def evalLastOption(formComponentId: FormComponentId, exprScope: ExprScope): EvaluationStatus = {
     def renderLabel(label: SmartString): String = {
@@ -893,15 +927,7 @@ final class RealCalculator(
           EvaluationStatus.NumberResult(dateFunc.toValue(localDate))
         )
       case FormCtx(fcId) => dataBridge.evalFormCtx(fcId, behaviour)
-      case Constant(c) =>
-        staticTypeData.exprType match {
-          case ExprType.String => EvaluationStatus.StringResult(c)
-          case _ =>
-            if (c.trim.isEmpty)
-              EvaluationStatus.Empty
-            else
-              BigDecimalUtil.toBigDecimalOrString(c)
-        }
+      case Constant(c)   => evalConstant(c, staticTypeData)
       case IfElse(cond, expr1, expr2) =>
         evalIfElse(cond, scope, expr1, expr2, staticTypeData, behaviour)
       case Sum(expr) =>
@@ -938,13 +964,7 @@ final class RealCalculator(
           evaluationStatuses.map(_.stringRepresentation(staticTypeData, messages)).mkString("")
         )
       case Count(fcId) if metadata.componentTypeLookup.get(fcId.baseComponentId).exists(_.isInstanceOf[BulkUpload]) =>
-        val rows = evaluationContext.thirdPartyData.bulkUploadLookup
-          .flatMap(_.get(fcId))
-          .fold(List.empty[Map[String, String]]) {
-            case BulkUploadResult.Ok(data) => data
-            case BulkUploadResult.Error(_) => Nil
-          }
-        EvaluationStatus.NumberResult(rows.size)
+        EvaluationStatus.NumberResult(bulkUploadRows(fcId).size)
       case Count(fcId) =>
         val isMultiFileUpload = metadata.allMultiFileUploads(fcId.baseComponentId)
         val behaviour =
@@ -1052,8 +1072,9 @@ final class RealCalculator(
         evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case ChoicesRevealedField(formComponentId) => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
       case DisplayAsEntered(formComponentId)     => evalExpr(FormCtx(formComponentId), scope, staticTypeData, behaviour)
-      case CountIf(formComponentId, cond)        => evalCountIf(formComponentId, cond, scope)
-      case SpreadsheetColumnCtx(_, _)            => EvaluationStatus.Empty // Has meaning only inside CountIf
+      case CountIf(cond)                         => evalCountIf(cond, scope, staticTypeData, behaviour)
+      case SpreadsheetColumnCtx(formComponentId, column) =>
+        evalSpreadsheetColumn(formComponentId, column, staticTypeData)
       case Else(field1, field2) =>
         val l = evalExpr(field1, scope, staticTypeData, behaviour)
         val r = evalExpr(field2, scope, staticTypeData, behaviour)
@@ -1178,7 +1199,7 @@ final class RealCalculator(
               .getOrElse(EvaluationStatus.Empty)
           case _ => EvaluationStatus.Empty
         }
-      case SpreadsheetColumnDateCtx(_, _) => EvaluationStatus.Empty // Has meaning only inside CountIf
+      case SpreadsheetColumnDateCtx(formComponentId, column) => evalSpreadsheetDateColumn(formComponentId, column)
       case DataRetrieveDateCtx(dataRetrieveId, attribute) =>
         val drId = dataBridge.liftDataRetrieveId(dataRetrieveId)
         DateExprEval.evalDataRetrieveDate(drId, attribute, evaluationContext)

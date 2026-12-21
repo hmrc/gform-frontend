@@ -88,7 +88,7 @@ object FormComponentIdSubstituter {
         case DisplayAsEntered(fcId)            => DisplayAsEntered(substitutions.updateFormComponentId(fcId))
         case SpreadsheetColumnCtx(fcId, column) =>
           SpreadsheetColumnCtx(substitutions.updateFormComponentId(fcId), column)
-        case CountIf(fcId, cond) => CountIf(substitutions.updateFormComponentId(fcId), cond(substitutions))
+        case CountIf(cond) => CountIf(cond(substitutions))
       }
     }
 

@@ -338,13 +338,17 @@ sealed trait EvaluationStatus extends Product with Serializable {
   }
 
   def before(that: EvaluationStatus): List[Boolean] = this match {
-    case t: Hidden.type   => false :: Nil
-    case t: Empty.type    => false :: Nil
-    case t: NumberResult  => false :: Nil
-    case t: StringResult  => false :: Nil
-    case t: OptionResult  => false :: Nil
-    case t: DateResult    => that.ifDateResult(t.value.isBefore(_))
-    case t: ListResult    => t.list.flatMap(_.before(that))
+    case t: Hidden.type  => false :: Nil
+    case t: Empty.type   => false :: Nil
+    case t: NumberResult => false :: Nil
+    case t: StringResult => false :: Nil
+    case t: OptionResult => false :: Nil
+    case t: DateResult   => that.ifDateResult(t.value.isBefore(_))
+    case t: ListResult =>
+      that match {
+        case t2: ListResult => t.list.zipAll(t2.list, Empty, Empty).flatMap { case (l, r) => l.before(r) }
+        case otherwise      => t.list.flatMap(_.before(otherwise))
+      }
     case t: PeriodResult  => false :: Nil
     case t: AddressResult => false :: Nil
     case t: Invalid       => false :: Nil
@@ -352,13 +356,17 @@ sealed trait EvaluationStatus extends Product with Serializable {
   }
 
   def after(that: EvaluationStatus): List[Boolean] = this match {
-    case t: Hidden.type   => false :: Nil
-    case t: Empty.type    => false :: Nil
-    case t: NumberResult  => false :: Nil
-    case t: StringResult  => false :: Nil
-    case t: OptionResult  => false :: Nil
-    case t: DateResult    => that.ifDateResult(t.value.isAfter(_))
-    case t: ListResult    => t.list.flatMap(_.after(that))
+    case t: Hidden.type  => false :: Nil
+    case t: Empty.type   => false :: Nil
+    case t: NumberResult => false :: Nil
+    case t: StringResult => false :: Nil
+    case t: OptionResult => false :: Nil
+    case t: DateResult   => that.ifDateResult(t.value.isAfter(_))
+    case t: ListResult =>
+      that match {
+        case t2: ListResult => t.list.zipAll(t2.list, Empty, Empty).flatMap { case (l, r) => l.after(r) }
+        case otherwise      => t.list.flatMap(_.after(otherwise))
+      }
     case t: PeriodResult  => false :: Nil
     case t: AddressResult => false :: Nil
     case t: Invalid       => false :: Nil

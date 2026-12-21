@@ -78,7 +78,7 @@ case class Metadata(
       case DateFunction(_)               => StaticTypeData(ExprType.Number, None)
       case Between(_, _, _)              => StaticTypeData(ExprType.Number, None)
       case CsvCountryCountCheck(_, _, _) => StaticTypeData(ExprType.Number, None)
-      case CountIf(_, _)                 => StaticTypeData(ExprType.Number, None)
+      case CountIf(_)                    => StaticTypeData(ExprType.Number, None)
       case Typed(_, tpe)                 => StaticTypeData.from(tpe)
       case DataRetrieveCtx(id, attribute) if dataRetrieveAll.isNumber(id, attribute) =>
         StaticTypeData(ExprType.Number, Some(Number()))

@@ -1,0 +1,70 @@
+{
+  "_id": "countif-bulk-upload",
+  "version": 1,
+  "formName": "gform",
+  "description": "",
+  "authConfig": {
+    "authModule": "anonymous"
+  },
+  "sections": [
+    {
+      "title": "Upload employees",
+      "fields": [
+        {
+          "id": "employeesFile",
+          "type": "bulkUpload",
+          "label": "Upload",
+          "subjectForms": {
+            "singular": "employee",
+            "plural": "employees"
+          },
+          "spreadsheet": [
+            {
+              "id": "empName",
+              "title": "Name",
+              "role": "primary",
+              "type": "text"
+            },
+            {
+              "id": "isCurrentlyEmployed",
+              "title": "Currently employed",
+              "type": "text"
+            },
+            {
+              "id": "empDob",
+              "title": "Date of birth",
+              "type": "date"
+            },
+            {
+              "id": "empAge",
+              "title": "Age",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Counts",
+      "fields": [
+        {
+          "id": "info",
+          "type": "info",
+          "label": "",
+          "infoText": "Employed: ${countIf(employeesFile.isCurrentlyEmployed = 'Y')}, Young: ${countIf(employeesFile.empDob after 01021975 && employeesFile.empAge < 50)}, Not employed: ${countIf(!(employeesFile.isCurrentlyEmployed = 'Y'))}, Total: ${employeesFile.count}",
+          "infoType": "noformat"
+        }
+      ]
+    }
+  ],
+  "acknowledgementSection": {
+    "fields": []
+  },
+  "destinations": [
+    {
+      "id": "transitionToSubmitted",
+      "type": "stateTransition",
+      "requiredState": "Submitted"
+    }
+  ]
+}

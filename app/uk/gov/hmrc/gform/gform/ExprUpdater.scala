@@ -103,7 +103,7 @@ class ExprUpdater(
     case LookupOps(expr, lookupFnc)                    => LookupOps(expandExpr(expr), lookupFnc)
     case DisplayAsEntered(formComponentId)             => DisplayAsEntered(expandFcId(formComponentId))
     case SpreadsheetColumnCtx(formComponentId, column) => SpreadsheetColumnCtx(expandFcId(formComponentId), column)
-    case CountIf(formComponentId, cond)                => CountIf(expandFcId(formComponentId), beUpdater(cond))
+    case CountIf(cond)                                 => CountIf(beUpdater(cond))
   }
 
   private def expandDateFunc(dateFunc: DateProjection): DateProjection = dateFunc match {
