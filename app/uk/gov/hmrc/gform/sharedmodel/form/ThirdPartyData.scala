@@ -21,12 +21,12 @@ import cats.implicits._
 import play.api.libs.json.{ Format, Json, OFormat }
 import uk.gov.hmrc.gform.addresslookup.{ AddressLookupResult, PostcodeLookupRetrieve }
 import uk.gov.hmrc.gform.auth.models.ItmpRetrievals
-import uk.gov.hmrc.gform.bulkupload.{ BulkUploadResult, ColumnId, RowIndex }
+import uk.gov.hmrc.gform.bulkupload.{ BulkUploadResult, RowIndex }
 import uk.gov.hmrc.gform.models.Atom
 import uk.gov.hmrc.gform.models.email.{ EmailFieldId, emailFieldId }
 import uk.gov.hmrc.gform.models.ids.ModelComponentId
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, FormComponentId, JsonUtils }
-import uk.gov.hmrc.gform.sharedmodel.{ BooleanExprCache, DataRetrieveId, DataRetrieveResult, NotChecked, Obligations }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, ColumnId, FormComponentId, JsonUtils }
+import uk.gov.hmrc.gform.sharedmodel._
 
 case class ThirdPartyData(
   obligations: Obligations,
@@ -292,9 +292,9 @@ case class ThirdPartyData(
         )
       )
     row.getOrElse(
-      columnId.value,
+      columnId,
       throw new Exception(
-        s"Error when accessing '$formComponentId' bulkUpload - column '${columnId.value}' not found, only '${row.keys.mkString(",")}' exist"
+        s"Error when accessing '$formComponentId' bulkUpload - column '${columnId.value}' not found, only '${row.keys.map(_.value).mkString(",")}' exist"
       )
     )
   }

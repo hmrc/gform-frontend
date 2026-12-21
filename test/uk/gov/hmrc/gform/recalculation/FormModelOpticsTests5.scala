@@ -17,11 +17,32 @@
 package uk.gov.hmrc.gform.recalculation
 
 import uk.gov.hmrc.gform.bulkupload.BulkUploadResult
+import uk.gov.hmrc.gform.recalculation.EvaluationStatus.Empty
 import uk.gov.hmrc.gform.sharedmodel.VariadicValue.{ Many, One }
 import uk.gov.hmrc.gform.sharedmodel.form.ThirdPartyData
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.FormComponentId
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ ColumnId, FormComponentId }
 
 object FormModelOpticsTests5 extends DependencyGraphFixture {
+
+  private def employeesUpload(rows: List[Map[ColumnId, String]]): EvaluationContext =
+    EvaluationContext.empty.copy(
+      thirdPartyData = ThirdPartyData.empty.copy(
+        bulkUploadLookup = Some(Map(FormComponentId("employeesFile") -> BulkUploadResult.Ok(rows)))
+      )
+    )
+
+  private def employee(
+    name: String,
+    isCurrentlyEmployed: String,
+    empDob: String = "",
+    empAge: String = ""
+  ): Map[ColumnId, String] =
+    Map(
+      ColumnId("empName")             -> name,
+      ColumnId("isCurrentlyEmployed") -> isCurrentlyEmployed,
+      ColumnId("empDob")              -> empDob,
+      ColumnId("empAge")              -> empAge
+    )
 
   val data = List(
     (
@@ -33,11 +54,11 @@ object FormModelOpticsTests5 extends DependencyGraphFixture {
             Map(
               FormComponentId("employeesFile") -> BulkUploadResult.Ok(
                 List(
-                  Map("empName" -> "A", "isCurrentlyEmployed" -> "Y", "empDob" -> "1/1/1980", "empAge"  -> "45"),
-                  Map("empName" -> "B", "isCurrentlyEmployed" -> "N", "empDob" -> "1/1/1970", "empAge"  -> "55"),
-                  Map("empName" -> "C", "isCurrentlyEmployed" -> "Y", "empDob" -> "15/6/1990", "empAge" -> "35"),
-                  Map("empName" -> "D", "isCurrentlyEmployed" -> "Y", "empDob" -> "1/2/1975", "empAge"  -> "51"),
-                  Map("empName" -> "E", "isCurrentlyEmployed" -> "N", "empDob" -> "", "empAge"          -> "")
+                  employee("A", "Y", "1/1/1980", "45"),
+                  employee("B", "N", "1/1/1970", "55"),
+                  employee("C", "Y", "15/6/1990", "35"),
+                  employee("D", "Y", "1/2/1975", "51"),
+                  employee("E", "N")
                 )
               )
             )
@@ -97,6 +118,34 @@ object FormModelOpticsTests5 extends DependencyGraphFixture {
         "<p>Bob over 50: 2, Over 50: 3</p>"
       ),
       "countif-atl.json countIf over addToList fields"
+    ),
+    (
+      MongoUserData(),
+      List("n0", "n1", "n2"),
+      employeesUpload(List(employee("A", "Y"), employee("B", "Y"), employee("C", "N"), employee("D", "Y"))),
+      AnswerMap(
+        "employeesFile" -> Empty
+      ),
+      List(
+        "More than 2 employed: 3",
+        "<p>More than 2 employed: 3</p>",
+        "Total: 4",
+        "<p>Total: 4</p>"
+      ),
+      "countif-include-if.json page is shown when countIf in its includeIf is true"
+    ),
+    (
+      MongoUserData(),
+      List("n0", "n1", "n2"),
+      employeesUpload(List(employee("A", "Y"), employee("B", "N"), employee("C", "N"), employee("D", "Y"))),
+      AnswerMap(
+        "employeesFile" -> Empty
+      ),
+      List(
+        "Total: 4",
+        "<p>Total: 4</p>"
+      ),
+      "countif-include-if.json page is hidden when countIf in its includeIf is false"
     )
   )
 }

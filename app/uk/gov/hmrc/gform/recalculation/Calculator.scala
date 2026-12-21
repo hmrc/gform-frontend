@@ -809,10 +809,10 @@ final class RealCalculator(
     EvaluationStatus.NumberResult(res.filter(identity).size)
   }
 
-  private def bulkUploadRows(formComponentId: FormComponentId): List[Map[String, String]] =
+  private def bulkUploadRows(formComponentId: FormComponentId): List[Map[ColumnId, String]] =
     evaluationContext.thirdPartyData.bulkUploadLookup
       .flatMap(_.get(formComponentId))
-      .fold(List.empty[Map[String, String]]) {
+      .fold(List.empty[Map[ColumnId, String]]) {
         case BulkUploadResult.Ok(data) => data
         case BulkUploadResult.Error(_) => Nil
       }
@@ -833,14 +833,14 @@ final class RealCalculator(
     staticTypeData: StaticTypeData
   ): EvaluationStatus =
     EvaluationStatus.ListResult(
-      bulkUploadRows(formComponentId).map(row => evalConstant(row.getOrElse(column, ""), staticTypeData))
+      bulkUploadRows(formComponentId).map(row => evalConstant(row.getOrElse(ColumnId(column), ""), staticTypeData))
     )
 
   private def evalSpreadsheetDateColumn(formComponentId: FormComponentId, column: String): EvaluationStatus =
     EvaluationStatus.ListResult(
       bulkUploadRows(formComponentId).map { row =>
         row
-          .get(column)
+          .get(ColumnId(column))
           .flatMap(cell => Try(LocalDate.parse(cell.trim, BulkUploadConstant.bulkUploadDateFormatter)).toOption)
           .fold[EvaluationStatus](EvaluationStatus.Empty)(EvaluationStatus.DateResult.mkDate)
       }
@@ -895,6 +895,12 @@ final class RealCalculator(
       evalExprInner(expr, scope, staticTypeData, behaviour)
     )
   }
+
+  private def isBulkUpload(formComponentId: FormComponentId): Boolean =
+    metadata.componentTypeLookup.get(formComponentId.baseComponentId).exists {
+      case _: BulkUpload => true
+      case _             => false
+    }
 
   private def evalExprInner(
     expr: Expr,
@@ -963,8 +969,7 @@ final class RealCalculator(
         EvaluationStatus.StringResult(
           evaluationStatuses.map(_.stringRepresentation(staticTypeData, messages)).mkString("")
         )
-      case Count(fcId) if metadata.componentTypeLookup.get(fcId.baseComponentId).exists(_.isInstanceOf[BulkUpload]) =>
-        EvaluationStatus.NumberResult(bulkUploadRows(fcId).size)
+      case Count(fcId) if isBulkUpload(fcId) => EvaluationStatus.NumberResult(bulkUploadRows(fcId).size)
       case Count(fcId) =>
         val isMultiFileUpload = metadata.allMultiFileUploads(fcId.baseComponentId)
         val behaviour =

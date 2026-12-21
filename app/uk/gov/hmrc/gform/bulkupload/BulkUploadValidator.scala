@@ -18,13 +18,14 @@ package uk.gov.hmrc.gform.bulkupload
 
 import cats.data.Validated
 import cats.data.Validated.{ Invalid, Valid }
+
 import java.time.LocalDate
 import play.api.i18n.Messages
 import uk.gov.hmrc.gform.commons.BigDecimalUtil
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnType }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnId, ColumnType }
 
 object BulkUploadValidator {
-  def validate(bulkUpload: BulkUpload, data: List[Map[String, String]])(implicit
+  def validate(bulkUpload: BulkUpload, data: List[Map[ColumnId, String]])(implicit
     messages: Messages
   ): List[BulkUploadError] = {
     val validationResults: List[Validated[BulkUploadError, Unit]] =
@@ -35,7 +36,7 @@ object BulkUploadValidator {
             if (!column.mandatory && cellValue.trim.isEmpty) {
               Valid(()): Validated[(ColumnId, String), Unit]
             } else {
-              val columnId = ColumnId(column.id)
+              val columnId = column.id
               if (!bulkUpload.strict)
                 Valid(()): Validated[(ColumnId, String), Unit]
               else if (cellValue.trim.isEmpty)

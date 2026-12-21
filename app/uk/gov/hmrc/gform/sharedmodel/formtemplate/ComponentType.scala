@@ -22,7 +22,6 @@ import cats.implicits.catsSyntaxEq
 import julienrf.json.derived
 import play.api.i18n.Messages
 import play.api.libs.json._
-import uk.gov.hmrc.gform.bulkupload.ColumnId
 import uk.gov.hmrc.gform.eval.smartstring.{ SmartStringEvaluator, _ }
 import uk.gov.hmrc.gform.models.Atom
 import uk.gov.hmrc.gform.models.ids.{ IndexedComponentId, ModelComponentId }
@@ -755,10 +754,10 @@ case class BulkUpload(
 ) extends ComponentType {
   def columnFor(columnId: ColumnId): SpreadsheetColumn =
     spreadsheet
-      .find(_.id === columnId.value)
+      .find(_.id === columnId)
       .getOrElse(
         throw new Exception(
-          s"Error when accessing spreadsheet column id: '${columnId.value}' only ${spreadsheet.map(_.id).mkString(",")} columns present"
+          s"Error when accessing spreadsheet column id: '${columnId.value}' only ${spreadsheet.map(_.id.value).mkString(",")} columns present"
         )
       )
 }
@@ -778,8 +777,17 @@ object SubjectForms {
   implicit val format: Format[SubjectForms] = derived.oformat()
 }
 
+case class ColumnId(value: String) extends AnyVal
+
+object ColumnId {
+  implicit val format: Format[ColumnId] = ValueClassFormat.simpleFormat(ColumnId.apply)(_.value)
+  implicit val equal: Eq[ColumnId] = Eq.fromUniversalEquals
+  implicit val keyReads: KeyReads[ColumnId] = key => JsSuccess(ColumnId(key))
+  implicit val keyWrites: KeyWrites[ColumnId] = _.value
+}
+
 final case class SpreadsheetColumn(
-  id: String,
+  id: ColumnId,
   title: String, // Handle only english spreadsheet
   mandatory: Boolean,
   role: Option[DataRole],

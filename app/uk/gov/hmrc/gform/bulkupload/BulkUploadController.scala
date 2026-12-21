@@ -24,6 +24,7 @@ import play.api.http.HttpEntity
 import play.api.i18n.I18nSupport
 import play.api.mvc.{ Action, AnyContent, Call, MessagesControllerComponents, Request }
 import play.twirl.api.Html
+
 import scala.concurrent.{ ExecutionContext, Future }
 import scala.util.Try
 import uk.gov.hmrc.gform.auth.models.OperationWithForm
@@ -37,7 +38,7 @@ import uk.gov.hmrc.gform.gformbackend.GformConnector
 import uk.gov.hmrc.gform.models.{ FastForward, SectionSelectorType }
 import uk.gov.hmrc.gform.sharedmodel.{ AccessCode, LangADT }
 import uk.gov.hmrc.gform.sharedmodel.form.FormModelOptics
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnType, FormComponentId, FormTemplateId, SectionNumber, SectionTitle4Ga, SpreadsheetColumn, SuppressErrors }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnId, ColumnType, FormComponentId, FormTemplateId, SectionNumber, SectionTitle4Ga, SpreadsheetColumn, SuppressErrors }
 import uk.gov.hmrc.gform.validation.FieldOk
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.gform.views.html.bulkupload
@@ -111,10 +112,10 @@ class BulkUploadController(
         val (formComponent, bulkUpload, caption) =
           formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
 
-        val data: List[Map[String, String]] =
+        val data: List[Map[ColumnId, String]] =
           cache.form.thirdPartyData.bulkUploadLookup
             .flatMap(_.get(formComponentId))
-            .fold(List.empty[Map[String, String]])(_.merge())
+            .fold(List.empty[Map[ColumnId, String]])(_.merge())
 
         val validationErrors = BulkUploadValidator.validate(bulkUpload, data)
 
@@ -265,7 +266,7 @@ class BulkUploadController(
                 },
                 validText =>
                   bulkUploadService
-                    .changeCell(validText, ColumnId(column.id), rowIndex, formComponentId, cache.form, maybeAccessCode)
+                    .changeCell(validText, column.id, rowIndex, formComponentId, cache.form, maybeAccessCode)
                     .map(_ =>
                       Redirect(
                         uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController.renderUploadedData(
@@ -311,7 +312,7 @@ class BulkUploadController(
                   val validData: String = validDate.toLocalDate.format(bulkUploadDateFormatter)
 
                   bulkUploadService
-                    .changeCell(validData, ColumnId(column.id), rowIndex, formComponentId, cache.form, maybeAccessCode)
+                    .changeCell(validData, column.id, rowIndex, formComponentId, cache.form, maybeAccessCode)
                     .map(_ =>
                       Redirect(
                         uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController.renderUploadedData(
@@ -341,7 +342,7 @@ class BulkUploadController(
                 bulkUploadService
                   .changeCell(
                     value,
-                    ColumnId(column.id),
+                    column.id,
                     rowIndex,
                     formComponentId,
                     cache.form,
@@ -421,7 +422,7 @@ class BulkUploadController(
       implicit request => implicit l => cache => implicit sse => formModelOptics =>
         val (_, bulkUpload, _) = formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
         val column: SpreadsheetColumn = bulkUpload.columnFor(columnId)
-        val dataToFix = cache.form.thirdPartyData.bulkUploadForCell(formComponentId, ColumnId(column.id), rowIndex)
+        val dataToFix = cache.form.thirdPartyData.bulkUploadForCell(formComponentId, column.id, rowIndex)
 
         val result = renderChangeRowPage(
           dataToFix,
@@ -524,7 +525,7 @@ class BulkUploadController(
       .find(_.isPrimary())
       .getOrElse(throw new Exception(s"No primary column defined for bulk upload '$formComponentId'"))
 
-    cache.form.thirdPartyData.bulkUploadForCell(formComponentId, ColumnId(primaryColumn.id), rowIndex)
+    cache.form.thirdPartyData.bulkUploadForCell(formComponentId, primaryColumn.id, rowIndex)
   }
 
   def askConfirmationToRemoveRow(
