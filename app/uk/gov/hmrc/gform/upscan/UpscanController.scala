@@ -80,12 +80,23 @@ class UpscanController(
           case headers :: rows =>
             val templateTitles = bulkUpload.spreadsheet.map(_.title)
 
-            val hasExpectedHeaders: Boolean =
-              templateTitles.zipAll(headers, "", "").map { case (l, r) => l.trim === r.trim }.forall(identity)
+            // for strict, all template titles must be present in the headers
+            val hasExpectedHeaders: Boolean = if (bulkUpload.strict) {
+              templateTitles.forall(templateTitle => headers.exists(header => header.trim === templateTitle.trim))
+            } else {
+              true
+            }
 
             if (hasExpectedHeaders) {
+              val updatedRows = rows.map { row =>
+                bulkUpload.spreadsheet.map { column =>
+                  column.id -> row.lift(headers.indexOf(column.title)).getOrElse("")
+                }.toMap
+              }
+
               form.copy(
-                thirdPartyData = form.thirdPartyData.updateBulkUpload(formComponent.id, BulkUploadResult.Ok(rows))
+                thirdPartyData =
+                  form.thirdPartyData.updateBulkUpload(formComponent.id, BulkUploadResult.Ok(updatedRows))
               )
             } else {
               form.copy(

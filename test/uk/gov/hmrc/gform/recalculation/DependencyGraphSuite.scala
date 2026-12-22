@@ -77,7 +77,8 @@ class DependencyGraphSuite extends FunSuite {
     FormModelOpticsTests1.data ++
       FormModelOpticsTests2.data ++
       FormModelOpticsTests3.data ++
-      FormModelOpticsTests4.data
+      FormModelOpticsTests4.data ++
+      FormModelOpticsTests5.data
   ).zipWithIndex.foreach {
     case (
           (

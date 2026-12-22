@@ -48,6 +48,7 @@ sealed trait Expr extends Product with Serializable {
     case StringOps(expr, _)                       => expr.booleanExprs()
     case Concat(exprs)                            => exprs.flatMap(_.booleanExprs())
     case LookupOps(expr, _)                       => expr.booleanExprs()
+    case CountIf(cond)                            => cond :: Nil
   }.flatten
 
   def prettyPrint: String = ExprPrettyPrint.prettyPrintExpr(this)
@@ -81,6 +82,7 @@ sealed trait Expr extends Product with Serializable {
     case StringOps(expr, _)                  => expr.collect(pf)
     case Concat(exprs)                       => exprs.flatMap(_.collect(pf))
     case LookupOps(expr, _)                  => expr.collect(pf)
+    case CountIf(cond)                       => cond.allExpressions.flatMap(_.collect(pf))
     case DateCtx(value: DateExpr)            => value.collect(pf)
     case DateFunction(value: DateProjection) => value.dateExpr.collect(pf)
     case _                                   => Nil
@@ -111,6 +113,7 @@ sealed trait Expr extends Product with Serializable {
     case CountSelectedChoices(formComponentId)           => formComponentId
     case ChoicesCount(formComponentId)                   => formComponentId
     case DisplayAsEntered(formComponentId)               => formComponentId
+    case SpreadsheetColumnCtx(formComponentId, _)        => formComponentId
   }
 
   def allFormCtxIds(): List[FormComponentId] = collect { case FormCtx(formComponentId) =>
@@ -168,6 +171,8 @@ final case class CountSelectedChoices(formComponentId: FormComponentId) extends 
 final case class ChoicesCount(formComponentId: FormComponentId) extends Expr
 final case class TaskStatus(taskId: TaskId) extends Expr
 final case class DisplayAsEntered(formComponentId: FormComponentId) extends Expr
+final case class SpreadsheetColumnCtx(formComponentId: FormComponentId, column: String) extends Expr
+final case class CountIf(cond: BooleanExpr) extends Expr
 
 sealed trait DateProjection extends Product with Serializable {
   def dateExpr: DateExpr

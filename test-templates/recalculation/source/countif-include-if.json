@@ -1,0 +1,89 @@
+{
+  "_id": "countif-include-if",
+  "version": 1,
+  "formName": "gform",
+  "description": "",
+  "authConfig": {
+    "authModule": "anonymous"
+  },
+  "sections": [
+    {
+      "title": "Upload employees",
+      "fields": [
+        {
+          "id": "employeesFile",
+          "type": "bulkUpload",
+          "label": "Upload",
+          "subjectForms": {
+            "singular": "employee",
+            "plural": "employees"
+          },
+          "spreadsheet": [
+            {
+              "id": "empName",
+              "title": "Name",
+              "role": "primary",
+              "type": "text"
+            },
+            {
+              "id": "isCurrentlyEmployed",
+              "title": "Currently employed",
+              "type": "text"
+            },
+            {
+              "id": "empDob",
+              "title": "Date of birth",
+              "type": "date"
+            },
+            {
+              "id": "empAge",
+              "title": "Age",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Many employed",
+      "includeIf": "${countIf(employeesFile.isCurrentlyEmployed = 'Y') > 2}",
+      "fields": [
+        {
+          "id": "manyEmployedInfo",
+          "type": "info",
+          "label": "",
+          "infoText": "More than 2 employed: ${countIf(employeesFile.isCurrentlyEmployed = 'Y')}",
+          "infoType": "noformat"
+        },
+        {
+          "id": "employedNote",
+          "type": "text",
+          "label": "Note about employees",
+          "format": "text"
+        }
+      ]
+    },
+    {
+      "title": "Summary",
+      "fields": [
+        {
+          "id": "totalInfo",
+          "type": "info",
+          "label": "",
+          "infoText": "Total: ${employeesFile.count}",
+          "infoType": "noformat"
+        }
+      ]
+    }
+  ],
+  "acknowledgementSection": {
+    "fields": []
+  },
+  "destinations": [
+    {
+      "id": "transitionToSubmitted",
+      "type": "stateTransition",
+      "requiredState": "Submitted"
+    }
+  ]
+}

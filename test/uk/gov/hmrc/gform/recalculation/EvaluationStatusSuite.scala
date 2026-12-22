@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.gform.recalculation
 
+import java.time.LocalDate
 import munit.FunSuite
 import play.api.i18n.Messages
 import play.api.test.Helpers
@@ -79,6 +80,44 @@ class EvaluationStatusSuite extends FunSuite {
     val result = l + r
 
     assertEquals(result, StringResult("12Foo"))
+  }
+
+  private def date(year: Int, month: Int, day: Int): EvaluationStatus =
+    DateResult(LocalDate.of(year, month, day), DateResultFlag.Date)
+
+  private val dates1: EvaluationStatus = ListResult(
+    List(
+      date(2020, 1, 1),
+      date(2020, 6, 1),
+      date(2020, 3, 1)
+    )
+  )
+  private val dates2: EvaluationStatus = ListResult(
+    List(
+      date(2020, 2, 1),
+      date(2020, 5, 1),
+      date(2020, 3, 1)
+    )
+  )
+
+  test("EvaluationStatus before of two ListResults compares element by element") {
+    assertEquals(dates1.before(dates2), List(true, false, false))
+  }
+
+  test("EvaluationStatus before of two ListResults of different lengths is false for unmatched elements") {
+    val shorter: EvaluationStatus = ListResult(List(date(2021, 1, 1)))
+    assertEquals(dates1.before(shorter), List(true, false, false))
+    assertEquals(shorter.before(dates1), List(false, false, false))
+  }
+
+  test("EvaluationStatus after of two ListResults compares element by element") {
+    assertEquals(dates1.after(dates2), List(false, true, false))
+  }
+
+  test("EvaluationStatus after of two ListResults of different lengths is false for unmatched elements") {
+    val shorter: EvaluationStatus = ListResult(List(date(2019, 1, 1)))
+    assertEquals(dates1.after(shorter), List(true, false, false))
+    assertEquals(shorter.after(dates1), List(false, false, false))
   }
 
   val emptyResults = List(

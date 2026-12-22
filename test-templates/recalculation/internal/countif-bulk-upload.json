@@ -1,0 +1,429 @@
+{
+  "formName": {
+    "en": "gform"
+  },
+  "version": {
+    "version": 1
+  },
+  "summarySection": {
+    "title": {
+      "SmartStringBase": {
+        "internal": {
+          "localised": {
+            "en": "Check your answers",
+            "cy": "Gwiriwch eich atebion"
+          },
+          "interpolations": []
+        }
+      }
+    },
+    "header": {
+      "SmartStringBase": {
+        "internal": {
+          "localised": {
+            "en": "Make sure the information you have given is correct.",
+            "cy": "Gwnewch yn siŵr bod yr wybodaeth a roddwyd gennych yn gywir."
+          },
+          "interpolations": []
+        }
+      }
+    },
+    "footer": {
+      "SmartStringBase": {
+        "internal": {
+          "localised": {
+            "en": "##Now send your form\n\nYou need to submit your form on the next screen.\n\nBefore you do this you can [print or save a PDF copy of your answers (opens in a new window or tab)]({0}).",
+            "cy": "##Nawr anfonwch eich ffurflen\n\nMae angen i chi gyflwyno’ch ffurflen ar y sgrin nesaf.\n\nCyn i chi wneud hyn gallwch [argraffu neu gadw copi PDF o’ch atebion (yn agor ffenestr neu dab newydd)]({1})."
+          },
+          "interpolations": [
+            {
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
+                }
+              },
+              "scope": {
+                "Normal": {}
+              }
+            },
+            {
+              "expr": {
+                "LinkCtx": {
+                  "link": {
+                    "PrintSummaryPdf": {}
+                  }
+                }
+              },
+              "scope": {
+                "Normal": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "displayWidth": "M",
+    "keyDisplayWidth": "S",
+    "includePrintPageButton": false
+  },
+  "formKind": {
+    "Classic": {
+      "sections": [
+        {
+          "NonRepeatingPage": {
+            "page": {
+              "title": {
+                "SmartStringBase": {
+                  "internal": {
+                    "localised": {
+                      "en": "Upload employees"
+                    },
+                    "interpolations": []
+                  }
+                }
+              },
+              "fields": [
+                {
+                  "mandatory": {
+                    "booleanExpr": {
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
+                    }
+                  },
+                  "notPII": false,
+                  "derived": false,
+                  "label": {
+                    "SmartStringBase": {
+                      "internal": {
+                        "localised": {
+                          "en": "Upload"
+                        },
+                        "interpolations": []
+                      }
+                    }
+                  },
+                  "validators": [],
+                  "id": "employeesFile",
+                  "submissible": true,
+                  "isPageHeading": false,
+                  "type": {
+                    "BulkUpload": {
+                      "subjectForms": {
+                        "singular": {
+                          "SmartStringBase": {
+                            "internal": {
+                              "localised": {
+                                "en": "employee"
+                              },
+                              "interpolations": []
+                            }
+                          }
+                        },
+                        "plural": {
+                          "SmartStringBase": {
+                            "internal": {
+                              "localised": {
+                                "en": "employees"
+                              },
+                              "interpolations": []
+                            }
+                          }
+                        }
+                      },
+                      "spreadsheet": [
+                        {
+                          "id": "empName",
+                          "mandatory": true,
+                          "role": {
+                            "Primary": {}
+                          },
+                          "title": "Name",
+                          "type": {
+                            "Text": {}
+                          }
+                        },
+                        {
+                          "id": "isCurrentlyEmployed",
+                          "title": "Currently employed",
+                          "mandatory": true,
+                          "type": {
+                            "Text": {}
+                          }
+                        },
+                        {
+                          "id": "empDob",
+                          "title": "Date of birth",
+                          "mandatory": true,
+                          "type": {
+                            "Date": {}
+                          }
+                        },
+                        {
+                          "id": "empAge",
+                          "title": "Age",
+                          "mandatory": true,
+                          "type": {
+                            "Number": {}
+                          }
+                        }
+                      ],
+                      "strict": true
+                    }
+                  },
+                  "onlyShowOnSummary": false,
+                  "editable": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "NonRepeatingPage": {
+            "page": {
+              "title": {
+                "SmartStringBase": {
+                  "internal": {
+                    "localised": {
+                      "en": "Counts"
+                    },
+                    "interpolations": []
+                  }
+                }
+              },
+              "fields": [
+                {
+                  "mandatory": {
+                    "booleanExpr": {
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
+                    }
+                  },
+                  "notPII": false,
+                  "derived": false,
+                  "label": {
+                    "SmartStringBase": {
+                      "internal": {
+                        "localised": {
+                          "en": ""
+                        },
+                        "interpolations": []
+                      }
+                    }
+                  },
+                  "validators": [],
+                  "id": "info",
+                  "submissible": false,
+                  "isPageHeading": false,
+                  "type": {
+                    "InformationMessage": {
+                      "infoType": {
+                        "NoFormat": {}
+                      },
+                      "infoText": {
+                        "SmartStringBase": {
+                          "internal": {
+                            "localised": {
+                              "en": "Employed: {0}, Young: {1}, Not employed: {2}, Total: {3}"
+                            },
+                            "interpolations": [
+                              {
+                                "expr": {
+                                  "CountIf": {
+                                    "cond": {
+                                      "Equals": {
+                                        "left": {
+                                          "SpreadsheetColumnCtx": {
+                                            "formComponentId": "employeesFile",
+                                            "column": "isCurrentlyEmployed"
+                                          }
+                                        },
+                                        "right": {
+                                          "Constant": {
+                                            "value": "Y"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "CountIf": {
+                                    "cond": {
+                                      "And": {
+                                        "left": {
+                                          "DateAfter": {
+                                            "left": {
+                                              "SpreadsheetColumnDateCtx": {
+                                                "formComponentId": "employeesFile",
+                                                "column": "empDob"
+                                              }
+                                            },
+                                            "right": {
+                                              "DateValueExpr": {
+                                                "value": {
+                                                  "ExactDateExprValue": {
+                                                    "year": 1975,
+                                                    "month": 2,
+                                                    "day": 1
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "LessThan": {
+                                            "left": {
+                                              "SpreadsheetColumnCtx": {
+                                                "formComponentId": "employeesFile",
+                                                "column": "empAge"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "50"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "CountIf": {
+                                    "cond": {
+                                      "Not": {
+                                        "e": {
+                                          "Equals": {
+                                            "left": {
+                                              "SpreadsheetColumnCtx": {
+                                                "formComponentId": "employeesFile",
+                                                "column": "isCurrentlyEmployed"
+                                              }
+                                            },
+                                            "right": {
+                                              "Constant": {
+                                                "value": "Y"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              },
+                              {
+                                "expr": {
+                                  "Count": {
+                                    "formComponentId": "employeesFile"
+                                  }
+                                },
+                                "scope": {
+                                  "Normal": {}
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "onlyShowOnSummary": false,
+                  "editable": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "authConfig": {
+    "Anonymous": {}
+  },
+  "originalId": "countif-bulk-upload",
+  "downloadPreviousSubmissionPdf": true,
+  "displayHMRCLogo": false,
+  "destinations": {
+    "DestinationList": {
+      "destinations": [
+        {
+          "StateTransition": {
+            "id": "transitionToSubmitted",
+            "requiredState": {
+              "Submitted": {}
+            },
+            "includeIf": {
+              "HandlebarValue": {
+                "value": "true"
+              }
+            },
+            "failOnError": true
+          }
+        }
+      ],
+      "acknowledgementSection": {
+        "fields": [],
+        "showReference": true,
+        "displayFeedbackLink": true,
+        "showBanner": true
+      }
+    }
+  },
+  "accessiblePdf": false,
+  "draftRetrievalMethod": {
+    "FormAccessCodeForAgents": {
+      "continueOrDeletePage": {
+        "Show": {}
+      }
+    }
+  },
+  "_id": "countif-bulk-upload",
+  "formCategory": "default",
+  "displayAccountHeader": false,
+  "allowedFileTypes": {
+    "fileExtensions": [
+      "pdf",
+      "jpg",
+      "xlsx",
+      "ods",
+      "docx",
+      "odt",
+      "pptx",
+      "odp"
+    ]
+  },
+  "languages": {
+    "languages": [
+      {
+        "En": {}
+      }
+    ]
+  },
+  "parentFormSubmissionRefs": []
+}

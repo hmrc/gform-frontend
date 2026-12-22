@@ -19,13 +19,14 @@ package uk.gov.hmrc.gform.bulkupload
 import cats.syntax.traverse._
 import cats.instances.future._
 import cats.syntax.functor._
+
 import scala.concurrent.{ ExecutionContext, Future }
 import uk.gov.hmrc.gform.gformbackend.GformConnector
 import uk.gov.hmrc.gform.models.optics.FormModelVisibilityOptics
 import uk.gov.hmrc.gform.objectStore.EnvelopeWithMapping
 import uk.gov.hmrc.gform.sharedmodel.AccessCode
 import uk.gov.hmrc.gform.sharedmodel.form.{ EnvelopeId, Form, FormIdData, UserData }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, FormComponentId, FormTemplateId, IsBulkUpload }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnId, FormComponentId, FormTemplateId, IsBulkUpload }
 import uk.gov.hmrc.http.HeaderCarrier
 
 sealed trait BulkUploadService[F[_]] {
@@ -35,7 +36,7 @@ sealed trait BulkUploadService[F[_]] {
 
   def changeCell(
     data: String,
-    columnIndex: ColumnIndex,
+    columnId: ColumnId,
     rowIndex: RowIndex,
     formComponentId: FormComponentId,
     form: Form,
@@ -83,7 +84,7 @@ object BulkUploadService {
 
     def changeCell(
       data: String,
-      columnIndex: ColumnIndex,
+      columnId: ColumnId,
       rowIndex: RowIndex,
       formComponentId: FormComponentId,
       form: Form,
@@ -103,15 +104,13 @@ object BulkUploadService {
               )
             )
 
-          val _ = row
-            .lift(columnIndex.index)
-            .getOrElse(
-              throw new IndexOutOfBoundsException(
-                s"Invalid column index: ${columnIndex.index} for formComponentId: '$formComponentId'"
-              )
+          if (!row.contains(columnId)) {
+            throw new NoSuchElementException(
+              s"Invalid column id: '${columnId.value}' for formComponentId: '$formComponentId'"
             )
+          }
 
-          val rowsDataUpd = rowsData.updated(rowIndex.index, row.updated(columnIndex.index, data))
+          val rowsDataUpd = rowsData.updated(rowIndex.index, row.updated(columnId, data))
 
           updateBulkUploadData(BulkUploadResult.Ok(rowsDataUpd), form, maybeAccessCode, formComponentId)
         case BulkUploadResult.Error(_) => Future.successful(())

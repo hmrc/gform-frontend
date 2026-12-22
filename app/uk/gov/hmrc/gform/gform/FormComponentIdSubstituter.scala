@@ -86,6 +86,9 @@ object FormComponentIdSubstituter {
         case e: TaskStatus                     => e
         case LookupOps(e, lookupFnc)           => LookupOps(substitute(substitutions, e), lookupFnc)
         case DisplayAsEntered(fcId)            => DisplayAsEntered(substitutions.updateFormComponentId(fcId))
+        case SpreadsheetColumnCtx(fcId, column) =>
+          SpreadsheetColumnCtx(substitutions.updateFormComponentId(fcId), column)
+        case CountIf(cond) => CountIf(cond(substitutions))
       }
     }
 
@@ -122,7 +125,9 @@ object FormComponentIdSubstituter {
   implicit val dateExprSubstituter: Substituter[FormComponentIdSubstitutions, DateExpr] =
     new Substituter[FormComponentIdSubstitutions, DateExpr] {
       override def substitute(substitutions: FormComponentIdSubstitutions, expr: DateExpr): DateExpr = expr match {
-        case DateValueExpr(value)          => DateValueExpr(value)
+        case DateValueExpr(value) => DateValueExpr(value)
+        case SpreadsheetColumnDateCtx(fcId, column) =>
+          SpreadsheetColumnDateCtx(substitutions.updateFormComponentId(fcId), column)
         case DateFormCtxVar(FormCtx(fcId)) => DateFormCtxVar(FormCtx(substitutions.updateFormComponentId(fcId)))
         case DateExprWithOffset(dExpr, o)  => DateExprWithOffset(substitute(substitutions, dExpr), o)
         case HmrcTaxPeriodCtx(FormCtx(fcId), hmrcTaxPeriodInfo) =>

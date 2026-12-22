@@ -20,7 +20,7 @@ import play.api.i18n.Messages
 import play.twirl.api.Html
 import uk.gov.hmrc.gform.eval.smartstring.{ SmartStringEvaluationSyntax, SmartStringEvaluator }
 import uk.gov.hmrc.gform.gform.{ HasErrors, PageLevelErrorHtml }
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, FormComponent }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ BulkUpload, ColumnId, FormComponent }
 import uk.gov.hmrc.gform.validation.FormFieldValidationResult
 import uk.gov.hmrc.gform.views.html
 import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
@@ -31,7 +31,7 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.table.{ HeadCell, TableRow }
 class ConfirmDataPage(
   formComponent: FormComponent,
   formFieldValidationResult: FormFieldValidationResult,
-  data: List[List[String]],
+  data: List[Map[ColumnId, String]],
   bulkUpload: BulkUpload
 )(implicit
   messages: Messages,
@@ -62,9 +62,9 @@ class ConfirmDataPage(
   }
 
   val rows: List[Seq[TableRow]] = data.map(row =>
-    row.map(cell =>
+    bulkUpload.spreadsheet.map(column =>
       TableRow(
-        content = Text(cell)
+        content = Text(row.getOrElse(column.id, ""))
       )
     )
   )

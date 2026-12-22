@@ -21,12 +21,12 @@ import cats.implicits._
 import play.api.libs.json.{ Format, Json, OFormat }
 import uk.gov.hmrc.gform.addresslookup.{ AddressLookupResult, PostcodeLookupRetrieve }
 import uk.gov.hmrc.gform.auth.models.ItmpRetrievals
-import uk.gov.hmrc.gform.bulkupload.{ BulkUploadResult, ColumnIndex, RowIndex }
+import uk.gov.hmrc.gform.bulkupload.{ BulkUploadResult, RowIndex }
 import uk.gov.hmrc.gform.models.Atom
 import uk.gov.hmrc.gform.models.email.{ EmailFieldId, emailFieldId }
 import uk.gov.hmrc.gform.models.ids.ModelComponentId
-import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, FormComponentId, JsonUtils }
-import uk.gov.hmrc.gform.sharedmodel.{ BooleanExprCache, DataRetrieveId, DataRetrieveResult, NotChecked, Obligations }
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ Address, ColumnId, FormComponentId, JsonUtils }
+import uk.gov.hmrc.gform.sharedmodel._
 
 case class ThirdPartyData(
   obligations: Obligations,
@@ -282,7 +282,7 @@ case class ThirdPartyData(
     )
   }
 
-  def bulkUploadForCell(formComponentId: FormComponentId, columnIndex: ColumnIndex, rowIndex: RowIndex): String = {
+  def bulkUploadForCell(formComponentId: FormComponentId, columnId: ColumnId, rowIndex: RowIndex): String = {
     val rows = bulkUploadFor(formComponentId).merge()
     val row = rows
       .lift(rowIndex.index)
@@ -291,13 +291,12 @@ case class ThirdPartyData(
           s"Error when accessing '$formComponentId' bulkUpload - row '${rowIndex.index}' out of bound, only ${rows.size} rows exists"
         )
       )
-    row
-      .lift(columnIndex.index)
-      .getOrElse(
-        throw new Exception(
-          s"Error when accessing '$formComponentId' bulkUpload - column '${columnIndex.index}' out of bound, only ${row.size} columns exists"
-        )
+    row.getOrElse(
+      columnId,
+      throw new Exception(
+        s"Error when accessing '$formComponentId' bulkUpload - column '${columnId.value}' not found, only '${row.keys.map(_.value).mkString(",")}' exist"
       )
+    )
   }
 }
 

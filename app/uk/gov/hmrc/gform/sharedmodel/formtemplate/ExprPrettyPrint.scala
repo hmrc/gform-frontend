@@ -81,31 +81,33 @@ object ExprPrettyPrint {
       }
     case AddressLens(fcId, addressDetail) =>
       ExprPrettyPrint.prettyPrintAddressDetail(addressDetail) + " of " + fcId.value
-    case DataRetrieveCtx(id, attr)         => s"Data retrieve(${id.value}.${attr.name})"
-    case DataRetrieveCount(id)             => s"Data retrieve count(${id.value})"
-    case LookupColumn(_, _)                => "Lookup column check"
-    case CsvCountryCountCheck(_, _, _)     => "Country count"
-    case Size(_, _)                        => "Size"
-    case Typed(e, tpe)                     => "Typed(" + e.prettyPrint + ") as " + tpe.toString
-    case IndexOf(_, _)                     => "IndexOf"
-    case IndexOfInChoice(_, _)             => "IndexOfInChoice"
-    case IndexOfDataRetrieveCtx(_, _)      => "IndexOfDataRetrieveCtx"
-    case NumberedList(_)                   => "Numbered List"
-    case BulletedList(_)                   => "Bulleted List"
-    case NumberedListChoicesSelected(_, _) => "Numbered List Choices Selected"
-    case BulletedListChoicesSelected(_, _) => "Bulleted List Choices Selected"
-    case StringOps(e, stringFnc)           => stringFnc.toString + "(" + e.prettyPrint + ")"
-    case Concat(_)                         => "Concat"
-    case CountryOfItmpAddress              => "CountryOfItmpAddress"
-    case ChoicesRevealedField(_)           => "ChoicesRevealedField"
-    case ChoicesSelected(_)                => "ChoicesSelected"
-    case ChoicesAvailable(_, _)            => "ChoicesAvailable"
-    case LastOption(_)                     => "LastOption"
-    case CountSelectedChoices(_)           => "ChoicesSelectedSum"
-    case ChoicesCount(_)                   => "ChoicesCount"
-    case TaskStatus(id)                    => s"TaskStatus of ${id.id}"
-    case LookupOps(_, lookupFnc)           => lookupFnc.toString
-    case DisplayAsEntered(_)               => "DisplayAsEntered"
+    case DataRetrieveCtx(id, attr)          => s"Data retrieve(${id.value}.${attr.name})"
+    case DataRetrieveCount(id)              => s"Data retrieve count(${id.value})"
+    case LookupColumn(_, _)                 => "Lookup column check"
+    case CsvCountryCountCheck(_, _, _)      => "Country count"
+    case Size(_, _)                         => "Size"
+    case Typed(e, tpe)                      => "Typed(" + e.prettyPrint + ") as " + tpe.toString
+    case IndexOf(_, _)                      => "IndexOf"
+    case IndexOfInChoice(_, _)              => "IndexOfInChoice"
+    case IndexOfDataRetrieveCtx(_, _)       => "IndexOfDataRetrieveCtx"
+    case NumberedList(_)                    => "Numbered List"
+    case BulletedList(_)                    => "Bulleted List"
+    case NumberedListChoicesSelected(_, _)  => "Numbered List Choices Selected"
+    case BulletedListChoicesSelected(_, _)  => "Bulleted List Choices Selected"
+    case StringOps(e, stringFnc)            => stringFnc.toString + "(" + e.prettyPrint + ")"
+    case Concat(_)                          => "Concat"
+    case CountryOfItmpAddress               => "CountryOfItmpAddress"
+    case ChoicesRevealedField(_)            => "ChoicesRevealedField"
+    case ChoicesSelected(_)                 => "ChoicesSelected"
+    case ChoicesAvailable(_, _)             => "ChoicesAvailable"
+    case LastOption(_)                      => "LastOption"
+    case CountSelectedChoices(_)            => "ChoicesSelectedSum"
+    case ChoicesCount(_)                    => "ChoicesCount"
+    case TaskStatus(id)                     => s"TaskStatus of ${id.id}"
+    case LookupOps(_, lookupFnc)            => lookupFnc.toString
+    case DisplayAsEntered(_)                => "DisplayAsEntered"
+    case SpreadsheetColumnCtx(fcId, column) => fcId.value + "." + column
+    case CountIf(cond)                      => "countIf(" + cond.prettyPrint + ")"
   }
 
   def prettyPrintItmpNameFocus(focus: ItmpNameFocus): String = focus match {
@@ -151,6 +153,7 @@ object ExprPrettyPrint {
   def prettyPrintDateExpr(dateExpr: DateExpr): String = dateExpr match {
     case DateValueExpr(dateExprValue)                           => prettyPrintDateExprValue(dateExprValue)
     case DateFormCtxVar(FormCtx(formComponentId))               => "date from " + formComponentId.value + " component"
+    case SpreadsheetColumnDateCtx(fcId, column)                 => "date from " + fcId.value + " spreadsheet column " + column
     case DateExprWithOffset(dExpr: DateExpr, offset: OffsetYMD) => prettyPrintDateExpr(dExpr) + "offset"
     case HmrcTaxPeriodCtx(formCtx: FormCtx, hmrcTaxPeriodInfo: HmrcTaxPeriodInfo) =>
       "Hmrc tacx period" + formCtx.formComponentId.value
