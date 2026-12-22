@@ -303,6 +303,59 @@
                   },
                   "onlyShowOnSummary": false,
                   "editable": false
+                },
+                {
+                  "mandatory": {
+                    "booleanExpr": {
+                      "expr": {
+                        "IsTrue": {}
+                      },
+                      "scope": {
+                        "Normal": {}
+                      }
+                    }
+                  },
+                  "notPII": false,
+                  "derived": false,
+                  "label": {
+                    "SmartStringBase": {
+                      "internal": {
+                        "localised": {
+                          "en": "Note about employees"
+                        },
+                        "interpolations": []
+                      }
+                    }
+                  },
+                  "validators": [],
+                  "id": "employedNote",
+                  "submissible": true,
+                  "isPageHeading": false,
+                  "type": {
+                    "Text": {
+                      "removeSpaces": false,
+                      "displayWidth": "DEFAULT",
+                      "constraint": {
+                        "TextWithRestrictions": {
+                          "min": 0,
+                          "max": 1000
+                        }
+                      },
+                      "toUpperCase": {
+                        "IsNotUpperCase": {}
+                      },
+                      "value": {
+                        "expr": {
+                          "Value": {}
+                        },
+                        "scope": {
+                          "Normal": {}
+                        }
+                      }
+                    }
+                  },
+                  "onlyShowOnSummary": false,
+                  "editable": true
                 }
               ]
             }

@@ -54,6 +54,12 @@
           "label": "",
           "infoText": "More than 2 employed: ${countIf(employeesFile.isCurrentlyEmployed = 'Y')}",
           "infoType": "noformat"
+        },
+        {
+          "id": "employedNote",
+          "type": "text",
+          "label": "Note about employees",
+          "format": "text"
         }
       ]
     },

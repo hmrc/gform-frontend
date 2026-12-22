@@ -17,7 +17,7 @@
 package uk.gov.hmrc.gform.recalculation
 
 import uk.gov.hmrc.gform.bulkupload.BulkUploadResult
-import uk.gov.hmrc.gform.recalculation.EvaluationStatus.Empty
+import uk.gov.hmrc.gform.recalculation.EvaluationStatus.{ Empty, Hidden, StringResult }
 import uk.gov.hmrc.gform.sharedmodel.VariadicValue.{ Many, One }
 import uk.gov.hmrc.gform.sharedmodel.form.ThirdPartyData
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ ColumnId, FormComponentId }
@@ -120,11 +120,14 @@ object FormModelOpticsTests5 extends DependencyGraphFixture {
       "countif-atl.json countIf over addToList fields"
     ),
     (
-      MongoUserData(),
+      MongoUserData(
+        "employedNote" -> One("Some note")
+      ),
       List("n0", "n1", "n2"),
       employeesUpload(List(employee("A", "Y"), employee("B", "Y"), employee("C", "N"), employee("D", "Y"))),
       AnswerMap(
-        "employeesFile" -> Empty
+        "employeesFile" -> Empty,
+        "employedNote"  -> StringResult("Some note")
       ),
       List(
         "More than 2 employed: 3",
@@ -135,11 +138,14 @@ object FormModelOpticsTests5 extends DependencyGraphFixture {
       "countif-include-if.json page is shown when countIf in its includeIf is true"
     ),
     (
-      MongoUserData(),
+      MongoUserData(
+        "employedNote" -> One("Some note")
+      ),
       List("n0", "n1", "n2"),
       employeesUpload(List(employee("A", "Y"), employee("B", "N"), employee("C", "N"), employee("D", "Y"))),
       AnswerMap(
-        "employeesFile" -> Empty
+        "employeesFile" -> Empty,
+        "employedNote"  -> Hidden
       ),
       List(
         "Total: 4",
