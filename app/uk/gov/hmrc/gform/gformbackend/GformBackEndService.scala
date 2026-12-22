@@ -36,6 +36,7 @@ import uk.gov.hmrc.gform.sharedmodel.{ AccessCode, BundledFormSubmissionData, La
 import uk.gov.hmrc.gform.sharedmodel.form.{ EnvelopeId, Form, FormId, FormIdData, FormModelOptics, FormStatus, QueryParams, UserData }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.{ EmailParameter, EmailParameterValue, EmailParametersRecalculated, EmailTemplateVariable, FormPhase, FormTemplate, FormTemplateContext, FormTemplateId, InstructionPDF }
 import uk.gov.hmrc.gform.eval.smartstring.{ SmartStringEvaluator, SmartStringEvaluatorFactory }
+import uk.gov.hmrc.gform.eval.smartstring.SmartStringEvaluationSyntax
 import uk.gov.hmrc.gform.pdf.PDFRenderService
 import uk.gov.hmrc.gform.pdf.model.{ PDFModel, PDFType }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.Destination.HmrcDms
@@ -241,7 +242,7 @@ class GformBackEndService(
                     cache.retrievals,
                     cache.formTemplate,
                     cache.form.envelopeId,
-                    emailParameter(cache.formTemplate, formModelOptics.formModelVisibilityOptics),
+                    emailParameter(cache.formTemplate),
                     maybeAccessCode,
                     customerId,
                     htmlForPDF,
@@ -300,13 +301,14 @@ class GformBackEndService(
   }
 
   def emailParameter(
-    formTemplate: FormTemplate,
-    formModelVisibilityOptics: FormModelVisibilityOptics
-  )(implicit messages: Messages): EmailParametersRecalculated =
+    formTemplate: FormTemplate
+  )(implicit
+    evaluator: SmartStringEvaluator
+  ): EmailParametersRecalculated =
     formTemplate.emailParameters.fold(EmailParametersRecalculated.empty) { emailParameters =>
       val emailParametersRecalculated: Map[EmailTemplateVariable, EmailParameterValue] = emailParameters
-        .map { case EmailParameter(emailTemplateVariable, expr) =>
-          val emailParameterValue = formModelVisibilityOptics.evalAndApplyTypeInfoFirst(expr).stringRepresentation
+        .map { case EmailParameter(emailTemplateVariable, value) =>
+          val emailParameterValue = value.value()
           EmailTemplateVariable(emailTemplateVariable) -> EmailParameterValue(emailParameterValue)
         }
         .toList
