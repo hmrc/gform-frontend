@@ -20,6 +20,7 @@ import cats.data.NonEmptyList
 import org.scalacheck.Gen
 import uk.gov.hmrc.gform.config.FileInfoConfig
 import uk.gov.hmrc.gform.sharedmodel.email.LocalisedEmailTemplateId
+import uk.gov.hmrc.gform.sharedmodel.formtemplate.generators.SmartStringGen.smartStringGen
 import uk.gov.hmrc.gform.sharedmodel.{ AffinityGroup, AvailableLanguages, LocalisedString }
 import uk.gov.hmrc.gform.sharedmodel.formtemplate._
 
@@ -63,9 +64,8 @@ trait FormTemplateGen {
   def emailParameterGen: Gen[EmailParameter] =
     for {
       emailTemplateVariable <- Gen.alphaNumStr
-      value                 <- ExprGen.exprGen()
-
-    } yield EmailParameter(emailTemplateVariable, ScopedExpr.normal(value))
+      value                 <- smartStringGen
+    } yield EmailParameter(emailTemplateVariable, value)
 
   def emailParameterListGen: Gen[Option[NonEmptyList[EmailParameter]]] =
     Gen.option(PrimitiveGen.oneOrMoreGen(emailParameterGen))

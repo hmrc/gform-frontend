@@ -25,7 +25,7 @@ import uk.gov.hmrc.gform.auth.models.OtherRetrievals
 import uk.gov.hmrc.gform.config.FileInfoConfig
 import uk.gov.hmrc.gform.sharedmodel.AffinityGroup.Organisation
 import uk.gov.hmrc.auth.core.{ ConfidenceLevel, Enrolments }
-import uk.gov.hmrc.gform.Helpers.{ toLocalisedString, toSmartString }
+import uk.gov.hmrc.gform.Helpers.{ toLocalisedString, toSmartString, toSmartStringExpression }
 import uk.gov.hmrc.gform.auth.models.{ AuthenticatedRetrievals, GovernmentGatewayId }
 import uk.gov.hmrc.gform.config.{ AuthModule, FrontendAppConfig, JSConfig }
 import uk.gov.hmrc.gform.objectStore.{ Envelope, EnvelopeWithMapping }
@@ -819,8 +819,14 @@ trait ExampleFormTemplate {
     Some(
       NonEmptyList
         .of(
-          EmailParameter("fullNameVariable", ScopedExpr.normal(FormCtx(FormComponentId("fullName")))),
-          EmailParameter("emailVariable", ScopedExpr.normal(FormCtx(FormComponentId("email"))))
+          EmailParameter(
+            "fullNameVariable",
+            toSmartStringExpression("{0}", FormCtx(FormComponentId("fullName")))
+          ),
+          EmailParameter(
+            "emailVariable",
+            toSmartStringExpression("{0}", FormCtx(FormComponentId("email")))
+          )
         )
     )
 

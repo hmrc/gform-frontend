@@ -27,7 +27,10 @@ import uk.gov.hmrc.gform.sharedmodel.formtemplate.destinations.Destinations.{ De
  */
 object AllFormTemplateExpressions extends ExprExtractorHelpers {
   def apply(formTemplate: FormTemplate): Set[ExprMetadata] = {
-    val emailExprs: List[Expr] = fromOptionF(formTemplate.emailParameters)(_.toList.map(_.value.expr))
+    val emailExprs: List[Expr] =
+      fromOptionF(formTemplate.emailParameters)(
+        _.toList.flatMap(emailParameter => fromSmartStrings(emailParameter.value))
+      )
     val summarySectionExprs: List[Expr] = {
       val SummarySection(title, _, header, footer, continueLabel, _, _, _, _, _, _, _, _) = formTemplate.summarySection
 
