@@ -171,16 +171,37 @@ class UpscanController(
                         if (form.thirdPartyData.bulkUploadFor(formComponentId).hasGlobalError) {
                           res
                         } else {
-                          Redirect(
-                            uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController
-                              .renderUploadedData(
-                                formTemplateId,
+                          val (_, bulkUpload, _) =
+                            formModelOptics.formModelVisibilityOptics.getBulkUploadFor(formComponentId)
+
+                          if (bulkUpload.strict) {
+                            Redirect(
+                              uk.gov.hmrc.gform.bulkupload.routes.BulkUploadController
+                                .renderUploadedData(
+                                  formTemplateId,
+                                  maybeAccessCode,
+                                  formComponentId,
+                                  sectionNumber,
+                                  List(FastForward.Yes) // Let's reset FastForward history
+                                )
+                            )
+                          } else {
+                            val sectionTitle4Ga = SectionTitle4Ga.sectionTitle4GaFactory(
+                              formModelOptics.formModelVisibilityOptics.formModel(sectionNumber),
+                              sectionNumber
+                            )
+
+                            Redirect(
+                              uk.gov.hmrc.gform.gform.routes.FormController.form(
+                                cache.formTemplate._id,
                                 maybeAccessCode,
-                                formComponentId,
                                 sectionNumber,
-                                List(FastForward.Yes) // Let's reset FastForward history
+                                sectionTitle4Ga,
+                                SuppressErrors.Yes,
+                                List(FastForward.Yes)
                               )
-                          )
+                            )
+                          }
                         }
                     }
 
