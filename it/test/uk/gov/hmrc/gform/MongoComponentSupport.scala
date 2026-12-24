@@ -20,7 +20,7 @@ import org.apache.commons.lang3.RandomStringUtils
 import uk.gov.hmrc.mongo.MongoComponent
 
 trait MongoComponentSupport {
-  val mongoDbName: String = s"test-${RandomStringUtils.randomNumeric(5)}-${getClass.getSimpleName}"
+  val mongoDbName: String = s"test-${RandomStringUtils.secure().nextNumeric(5)}-${getClass.getSimpleName}"
   val mongoDBURI: String = s"mongodb://localhost:27017/$mongoDbName"
 
   val mongoComponent: MongoComponent = MongoComponent(mongoDBURI)

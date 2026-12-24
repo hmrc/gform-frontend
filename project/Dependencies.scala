@@ -6,8 +6,8 @@ object Dependencies {
   val jacksonVersion = "2.18.3"
   val jacksonDatabindVersion = "2.18.3"
   val circeVersion = "0.15.0-M1"
-  val bootstrapVersion = "10.9.0"
-  val hmrcMongoVersion = "2.14.0"
+  val bootstrapVersion = "10.10.0"
+  val hmrcMongoVersion = "2.15.0"
   val luceneVersion = "10.6.0"
 
   lazy val appDependencies: Seq[ModuleID] = compile ++ test
@@ -72,6 +72,9 @@ object Dependencies {
   )
 
   val appDependencyOverrides: Seq[ModuleID] = Seq(
-    "org.typelevel" %% "jawn-parser" % "1.3.2"
+    "org.typelevel" %% "jawn-parser"      % "1.8.0",
+    "ch.qos.logback" % "logback-classic"  % "1.6.10",
+    "com.rabbitmq"   % "amqp-client"      % "5.39.0",
+    "io.netty"       % "netty-codec-base" % "4.2.22.Final"
   )
 }
